@@ -17,7 +17,6 @@ class DianAppController extends Controller
   }
 
   public function rutConsult(Request $r, $cc){
-
     $ids = explode("_",$r->ids);
     
     $ccs = $ids;//[123456,1019013125, 1019029124];
@@ -71,7 +70,6 @@ class DianAppController extends Controller
     //dd($params);
 
     $info = $this->getData('https://muisca.dian.gov.co/WebRutMuisca/DefConsultaEstadoRUT.faces', true, $params2);
-
     preg_match_all('(<span id="vistaConsultaEstadoRUT:formConsultaEstadoRUT:primerNombre">(.*)</span>)siU', $info, $finded);
 
     preg_match_all('(<span id="vistaConsultaEstadoRUT:formConsultaEstadoRUT:razonSocial">(.*)</span>)siU', $info, $finded2);    
