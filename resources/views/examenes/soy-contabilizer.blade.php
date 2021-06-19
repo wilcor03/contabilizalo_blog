@@ -18,13 +18,16 @@
   <main role="main">
     <div class="row">
       <div class="col">
+        
+      </div>
+      <div class="col">        
         <div class="card text-center">
           <!--<div class="card-header">
             Featured
           </div>-->
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Nuevas prácticas con Excel</strong></i> Webinar en Vivo 18 de mayo de 2021.</p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong>Nuevas prácticas con Excel</strong></i> Webinar en Vivo 18 de Junio de 2021.</p>
 
             <hr>
 
@@ -72,10 +75,7 @@
             Este formulario se desactivará a las 23:59 horas del 18 de mayo 2021 (h. Colombia)
           </div>
         </div>
-      </div>
-      <div class="col">
-        
-      </div>
+      </div>      
     </div>
   </div>
 
