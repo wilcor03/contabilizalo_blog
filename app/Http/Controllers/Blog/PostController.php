@@ -287,7 +287,7 @@ class PostController extends Controller
     
     $this->saveRegisters("CURSO VBA: ");
 
-    return redirect()->to('https://certificate.contabilizalo.com');
+    return redirect()->to('https://excel-vba-pro.contabilizalo.com');
 
     //dd('arrived');
     //$payUrl = 'https://go.hotmart.com/H42856436B?ap=5769'; 
