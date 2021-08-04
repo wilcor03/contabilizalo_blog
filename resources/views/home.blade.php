@@ -307,7 +307,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
         (adsbygoogle = window.adsbygoogle || []).push({});
         </script><br>
         <br><br>
-        <a href="https://certificate.contabilizalo.com/excel-para-contadores-y-financieros/" target="_blank" title="Video curso Macros y VBA Excel - Programación en Excel">
+        <a href="https://excel-vba-pro.contabilizalo.com/excel-para-contadores-y-financieros/" target="_blank" title="Video curso Macros y VBA Excel - Programación en Excel">
           <picture class="text-center">
             {!! Html::image('images/banner_contabilizalo_promo_excel_sp.png', 'Curso de Excel Desde 0 a Avanzado', ['class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
                 box-shadow: 1px 2px 2px #000;']) !!}
