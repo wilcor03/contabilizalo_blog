@@ -50,8 +50,8 @@ class SendEmail extends Command
                           //->orderBy('id', 'desc')       
                           //->take((int)$until)
                           ->get();
-                          
-                     dd($registers);                                                
+
+                                                                     
     $this->error('Proccess tot: '.count($registers));
 
     $sendEm = 0;
