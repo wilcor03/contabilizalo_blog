@@ -91,7 +91,7 @@ class SendEmail extends Command
 
 
 const INSCRITOS = [
-'wilcor03@gmail.com'
+'wilcor03@gmail.com',
 'vanessar.2710@gmail.com',
 'tonydigital1998@gmail.com',
 'rflorest@unsa.edu.pe',
