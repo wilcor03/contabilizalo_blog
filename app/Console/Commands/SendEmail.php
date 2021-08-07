@@ -44,7 +44,7 @@ class SendEmail extends Command
   { 
     $until = $this->ask('how many emails?');      
 
-    $registers = Suscriber::where('email', 'wilcor03@gmail.com')->get();
+    $registers = Suscriber::get();
 
     //::whereIn('email', INSCRITOS) 
                           //where('times', 1)
