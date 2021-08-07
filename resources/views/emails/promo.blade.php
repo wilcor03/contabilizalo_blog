@@ -1,31 +1,33 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/logocontabilizalo-300x82.png" />
+<img src="https://contabilizalo.com/images/email/automatiza_banner.png" />
+<div style="text-align: left;">
 <br>
-<div style="text-align: justify;">
-<br>
-<p style="text-align: justify;">
-<strong>{{ strtoupper($suscriber->name) }},</strong> fuiste parte de la semana de certificación gratuita en Excel.
+<p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
+<p>Soy <strong>Wilmer Cordoba</strong> de <i>ConTabilizalo.com</i> y quiero contarte una breve experiencia que tuve gracias a <strong>Excel</strong>.</p>
+<p style="text-align: left;">
+
+En definitiva, Excel. Es una de las más poderosas herramientas para el análisis y manipulación de datos, sin embargo su poder no llega hasta ahí; Excel no son sólo fórmulas y tablas dinámicas.
 </p>
-<p style="text-align: justify;">Un viaje de más de 6,000 personas en el que espero hayas aprendido, tienes mi palabra que mi intención fue darte información de la mejor calidad posible.</p>
+<p style="text-align: left;"><strong>En mi experiencia personal</strong>, con Excel, logre no solo perfeccionar mi trabajo, sino elaborar informes complejos en segundos, manipular grandes cantidades de datos sin margen de error con un clic, imprimir facturas en bloque e incluso crear mis propias aplicaciones que compartía con mis compañeros de trabajo o hasta el gerente de la compañía; inclusive llegue a venderlas. Excel mejoró completamente mi calidad de vida y me ayudó a ganar un recurso irrecuperable, <strong>EL TIEMPO</strong>.</p>
 
-<p style="text-align: justify;">Dicho esto me gustaría escucharte a ti.</p>
+<p style="text-align: left;">El secreto de como hacerlo, lo comparto en su totalidad, en un completo curso llamado <strong><i>EXCEL VBA PRO</i></strong> y puedes ver en qué consiste haciendo click en este enlace:</p>
 
-<p style="text-align: justify;"><a href="https://docs.google.com/forms/d/e/1FAIpQLSej1EomQU6532bNzVJBZVc639uBNkKPM0CNmy3ThuvrPXxpPw/viewform">Realizar la encuesta</a></p>
+@component('mail::button', ['url' => 'https://excel-vba-pro.contabilizalo.com/', 'color' => 'green'])
+Qué es EXCEL VBA PRO
+@endcomponent
 
-<p style="text-align: justify;">Me gustaría saber de verdad que te pareció esta formación:</p>
+<p style="text-align: left;"></p>
 
-<ul>
-	<li>si te ha sido útil...</li>
-	<li>si no te ha gustado...</li>
-</ul>
-<p style="text-align: justify;">Todo anónimo , para que tengas la libertad de darnos tu opinión.</p>
+<p style="text-align: left;">Excel, es una herramienta que no solo es utilizada en una gran cantidad de empresas a nivel mundial, sino que es imprescindible, tu trabajo o incluso tu emprendimiento pueden depender de ella.</p>
 
-<p><strong>PD: solo demoras 1 minuto para responder esta encuesta.</strong></p>
+<h2><i>LA PROMESA</i></h2>
 
-<p style="text-align: justify;"><a href="https://docs.google.com/forms/d/e/1FAIpQLSej1EomQU6532bNzVJBZVc639uBNkKPM0CNmy3ThuvrPXxpPw/viewform">Realizar la encuesta</a></p>
+<p style="text-align: left;">A veces intentas sobresalir en algún área específica de la empresa, sin embargo, hay mucha competencia u otras razones que te limitan para lograr tus objetivos profesionales. Aquí llega Excel VBA para salverte. Si pretendes sobresalir gracias al uso de Excel, tu camino va a ser más rápido y seguro, si piensas en tus compañeros de trabajo, la gran mayoría no tiene un nivel avanzado en esta herramienta, por eso esta será tu oportunidad de ser el líder.</p>
 
-@component('mail::button', ['url' => 'https://docs.google.com/forms/d/e/1FAIpQLSej1EomQU6532bNzVJBZVc639uBNkKPM0CNmy3ThuvrPXxpPw/viewform', 'color' => 'green'])
-Quiero contestar la encuesta >> 
+<p>Ten presente, el tiempo que inviertas puliendo tus habilidades con Excel jamás es perdido.</p>
+
+@component('mail::button', ['url' => 'https://excel-vba-pro.contabilizalo.com/', 'color' => 'green'])
+Quiero más información
 @endcomponent
 </div>
 

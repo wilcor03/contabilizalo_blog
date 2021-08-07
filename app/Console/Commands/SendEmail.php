@@ -44,12 +44,14 @@ class SendEmail extends Command
   { 
     $until = $this->ask('how many emails?');      
 
-    $registers = Suscriber::whereIn('email', INSCRITOS) 
+    $registers = Suscriber::where('email', 'wilcor03@gmail.com')->get();
+
+    //::whereIn('email', INSCRITOS) 
                           //where('times', 1)
                           //where('email', 'wilcor03@gmail.com')
                           //->orderBy('id', 'desc')       
                           //->take((int)$until)
-                          ->get();
+                          //->get();
                                                                      
     $this->error('Proccess tot: '.count($registers));
 
