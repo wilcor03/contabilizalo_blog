@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Mail;
 use App\Mail\DetripsRaffleEmail;
 use App\Exam;
 use App\Preinscrito;
+use DB;
 
 class SendEmail extends Command
 {
@@ -42,45 +43,59 @@ class SendEmail extends Command
    */
   public function handle()
   { 
-    $until = $this->ask('how many emails?');      
+    $from = $this->ask('from?');
+    $until = $this->ask('to?');      
 
-    $registers = Suscriber::get();
+    /*$registers = Suscriber::whereBetween('id', [(int)$from, (int)$until])
+                          ->get();
 
-    //::whereIn('email', INSCRITOS) 
+    dd($registers);*/
                           //where('times', 1)
                           //where('email', 'wilcor03@gmail.com')
                           //->orderBy('id', 'desc')       
                           //->take((int)$until)
                           //->get();
-                                                                     
-    $this->error('Proccess tot: '.count($registers));
 
-    $sendEm = 0;
+    //::whereIn('email', INSCRITOS) 
+                                      
+    DB::table('suscribers')->orderBy('id')
+    ->whereBetween('id', [(int)$from, (int)$until])
+    ->chunk(100, function ($registers) {
+        $sendEm = 0;
 
-    foreach($registers as $key => $r){       
-      $this->info(($key + 1).' -processing: '.$r->email.' ID: '.$r->id);        
+        foreach($registers as $key => $r){       
+          $this->info(($key + 1).' -processing: '.$r->email.' ID: '.$r->id);        
 
-      if($this->sendData($r)){
-        $newTime = $r->times + 1;
-        $r->times = $newTime;
-        if($r->save()){
-          $sendEm += 1;
-          $this->info('send success!');
-          if($sendEm == 10){
-            sleep(1);
-            $sendEm = 0;  
-          }          
-          continue;
-        } 
-        $this->error('failed saving in db!');
-      }                     
-    }
+          if($this->sendData($r)){
+            $newTime = $r->times + 1;
+            $r->times = $newTime;
+            if($r->save()){
+              $sendEm += 1;
+              $this->info('send success!');
+              if($sendEm == 10){
+                sleep(1);
+                $sendEm = 0;  
+              }          
+              continue;
+            } 
+            $this->error('failed saving in db!');
+          }                    
+        }
+    });
+
+    //$this->error('Proccess tot: '.count($registers));
+
+    
+
+
+
+
   }
 
   private function sendData($suscriber){
     try {
       if($suscriber->name == null){
-        $suscriber->name = "Usuario ConTabilizalo.com";
+        $suscriber->name = "";
       }
       Mail::to($suscriber->email)->queue(new DetripsRaffleEmail($suscriber));  
       return true;
