@@ -67,7 +67,7 @@ class SendEmail extends Command
           $this->info(($key + 1).' -processing: '.$r->email.' ID: '.$r->id);        
 
           if($this->sendData($r)){
-            $newTime = $r->times + 1;
+            /*$newTime = $r->times + 1;
             $r->times = $newTime;
             if($r->save()){
               $sendEm += 1;
@@ -78,7 +78,7 @@ class SendEmail extends Command
               }          
               continue;
             } 
-            $this->error('failed saving in db!');
+            $this->error('failed saving in db!');*/
           }                    
         }
     });
