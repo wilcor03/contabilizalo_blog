@@ -67,6 +67,13 @@ class SendEmail extends Command
           $this->info(($key + 1).' -processing: '.$r->email.' ID: '.$r->id);        
 
           if($this->sendData($r)){
+            $sendEm += 1;
+
+            if($sendEm == 10){
+              sleep(1);
+              $sendEm = 0;  
+            }
+
             /*$newTime = $r->times + 1;
             $r->times = $newTime;
             if($r->save()){

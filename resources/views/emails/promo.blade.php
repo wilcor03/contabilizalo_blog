@@ -2,37 +2,51 @@
 <img src="https://contabilizalo.com/images/email/automatiza_banner.png" />
 <div style="text-align: left;">
 <br>
+<h1 style="text-align: center;">Taller práctico Gratuito en Excel y otras tecnologías</h1>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Soy <strong>Wilmer Cordoba</strong> de <i>ConTabilizalo.com</i> y quiero contarte una breve experiencia que tuve gracias a <strong>Excel</strong>.</p>
+<p><strong>🔴 Comenzamos hoy!!</strong> <u style="color:gree;">Recuerda que es 100% Gratuito</u></p>
 <p style="text-align: left;">
-
-En definitiva, Excel. Es una de las más poderosas herramientas para el análisis y manipulación de datos, sin embargo su poder no llega hasta ahí; Excel no son sólo fórmulas y tablas dinámicas.
+<h1 style="text-align:center;">¿Como me registro?</h1>
 </p>
-<p style="text-align: left;"><strong>En mi experiencia personal</strong>, con Excel, logre no solo perfeccionar mi trabajo, sino elaborar informes complejos en segundos, manipular grandes cantidades de datos sin margen de error con un clic, imprimir facturas en bloque e incluso crear mis propias aplicaciones que compartía con mis compañeros de trabajo o hasta el gerente de la compañía; inclusive llegue a venderlas. Excel mejoró completamente mi calidad de vida y me ayudó a ganar un recurso irrecuperable, <strong>EL TIEMPO</strong>.</p>
+<p style="text-align: left;">
+Únicamente debes unirte a nuestra comunidad de <strong><i>TELEGRAM</i></strong>, suscribirte a nuestro canal de <strong><i>YOUTUBE</i></strong> y activar la campanita de notificación:
+</p>
 
-<p style="text-align: left;">El secreto de como hacerlo, lo comparto en su totalidad, en un completo curso llamado <strong><i>EXCEL VBA PRO</i></strong> y puedes ver en qué consiste haciendo click en este enlace:</p>
-
-@component('mail::button', ['url' => 'https://excel-vba-pro.contabilizalo.com/', 'color' => 'green'])
-Qué es EXCEL VBA PRO
+@component('mail::button', ['url' => 'https://t.me/soycontabilizer', 'color' => 'green'])
+Unirme a TELEGRAM ▶︎▶︎
 @endcomponent
 
-<p style="text-align: left;"></p>
-
-<p style="text-align: left;">Excel, es una herramienta que no solo es utilizada en una gran cantidad de empresas a nivel mundial, sino que es imprescindible, tu trabajo o incluso tu emprendimiento pueden depender de ella.</p>
-
-<h2><i>LA PROMESA</i></h2>
-
-<p style="text-align: left;">A veces intentas sobresalir en algún área específica de la empresa, sin embargo, hay mucha competencia u otras razones que te limitan para lograr tus objetivos profesionales. Aquí llega Excel VBA para salverte. Si pretendes sobresalir gracias al uso de Excel, tu camino va a ser más rápido y seguro, si piensas en tus compañeros de trabajo, la gran mayoría no tiene un nivel avanzado en esta herramienta, por eso esta será tu oportunidad de ser el líder.</p>
-
-<p>Ten presente, el tiempo que inviertas puliendo tus habilidades con Excel jamás es perdido.</p>
-
-@component('mail::button', ['url' => 'https://excel-vba-pro.contabilizalo.com/', 'color' => 'green'])
-Quiero más información
+@component('mail::button', ['url' => 'https://youtu.be/r3DkUwlrzIo', 'color' => 'red'])
+Suscribirme a YOUTUBE ▶︎▶︎
 @endcomponent
+
+<ul>
+<li>En TELEGRAM te notificaré de las novedades del evento</li>
+<li>En YOUTUBE desarrollaremos el taller día a día en vivo</li>
+</ul>
+
+<h1 style="text-align: center;">Contenido y cronograma</h1>
+
+<p>✅ <strong>Clase #1-27 de agosto:</strong>
+Lo que debes saber de Excel aprenderás los fundamentos básicos que necesitas para aprender a dominar Excel, aprenderás a crear formularios, tablas dinámicas y manejo de información.	
+</p>
+<p>✅ <strong>Clase #2-28 de agosto:</strong>
+Manipulando datos como un pro en esta clase aprenderás el poder de las macros, cómo utilizar power query para analizar, automatizar y transformar datos.</p>
+
+<p>✅ <strong>Clase #3-29 de agosto:</strong>
+Pasando al siguiente nivel en esta clase aprenderás a usar a tu favor power pivot y DAX.</p>
+
+<p>✅ <strong>Clase #4-30 de agosto:</strong>
+Dominando los Dashboard conocerás el mundo de las dashboard y quien gana la batalla entre Excel vs Power BI.</p>
+</p>
+<p style="text-align: left;">
+	<a href="https://youtu.be/2T3UornJceo">▶︎▶︎ Ver clase introductoria del día 21 de agosto</a><br>
+	<a href="https://youtu.be/w7FIm5AayeU">▶︎▶︎ Próxima clase (22 agosto) 7:00 PM hora colombiana <i><strong>MITOS SOBRE EXCEL</strong></i></a><br>
+</p>
 </div>
 
 @component('mail::panel')
-Un fuerte abrazo,<br>
+Te veo en clase,<br>
 # Wilmer Cordoba
 ConTabilizalo.com
 <br>
