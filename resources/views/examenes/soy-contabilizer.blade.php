@@ -16,20 +16,20 @@
     </div>
   </nav>	
   <main role="main"><br>
-    <h3 style="text-align: center;">Este evento ya finalizo...</h3>
+    <!--<h3 style="text-align: center;">Este evento ya finalizo...</h3>-->
 
-    <!--<div class="row">
-      <div class="col">
-        
+    <div class="row">
+      <div class="col-md-6">
+        <img class="img-fluid" src="{{asset('images/certifi-POWQUERY.png')}}">
       </div>
-      <div class="col">        
+      <div class="col-md-6">        
         <div class="card text-center">
           <div class="card-header">
-            Featured
+            TU PREMIO POR ASISTIR!
           </div>
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Nuevas prácticas con Excel</strong></i> Webinar en Vivo 28 de Junio de 2021.</p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong>Nuevas prácticas con Excel - POWER QUERY</strong></i> Webinar 16 de Octubre de 2021.</p>
 
             <hr>
 
@@ -56,7 +56,7 @@
                     <small id="emailHelp" class="form-text text-muted">Nombre que aparecerá en la certificación.</small>
                   </div>
                   <div class="mb-3">
-                    <label for="exampleInputPassword1" class="form-label">Correo de acceso al Webinar</label>
+                    <label for="exampleInputPassword1" class="form-label">Inserta tu correo</label>
                     <input name="email" placeholder="tucorreo@gmail.com" required type="email" class="form-control" id="exampleInputPassword1">
                   </div>
                   <div class="mb-3 form-check">
@@ -73,12 +73,12 @@
               </div>
             </div>                    
           </div>
-          <div class="card-footer text-muted">
-            Este formulario se desactivará a las 23:59 horas del 28 de junio 2021 (h. Colombia)
+          <div class="card-footer text-danger">
+            Este formulario se desactivará a las 23:59 horas del 16 de Octubre de 2021 (h. Colombia)
           </div>
         </div>
       </div>      
-    </div>-->
+    </div>
   </div>
 
   <!--<div class="card text-center">
@@ -160,9 +160,9 @@
 <script type="text/javascript">
 	$(function(){
     
-    setTimeout(function(){
+    /*setTimeout(function(){
       window.location.href="https://go.hotmart.com/H42856436B?ap=e6b8"
-    }, 2000);
+    }, 2000);*/
 
     /*setTimeout(function(){
       window.location.href="https://certificate.contabilizalo.com/excel-para-contadores-y-financieros/"
@@ -185,7 +185,7 @@
       }, 2000);
 
       setTimeout(function(){        
-        window.location.href="https://certificate.contabilizalo.com/excel-para-contadores-y-financieros/"
+        window.location.href="https://pay.hotmart.com/W50538853D?off=h6rpzftb&checkoutMode=10"
       }, 5000);      
     });
 
