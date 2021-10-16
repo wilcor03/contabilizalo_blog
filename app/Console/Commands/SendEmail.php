@@ -57,7 +57,8 @@ class SendEmail extends Command
                           //->get();
 
     //::whereIn('email', INSCRITOS) 
-                                      
+                              //20317  id wilcor03@gmail   
+                                   
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
     ->chunk(100, function ($registers) {

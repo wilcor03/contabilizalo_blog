@@ -55,6 +55,8 @@
               <a title="Aprende Excel Básico Online Gratis" href="{{ route('post.show', 'curso-de-excel-gratis') }}"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Básico</a></li>                
             <li>
               <a title="Excel Avanzado Gratis en Internet" href="{{ route('post.show', 'curso-de-excel-avanzado-gratis') }}"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Profesional</a></li>                  
+              <li>
+              <a title="Curso de macros y VBA Gratis" href="/excel-macros-relax-curso-gratuito-de-macros-de-excel-online"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Macros Relax</a></li>                  
           </ul>
         </li>
         <li>
@@ -81,6 +83,9 @@
 		<!--<li>
           <a class="btn btn-info btn-sm" title="Cotizar Servicios contables" href="https://elportal.contabilizalo.com" target="_blank"> COTIZAR SERVICIOS CONTABLES</a>
         </li>-->
+        <li>
+          <a class="btn btn-info btn-sm" title="Eventos en vivo Contabilizalo" href="https://contabilizalo.com/clases-en-vivo-excel-masters-pro-contabilizalo-live-01" target="_blank"> EN VIVOS</a>
+        </li>
         <li style="padding-right: 20px;">
           <a title="Herramientas de NIIF Gratuitas" href="{{ route('post.show', 'niif') }}">NIIF</a>
         </li>

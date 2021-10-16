@@ -33,6 +33,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {
-        return $this->subject("✅Excel: Taller Práctico Gratuito")->markdown('emails.promo');
+        return $this->subject("🔴Clase 1 Excel PRO - Lo que debes saber para el trabajo")->markdown('emails.promo');
     }
 }
