@@ -35,7 +35,7 @@
 		<br>		
 		<h2>{{ Str::upper($student->name) }}</h2>
 		<div style="max-width: 600px; margin: 0 auto 0">
-			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>INSTRODUCCIÓN A PROGRAMACIÓN DE FORMULARIOS CON EXCEL Y VBA</i> el día 28 de Junio de 2021 (Duración 1 hora).</p>	
+			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>MANEJO E IMPLEMENTACIÓN DE TABLAS DINÁMICAS Y DASHBOARDS EN EXCEL</i> el día 22 y 23 de Octubre de 2021 (Duración 2 horas aprox).</p>	
 		</div>		
 		<br>
 		<br>
