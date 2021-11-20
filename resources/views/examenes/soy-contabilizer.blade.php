@@ -185,7 +185,7 @@
       }, 2000);
 
       setTimeout(function(){        
-        window.location.href="https://pay.hotmart.com/W50538853D?checkoutMode=10"
+        //window.location.href="https://pay.hotmart.com/W50538853D?checkoutMode=10"
       }, 30000);      
     });
 
