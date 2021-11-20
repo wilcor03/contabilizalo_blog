@@ -59,7 +59,7 @@ class VariousController extends Controller
 
 
   public function certification(){
-    return redirect()->to("https://pay.hotmart.com/W50538853D?off=h6rpzftb&checkoutMode=10&bid=1635030827646");
+    /*return redirect()->to("https://pay.hotmart.com/W50538853D?off=h6rpzftb&checkoutMode=10&bid=1635030827646");*/
     //return $this->certGener();
     /*$exam = Exam::first();  
     $correctAnswers = [];
@@ -127,7 +127,7 @@ class VariousController extends Controller
     $dompdf->setHttpContext($context);
 
     //$student = Exam::where('temp_token', request()->tt)->first();  
-    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=20211023';
+    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=20211119';
     $qrUri = $this->QrCodeGenerator($url);      
     $htmlView = view('examenes.certificade', compact('qrUri', 'student'));
     //$htmlView = view('examenes.certificate-pq', compact('qrUri', 'student'));
