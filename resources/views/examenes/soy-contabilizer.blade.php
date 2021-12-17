@@ -29,7 +29,7 @@
           </div>
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Tablas dinámicas y Dashboards</strong></i> Webinar 17,18 y 19 de Noviembre de 2021.</p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong>Inventarios y análisis de datos</strong></i> Webinar 15 y 16 de Diciembre de 2021.</p>
 
             <hr>
 
@@ -74,7 +74,7 @@
             </div>                    
           </div>
           <div class="card-footer text-danger">
-            Este formulario se desactivará a las 23:59 horas del 19 de Noviembre de 2021 (h. Colombia)
+            Este formulario se desactivará a las 23:59 horas del 15 de Diciembre de 2021 (h. Colombia)
           </div>
         </div>
       </div>      

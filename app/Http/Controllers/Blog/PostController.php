@@ -273,7 +273,7 @@ class PostController extends Controller
   public function promoExcel(Request $r){
     if($r->c){
       $this->saveRegisters("EXCEL PÁCTICO: ");
-      return redirect()->to('https://go.hotmart.com/I48417126L');
+      return redirect()->to('https://excel-vba-pro.contabilizalo.com/excel-para-contadores-y-financieros/');
     } elseif ($r->h) {//consultor de ruts
       $this->saveRegisters("CONSULTOR RUT: ");
       return redirect()->to('https://www.consultorcontable.com/verificador-de-rut');
