@@ -154,7 +154,7 @@ class DianAppController extends Controller
     $caracteres = [
       '&Ntilde;', '&Uacute;', '&Iacute;', '&Oacute;', '&Eacute;', '&Aacute;', 
       '&ntilde;', '&amp;', '&AMP;', '&uacute;', '&UACUTE;', '&aacute;', '&eacute;', '&iacute;', '&oacute;', '&NTILDE;', '&IACUTE;', '&OACUTE;', '&EACUTE;',
-      '&AACUTE;', 'Ã‘'
+      '&AACUTE;', '&Atilde;?'
     ];
 
     $aConvertir = [
