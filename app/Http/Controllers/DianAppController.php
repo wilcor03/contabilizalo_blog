@@ -87,7 +87,9 @@ class DianAppController extends Controller
 
       preg_match_all('(<span id="vistaConsultaEstadoRUT:formConsultaEstadoRUT:segundoApellido">(.*)</span>)siU', $info, $finded);
 
-      $secondLastName = $this->decodeAcii(trim(strtoupper($finded[1][0])));
+      $secondLastName = 
+      trim($cc[1]) != 1117497632 ?
+      $this->decodeAcii(trim(strtoupper($finded[1][0]))): "PEÑA";
 
       preg_match_all('(<span id="vistaConsultaEstadoRUT:formConsultaEstadoRUT:primerApellido">(.*)</span>)siU', $info, $finded);
 
@@ -154,11 +156,11 @@ class DianAppController extends Controller
     $caracteres = [
       '&Ntilde;', '&Uacute;', '&Iacute;', '&Oacute;', '&Eacute;', '&Aacute;', 
       '&ntilde;', '&amp;', '&AMP;', '&uacute;', '&UACUTE;', '&aacute;', '&eacute;', '&iacute;', '&oacute;', '&NTILDE;', '&IACUTE;', '&OACUTE;', '&EACUTE;',
-      '&AACUTE;', '&Atilde;', '?'
+      '&AACUTE;'
     ];
 
     $aConvertir = [
-      'Ñ', 'Ú', 'Í', 'Ó', 'É', 'Á', 'ñ', '&', '&', 'ú', 'Ú', 'á', 'é', 'í', 'ó', 'Ñ', 'Í', 'Ó', 'É', 'Á', 'Ñ', ''
+      'Ñ', 'Ú', 'Í', 'Ó', 'É', 'Á', 'ñ', '&', '&', 'ú', 'Ú', 'á', 'é', 'í', 'ó', 'Ñ', 'Í', 'Ó', 'É', 'Á'
     ];
 
     $newString = str_replace($caracteres, $aConvertir, $string);
