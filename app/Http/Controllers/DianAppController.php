@@ -154,11 +154,11 @@ class DianAppController extends Controller
     $caracteres = [
       '&Ntilde;', '&Uacute;', '&Iacute;', '&Oacute;', '&Eacute;', '&Aacute;', 
       '&ntilde;', '&amp;', '&AMP;', '&uacute;', '&UACUTE;', '&aacute;', '&eacute;', '&iacute;', '&oacute;', '&NTILDE;', '&IACUTE;', '&OACUTE;', '&EACUTE;',
-      '&AACUTE;'
+      '&AACUTE;', 'Ã‘'
     ];
 
     $aConvertir = [
-      'Ñ', 'Ú', 'Í', 'Ó', 'É', 'Á', 'ñ', '&', '&', 'ú', 'Ú', 'á', 'é', 'í', 'ó', 'Ñ', 'Í', 'Ó', 'É', 'Á'
+      'Ñ', 'Ú', 'Í', 'Ó', 'É', 'Á', 'ñ', '&', '&', 'ú', 'Ú', 'á', 'é', 'í', 'ó', 'Ñ', 'Í', 'Ó', 'É', 'Á', 'Ñ'
     ];
 
     $newString = str_replace($caracteres, $aConvertir, $string);
