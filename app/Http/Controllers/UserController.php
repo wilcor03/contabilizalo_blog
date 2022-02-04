@@ -29,13 +29,15 @@ class UserController extends Controller
       return Post::where('slug', $slug)->with('comments', 'comments.parentComment')->first();
     });
 
-    $settings = Setting::whereIn('option', ['global_advantages', 'home_courses_list', 'public_free_courses'])->get();      
+    /*$settings = Setting::whereIn('option', ['global_advantages', 'home_courses_list', 'public_free_courses'])->get();      
       
     $global_advantages = json_decode($settings[0]['opt_values']);
     
     $coursesLists = json_decode($settings[1]['opt_values']);
 
-    $publicFreeCourses = $settings[2]['opt_values'];
+    $publicFreeCourses = $settings[2]['opt_values'];*/
+
+    
 
     //dd($post);
 
