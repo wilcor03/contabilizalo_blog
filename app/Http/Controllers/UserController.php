@@ -47,7 +47,9 @@ class UserController extends Controller
   		//return*/ $post->comments;
   	//});
 
-  	return view('home2', compact('post', 'global_advantages', 'coursesLists', 'publicFreeCourses'));
+  	/*return view('home2', compact('post', 'global_advantages', 'coursesLists', 'publicFreeCourses'));*/
+
+    return view('home', compact('post'));
   }
 
   public function clickOnEmail(Request $r){
