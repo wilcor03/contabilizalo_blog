@@ -65,7 +65,7 @@ class Custom extends Command
       'password' => json_decode($resp)->pass
     ];
 
-    return (new CourseSuscriber($data))->render();
+    Mail::to($data['email'])->queue(new CourseSuscriber($data));  
   }
 
 
