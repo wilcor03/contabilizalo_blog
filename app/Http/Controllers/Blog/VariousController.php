@@ -335,5 +335,9 @@ class VariousController extends Controller
   	return $collection->firstWhere('slug', $slug);
   }
 
+  public function acUserCreate(){
+    return view('academy.users.create');
+  }
+
 
 }

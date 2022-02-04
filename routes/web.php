@@ -132,6 +132,7 @@ Route::group(['namespace' => 'Blog'], function() {
 	*/
 
 	Route::get('conta/quienes-somos', 'PostController@whoWeAre');
+	Route::get('conta/blog', 'PostController@blog');
 	
 	/*
 	|--------------------------------------
@@ -155,6 +156,10 @@ Route::get('examen/certificacion', 'Blog\VariousController@verifyCertification')
 
 ###### PREINSCRITOS
 Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('preins.go');
+
+##### CONTABILIZALO ACADEMY
+
+Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');
 
 /*Route::get('courses/test', function(){	
 	$user = App\User::find(1);	

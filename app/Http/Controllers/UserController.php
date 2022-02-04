@@ -12,6 +12,7 @@ use Cache;
 use App\Models\Blog\Post;
 use App\Models\Blog\Comment;
 use App\Suscriber;
+use App\Setting;
 
 class UserController extends Controller
 {
@@ -22,10 +23,21 @@ class UserController extends Controller
 
   public function home()
   {    
+    //dd(Setting::all());
   	$slug = 'bienvenidos-a-contabilizalo-com';
   	$post = Cache::remember($slug, 1440, function() use($slug){
       return Post::where('slug', $slug)->with('comments', 'comments.parentComment')->first();
     });
+
+    $settings = Setting::whereIn('option', ['global_advantages', 'home_courses_list', 'public_free_courses'])->get();      
+      
+    $global_advantages = json_decode($settings[0]['opt_values']);
+    
+    $coursesLists = json_decode($settings[1]['opt_values']);
+
+    $publicFreeCourses = $settings[2]['opt_values'];
+
+    //dd($post);
 
     /*Cache::tags(['Post'])->rememberForever($slug, function() use($slug){
   		return*/ //Post::where('slug', $slug)->first();
@@ -35,7 +47,7 @@ class UserController extends Controller
   		//return*/ $post->comments;
   	//});
 
-  	return view('home', compact('post'));
+  	return view('home2', compact('post', 'global_advantages', 'coursesLists', 'publicFreeCourses'));
   }
 
   public function clickOnEmail(Request $r){

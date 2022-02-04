@@ -361,4 +361,12 @@ class PostController extends Controller
     $collection = collect(Self::DATA);
     return $collection->firstWhere('slug', $slug);
   }
+
+  public function blog(){
+    $slug = 'bienvenidos-a-contabilizalo-com';
+    $post = Cache::remember($slug, 1440, function() use($slug){
+      return Post::where('slug', $slug)->with('comments', 'comments.parentComment')->first();
+    });
+    return view('home', compact('post'));
+  }
 }
