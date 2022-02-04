@@ -166,7 +166,7 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
   return (new App\Mail\DetripsRaffleEmail($user))->render(); 
 });*/
 
-/*Route::get('courses/test', function(){	
+Route::get('courses/test', function(){	
 	$data = [
 		'name' => 'wilmer probando ado',
 		'email' => 'wilcor03@gmail.com',
@@ -174,6 +174,6 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 		'password' => 'jjsjsj'
 	];
   return (new App\Mail\CourseSuscriber($data))->render(); 
-});*/
+});
 
 ### APP DIAN

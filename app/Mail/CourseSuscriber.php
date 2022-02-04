@@ -31,7 +31,7 @@ class CourseSuscriber extends Mailable
      */
     public function build()
     {
-        //dd($this->data);
+        
         return $this->subject('✅Tus Datos de Acceso a ConTabilizalo Academy')->markdown('emails.course-consult');
     }
 }

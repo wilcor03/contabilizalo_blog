@@ -1,7 +1,8 @@
 @component('mail::message')
 <img src="https://contabilizalo.com/logocontabilizalo-300x82.png" />
 <br>
-# {{ strtoupper($data['name']) }}, 
+# hola, {{ strtoupper($data['name']) }}.
+<p>Bienvenido a nuestra plataforma de estudio</p>
 <p>Estos son tus datos de acceso a:</p>
 
 @component('mail::panel')
@@ -17,12 +18,17 @@
 <p><span style="color:orange;">Contraseña: </span>{{ $data['password'] }}</p>
 @endif
 
-@if(isset($data['program']))
-<p><span style="color:orange;">Programa: </span>{{ $data['program'] }}</p>
-@endif
+<span>- Puedes acceder 24/7</span><br>
+<span>- Desde qualquier lugar del mundo</span>
 
 @component('mail::button', ['url' => 'https://academy.contabilizalo.com/dashboard', 'color' => 'red'])
-Acceder
+Acceder >>
+@endcomponent
+
+<p>Únete a nuestra comunidad de TELEGRAM para estar informado</p>
+
+@component('mail::button', ['url' => 'https://t.me/soycontabilizer', 'color' => 'blue'])
+Unirme a TELEGRAM >>
 @endcomponent
 
 @component('mail::panel')
