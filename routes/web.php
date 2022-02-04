@@ -159,11 +159,21 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 
 ##### CONTABILIZALO ACADEMY
 
-Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');
+/*Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');*/
 
 /*Route::get('courses/test', function(){	
 	$user = App\User::find(1);	
   return (new App\Mail\DetripsRaffleEmail($user))->render(); 
+});*/
+
+/*Route::get('courses/test', function(){	
+	$data = [
+		'name' => 'wilmer probando ado',
+		'email' => 'wilcor03@gmail.com',
+		'membership' => 1,
+		'password' => 'jjsjsj'
+	];
+  return (new App\Mail\CourseSuscriber($data))->render(); 
 });*/
 
 ### APP DIAN
