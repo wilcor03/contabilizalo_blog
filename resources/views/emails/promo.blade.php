@@ -3,12 +3,14 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>🟢 Aquí tendrás acceso a la Clase EN VIVO <strong>ConTabilizalo.com</strong>
+<p>🟢 Aquí tendrás acceso a la Clase EN VIVO<strong>ConTabilizalo.com</strong>
 <br><br>
 <i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
 <p style="text-align: left;">
 <h1 style="text-align:center;">A continuación te comparto el enlace para que puedas verla de principio a fin.</h1>
 </p>
+
+<p>Hora: <strong>20:00</strong> (Hora de colombia).</p>
 
 @component('mail::button', ['url' => 'https://event.webinarjam.com/channel/ContabilizaloLIve', 'color' => 'green'])
 ACCEDER A CLASE >>

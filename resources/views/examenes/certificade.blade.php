@@ -35,7 +35,7 @@
 		<br>		
 		<h2>{{ Str::upper($student->name) }}</h2>
 		<div style="max-width: 600px; margin: 0 auto 0">
-			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>MANEJO DE INVENTARIOS Y ANÁLISIS DE DATOS EN EXCEL.</i> Durante los días 15 y 16 de Diciembre de 2021 (Duración 3 horas aprox).</p>	
+			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>AUTOMATIZACIÓN DE REPORTES CONTABLES EN EXCEL.</i> Durante los días 03 y 04 de febrero de 2022 (Duración 3 horas aprox).</p>	
 		</div>		
 		<br>
 		<br>

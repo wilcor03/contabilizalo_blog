@@ -20,7 +20,7 @@
 
     <div class="row">
       <div class="col-md-6">
-        <img class="img-fluid" src="{{asset('images/certifi-POWQUERY.png')}}">
+        <img class="img-fluid" src="{{asset('images/certificado_contabilizalo.png')}}">
       </div>
       <div class="col-md-6">        
         <div class="card text-center">
@@ -29,7 +29,7 @@
           </div>
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Inventarios y análisis de datos</strong></i> Webinar 15 y 16 de Diciembre de 2021.</p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong>Automatización de reportes contaables con Excel</strong></i> Webinar 03 y 04 de Febrero de 2022.</p>
 
             <hr>
 
@@ -74,7 +74,7 @@
             </div>                    
           </div>
           <div class="card-footer text-danger">
-            Este formulario se desactivará a las 23:59 horas del 15 de Diciembre de 2021 (h. Colombia)
+            Este formulario se desactivará a las 23:59 horas del 04 de Febrero de 2022 (h. Colombia)
           </div>
         </div>
       </div>      
@@ -185,7 +185,7 @@
       }, 2000);
 
       setTimeout(function(){        
-        window.location.href="https://pay.hotmart.com/W50538853D?checkoutMode=10"
+        window.location.href="https://academy.contabilizalo.com/memberships"
       }, 10000);      
     });
 
