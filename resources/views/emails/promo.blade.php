@@ -3,14 +3,18 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>🟢 Aquí tendrás acceso a la primera clase del Evento en vivo <strong>ConTabilizalo.com</strong> <i>EXCEL MASTERS PRO</i></p>
+<p>🟢 Aquí tendrás acceso a la Clase EN VIVO <strong>ConTabilizalo.com</strong>
+<br><br>
+<i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
 <p style="text-align: left;">
 <h1 style="text-align:center;">A continuación te comparto el enlace para que puedas verla de principio a fin.</h1>
 </p>
 
-@component('mail::button', ['url' => 'https://contabilizalo.com/taller-practico-clase-1-27-agosto-funciones-tablas-dinamicas-y-mas', 'color' => 'green'])
-Ver clase >>
+@component('mail::button', ['url' => 'https://event.webinarjam.com/channel/ContabilizaloLIve', 'color' => 'green'])
+ACCEDER A CLASE >>
 @endcomponent
+
+<p><strong>Acceso a la clase:</strong> <a href="https://event.webinarjam.com/channel/ContabilizaloLIve">https://event.webinarjam.com/channel/ContabilizaloLIve</a></p>
 
 <p style="text-align: left;">
 Si quieres estar enterado de las novedades de este y más eventos únete a nuestra comunidad en <strong><i>TELEGRAM</i></strong>, suscribirte a nuestro canal de <strong><i>YOUTUBE</i></strong> y activa la campanita de notificación:
@@ -31,21 +35,18 @@ Suscribirme a YOUTUBE ▶︎▶︎
 
 <h1 style="text-align: center;">Contenido y cronograma</h1>
 
-<p>✅ <strong>Clase #1-27 de agosto:</strong>
-Lo que debes saber de Excel aprenderás los fundamentos básicos que necesitas para aprender a dominar Excel, aprenderás a crear formulas, tablas dinámicas y manejo de información, crear formatos y más.
+<p>✅ <strong>TEMARIO:</strong><br>
+- Por que Excel es un software por excelencia
+<br>
+- Automatización de informes
+<br>
+- Tablas dinámicas
+<br>
+- Dashboard
+<br>
+- y conversión de datos avanzada.
 </p>
-<p>✅ <strong>Clase #2-28 de agosto:</strong>
-Manipulando datos como un pro en esta clase aprenderás el poder de las macros, cómo utilizar power query para analizar, automatizar y transformar datos.</p>
 
-<p>✅ <strong>Clase #3-29 de agosto:</strong>
-Pasando al siguiente nivel en esta clase aprenderás a usar a tu favor power pivot y DAX.</p>
-
-<p>✅ <strong>Clase #4-30 de agosto:</strong>
-Dominando los Dashboard conocerás el mundo de las dashboard y quien gana la batalla entre Excel vs Power BI.</p>
-</p>
-<p style="text-align: left;">
-	<a href="https://contabilizalo.com/clases-en-vivo-excel-masters-pro-contabilizalo-live-01">▶︎▶︎ Ver todas las clases impartidas hasta el momento de EXCEl MASTERS PRO</a><br>	
-</p>
 </div>
 
 @component('mail::panel')
