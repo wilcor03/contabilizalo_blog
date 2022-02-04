@@ -64,9 +64,6 @@ class Custom extends Command
       'password' => json_decode($resp)->pass
     ];
 
-
-
-    dd($data);
     return (new App\Mail\CourseSuscriber($data))->render();
   }
 
