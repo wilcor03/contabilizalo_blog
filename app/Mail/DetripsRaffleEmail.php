@@ -33,6 +33,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {
-        return $this->subject("⚠️Empezamos en 5 minutos nuestra clase!")->markdown('emails.promo');
+        return $this->subject("🤗[REPE] Clase automatización Contable en Excel!")->markdown('emails.promo');
     }
 }

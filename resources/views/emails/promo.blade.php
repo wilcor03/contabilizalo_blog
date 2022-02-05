@@ -3,35 +3,27 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Empezamos en 5 minutos <strong>ConTabilizalo.com</strong>
-<br><br>
+<p>Así estuvo la clase de:</p>
+
 <i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
 <p style="text-align: left;">
-<h1 style="text-align:center;">A continuación te comparto el enlace para que puedas verla de principio a fin.</h1>
+<h1 style="text-align:center;">Puedes verla completa desde Aquí</h1>
 </p>
 
 <p>Hora: <strong>20:00</strong> (Hora de colombia).</p>
 
-@component('mail::button', ['url' => 'https://event.webinarjam.com/channel/ContabilizaloLIve', 'color' => 'green'])
-ACCEDER A CLASE >>
+@component('mail::button', ['url' => 'https://youtu.be/3LCUPSJ5yXw', 'color' => 'green'])
+Ver Clase >>
 @endcomponent
 
-<p><strong>Acceso a la clase:</strong> <a href="https://event.webinarjam.com/channel/ContabilizaloLIve">https://event.webinarjam.com/channel/ContabilizaloLIve</a></p>
+<h1 style="text-align: center;">QUIERO QUE HAGAS PARTE DE LA CONTABILIZALO ACADEMY</h1>
+<h2 style="text-align: center; color:grey;">y seas un ConTabilizer nivel PRO</h2>
 
+<p>✅ <strong>Aprovecha esta super oportunidad por TIEMPO LIMITADO:</strong><br>
 
-<h1 style="text-align: center;">Contenido y cronograma</h1>
-
-<p>✅ <strong>TEMARIO:</strong><br>
-- Por que Excel es un software por excelencia
-<br>
-- Automatización de informes
-<br>
-- Tablas dinámicas
-<br>
-- Dashboard
-<br>
-- y conversión de datos avanzada.
-</p>
+@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=xpyz', 'color' => 'blue'])
+Acceder a la C. Academy >>
+@endcomponent
 
 </div>
 
