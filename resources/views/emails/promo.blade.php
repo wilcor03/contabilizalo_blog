@@ -3,7 +3,7 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>🟢 Aquí tendrás acceso a la Clase EN VIVO<strong>ConTabilizalo.com</strong>
+<p>Empezamos en 5 minutos <strong>ConTabilizalo.com</strong>
 <br><br>
 <i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
 <p style="text-align: left;">
@@ -18,22 +18,6 @@ ACCEDER A CLASE >>
 
 <p><strong>Acceso a la clase:</strong> <a href="https://event.webinarjam.com/channel/ContabilizaloLIve">https://event.webinarjam.com/channel/ContabilizaloLIve</a></p>
 
-<p style="text-align: left;">
-Si quieres estar enterado de las novedades de este y más eventos únete a nuestra comunidad en <strong><i>TELEGRAM</i></strong>, suscribirte a nuestro canal de <strong><i>YOUTUBE</i></strong> y activa la campanita de notificación:
-</p>
-
-@component('mail::button', ['url' => 'https://t.me/soycontabilizer', 'color' => 'green'])
-Unirme a TELEGRAM ▶︎▶︎
-@endcomponent
-
-@component('mail::button', ['url' => 'https://youtu.be/r3DkUwlrzIo', 'color' => 'red'])
-Suscribirme a YOUTUBE ▶︎▶︎
-@endcomponent
-
-<ul>
-<li>En TELEGRAM te notificaré de las novedades del evento</li>
-<li>En YOUTUBE desarrollaremos el taller día a día en vivo</li>
-</ul>
 
 <h1 style="text-align: center;">Contenido y cronograma</h1>
 

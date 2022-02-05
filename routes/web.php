@@ -161,10 +161,10 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 
 /*Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');*/
 
-/*Route::get('courses/test', function(){	
+Route::get('courses/test', function(){	
 	$user = App\Suscriber::find(1);	
   return (new App\Mail\DetripsRaffleEmail($user))->render(); 
-});*/
+});
 
 /*Route::get('courses/test', function(){	
 	$data = [
