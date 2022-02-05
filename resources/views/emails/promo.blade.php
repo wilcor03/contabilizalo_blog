@@ -16,7 +16,7 @@
 Ver Clase >>
 @endcomponent
 
-<h1 style="text-align: center;">QUIERO QUE HAGAS PARTE DE LA CONTABILIZALO ACADEMY</h1>
+<h1 style="text-align: center; background:red; color:white;">QUIERO QUE HAGAS PARTE DE LA <i>CONTABILIZALO ACADEMY</i></h1>
 <h2 style="text-align: center; color:grey;">y seas un ConTabilizer nivel PRO</h2>
 
 <p>✅ <strong>Aprovecha esta super oportunidad por TIEMPO LIMITADO:</strong><br>
