@@ -25,7 +25,7 @@
 Acceder >>
 @endcomponent
 
-<p>Únete a nuestra comunidad de TELEGRAM para estar informado</p>
+<p>Únete a nuestra comunidad de TELEGRAM para estar informado de clases en vivo, eventos, nuevas actualizaciones y mucho más.</p>
 
 @component('mail::button', ['url' => 'https://t.me/soycontabilizer', 'color' => 'blue'])
 Unirme a TELEGRAM >>
