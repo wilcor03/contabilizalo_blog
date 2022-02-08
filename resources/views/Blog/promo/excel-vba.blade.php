@@ -413,7 +413,9 @@
 	  	<div>
 	  		<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20me%20gustaría%20tener%20mas%20información%20acerca%20del%20curso." target="_blank" class="waves-effect waves-light btn-large green"><i class="material-icons left">message</i>¿TIENES PREGUNTAS?</a>	
 
-	  		<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20me%20gustaría%20tener%20mas%20información%20acerca%20del%20curso." target="_blank" style="position: fixed; right: 30px; bottom: 30px;" class="btn-floating pulse btn-large waves-effect waves-light green"><i class="material-icons">message</i></a>
+	  		<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20me%20gustaría%20tener%20mas%20información%20acerca%20del%20curso." target="_blank" style="position: fixed; right: 30px; bottom: 30px;" class="btn-floating pulse btn-large waves-effect waves-light green">
+	  			
+	  		</a>
 	  	</div>
 
 

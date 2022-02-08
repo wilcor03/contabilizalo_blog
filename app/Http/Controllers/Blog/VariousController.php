@@ -59,7 +59,7 @@ class VariousController extends Controller
 
 
   public function certification(){
-    //return redirect()->to("https://pay.hotmart.com/W50538853D?checkoutMode=10");
+    return redirect()->to("https://academy.contabilizalo.com/memberships");
     //return $this->certGener();
     /*$exam = Exam::first();  
     $correctAnswers = [];

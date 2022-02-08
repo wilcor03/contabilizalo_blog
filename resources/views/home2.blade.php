@@ -51,7 +51,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
         <hr>
         <div class="row">
           <div class="col">            
-            <p><i class="material-icons left">school</i> +250 Estudiantes</p>
+            <p><i class="material-icons left">school</i> +1300 Estudiantes</p>
           </div>
           <div class="col">           
             <p>
@@ -106,7 +106,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
                 </div>
               </div>
               <div class="card-action">
-                <a style="width: 100%;"  class="waves-effect waves-light btn-large full pulse modal-trigger blue darken-4" href="https://academy.contabilizalo.com/login"
+                <a style="width: 100%;"  class="waves-effect waves-light btn-large full pulse modal-trigger blue darken-4" href="https://academy.contabilizalo.com/memberships"
                 >
                 <i class="material-icons right">keyboard_arrow_right</i>Registrate ahora</a>
               </div>

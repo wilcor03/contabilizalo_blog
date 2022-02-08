@@ -37,8 +37,6 @@ class UserController extends Controller
 
     $publicFreeCourses = $settings[2]['opt_values'];
 
-
-
     //dd($post);
 
     /*Cache::tags(['Post'])->rememberForever($slug, function() use($slug){
