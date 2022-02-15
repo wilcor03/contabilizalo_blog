@@ -152,7 +152,37 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
   @endforeach
   </div>
 
-  
+  <div class="row">
+  @foreach($coursesLists['list_2'] as $course)
+    <div class="col s12 m3">
+      <div class="card" style="box-shadow: none;">
+        <div class="card-image">
+          <img src="https://academy.contabilizalo.com{{ $course['imgs_path']['mockup'] }}"
+          style="max-width: 80%; margin: auto;"
+          >    
+        </div>  
+        <div class="card-content center-align">
+          <span class="card-title">{{ $course['title'] }}</span>
+          <p class="red-text">
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+          </p>
+          <p>
+            {{ Str::limit($course['complements']['mockup_desc'], 100) }}
+          </p>
+        </div>
+        <div class="card-action center-align">
+          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/courses/{{ $course['slug'] }}">Ver curso</a>
+        </div>
+      </div>
+    </div>
+  @endforeach
+  </div>
+
+
   <h2 style="font-size: 1.5rem;" class="center-align">
     No te compartimos un curso, te enseñamos DESDE CERO los pasos del éxito!
   </h2>
