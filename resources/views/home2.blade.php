@@ -145,7 +145,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
           </p>
         </div>
         <div class="card-action center-align">
-          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/courses/{{ $course['slug'] }}">Ver curso</a>
+          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/{{ $course['slug'] }}">Ver curso</a>
         </div>
       </div>
     </div>
