@@ -127,7 +127,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
     <div class="col s12 m3">
       <div class="card" style="box-shadow: none;">
         <div class="card-image">
-          <img src="https://academy.contabilizalo.com/courses{{ $course['imgs_path']['mockup'] }}"
+          <img src="https://academy.contabilizalo.com{{ $course['imgs_path']['mockup'] }}"
           style="max-width: 80%; margin: auto;"
           >    
         </div>  
@@ -145,7 +145,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
           </p>
         </div>
         <div class="card-action center-align">
-          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/{{ $course['slug'] }}">Ver curso</a>
+          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/courses/{{ $course['slug'] }}">Ver curso</a>
         </div>
       </div>
     </div>
