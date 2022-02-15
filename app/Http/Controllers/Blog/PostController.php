@@ -274,7 +274,7 @@ class PostController extends Controller
     if($r->c){
       $this->saveRegisters("EXCEL PÁCTICO: ");
       //return redirect()->to('https://excel-vba-pro.contabilizalo.com/excel-para-contadores-y-financieros/');
-      return redirect()->to('https://academy.contabilizalo.com/memberships');
+      return redirect()->to('https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado');
     } elseif ($r->h) {//consultor de ruts
       $this->saveRegisters("CONSULTOR RUT: ");
       return redirect()->to('https://www.consultorcontable.com/verificador-de-rut');
@@ -288,7 +288,7 @@ class PostController extends Controller
       return redirect()->to('https://academy.contabilizalo.com/memberships');
     }   
     
-    return redirect()->to('https://academy.contabilizalo.com/memberships');
+    return redirect()->to('https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado');
     //$this->saveRegisters("CURSO VBA: ");
 
     //return redirect()->to('https://excel-vba-pro.contabilizalo.com');
