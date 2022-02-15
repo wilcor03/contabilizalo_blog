@@ -118,7 +118,41 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
     </div><!-- end row -->
   </div><!-- end container-->
 </div>
+
 <div class="container">
+  <h5 class="center-align" id="our-courses">Cursos a los que tendrás acceso de INMEDIATO</h5>
+
+  <div class="row">
+  @foreach($coursesLists['list_1'] as $course)
+    <div class="col s12 m3">
+      <div class="card" style="box-shadow: none;">
+        <div class="card-image">
+          <img src="https://academy.contabilizalo.com/courses{{ $course['imgs_path']['mockup'] }}"
+          style="max-width: 80%; margin: auto;"
+          >    
+        </div>  
+        <div class="card-content center-align">
+          <span class="card-title">{{ $course['title'] }}</span>
+          <p class="red-text">
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+           <i class="material-icons">grade</i>
+          </p>
+          <p>
+            {{ Str::limit($course['complements']['mockup_desc'], 100) }}
+          </p>
+        </div>
+        <div class="card-action center-align">
+          <a class="waves-effect waves-light btn indigo" href="https://academy.contabilizalo.com/courses/{{ $course['slug'] }}">Ver curso</a>
+        </div>
+      </div>
+    </div>
+  @endforeach
+  </div>
+
+  
   <h2 style="font-size: 1.5rem;" class="center-align">
     No te compartimos un curso, te enseñamos DESDE CERO los pasos del éxito!
   </h2>
@@ -179,65 +213,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
     </div>
     
   </div>  
-
-  <h5 class="center-align" id="our-courses">Cursos a los que tendrás acceso de INMEDIATO</h5>
-
-  <div class="row">
-    <div class="col s12 m6">
-      <ul class="collection">
-        @foreach($coursesLists->list_1 as $course)
-        <li onclick="window.location.href='https://academy.contabilizalo.com/courses/{{ $course->slug }}';" class="collection-item hoverable avatar" style="cursor:pointer;">
-          <img src="https://academy.contabilizalo.com{{ $course->imgs_path->thumbnail }}" alt="" class="circle">
-          <span class="title">{{ $course->title }}</span>
-          <p>
-            <a href="https://academy.contabilizalo.com/courses/{{ $course->slug }}">Vista previa
-              @if(in_array($course->id, $publicFreeCourses))
-                <span class="badge">GRATIS</span>
-              @endif
-            </a>
-          <br>
-            <span class="red-text">
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-            </span>
-            <!--<span>{{ json_decode($course->cache)->qualification }}</span>-->
-          </p>
-          <a href="https://academy.contabilizalo.com/courses/{{ $course->slug }}" class="secondary-content"><i class="material-icons">remove_red_eye</i></a>
-        </li>
-        @endforeach
-      </ul>
-    </div>
-    <div class="col s12 m6">
-      <ul class="collection">
-        @foreach($coursesLists->list_2 as $course)
-        <li onclick="window.location.href='https://academy.contabilizalo.com/courses/{{ $course->slug }}';" class="collection-item hoverable avatar" style="cursor:pointer;">
-          <img src="https://academy.contabilizalo.com{{ $course->imgs_path->thumbnail }}" alt="" class="circle">
-          <span class="title">{{ $course->title }}</span>
-          <p>
-            <a href="https://academy.contabilizalo.com/courses/{{ $course->slug }}">Vista previa
-              @if(in_array($course->id, $publicFreeCourses))
-                <span class="badge">GRATIS</span>
-              @endif
-            </a>
-          <br>
-            <span class="red-text">
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-             <i class="material-icons">grade</i>
-            </span>
-            <!--<span>{{ json_decode($course->cache)->qualification }}</span>-->
-          </p>
-          <a href="https://academy.contabilizalo.com/courses/{{ $course->slug }}" class="secondary-content"><i class="material-icons">remove_red_eye</i></a>
-        </li>
-        @endforeach
-      </ul>
-    </div>
-  </div>
+  
 
   <div class="row">
     <div class="col s12 m6">

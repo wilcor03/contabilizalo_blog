@@ -33,7 +33,7 @@ class UserController extends Controller
       
     $global_advantages = json_decode($settings[0]['opt_values']);
     
-    $coursesLists = json_decode($settings[1]['opt_values']);
+    $coursesLists = $settings[1]['opt_values'];
 
     $publicFreeCourses = $settings[2]['opt_values'];
 
