@@ -121,6 +121,7 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
 
 <div class="container">
   <h5 class="center-align" id="our-courses">Cursos a los que tendrás acceso de INMEDIATO</h5>
+  <br>
 
   <div class="row">
   @foreach($coursesLists['list_1'] as $course)
