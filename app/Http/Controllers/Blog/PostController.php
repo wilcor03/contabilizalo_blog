@@ -288,7 +288,7 @@ class PostController extends Controller
       return redirect()->to('https://academy.contabilizalo.com/memberships');
     }   
     
-    return redirect()->to('https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado');
+    return redirect()->to('https://academy.contabilizalo.com/memberships/macros-excel-vba');
     //$this->saveRegisters("CURSO VBA: ");
 
     //return redirect()->to('https://excel-vba-pro.contabilizalo.com');
