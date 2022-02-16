@@ -1,39 +1,69 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/email/automatiza_banner.png" />
-<div style="text-align: left;">
+<img src="https://academy.contabilizalo.com/images/emails/promo_for_excel_vba_suscribers.png" />
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Así estuvo la clase de:</p>
+<p>Actualmente estás inscrito a nuestro curso <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, sin embargo...</p>
+<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡QUEREMOS QUE SEAS PLATINUM!</h1>
 
-<i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
-<p style="text-align: left;">
-<h1 style="text-align:center;">Puedes verla completa desde Aquí</h1>
-</p>
 
-<p>Hora: <strong>20:00</strong> (Hora de colombia).</p>
+<p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY:</strong></em></p>
 
-@component('mail::button', ['url' => 'https://youtu.be/3LCUPSJ5yXw', 'color' => 'green'])
-Ver Clase >>
+<ul>
+<li>Excel, de Básico Profesional</li>
+<li>Power Query</li>
+<li>Power Pivot PRO</li>
+<li>Power BI + DAX</li>
+<li>Curso Completo de Power BI</li>
+<li>Curso Completo de Macros (Sin Programar)</li>
+<li>Curso Completo de WEB Scraping</li>
+<li>+ Actualizaciones</li>
+<li>+ Descargas</li>
+<li>+ Acceso 24/7</li>
+<li>+ Clases en vivo</li>
+</ul>
+
+<p style="color:grey;">!Y muchos beneficios más!</p>
+
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡No dejes que el tiempo avance, toma la decisión HOY!</i></h1>
+
+<p style="text-align: center;">✅ Cumple tus metas de 2022 de la mano de <strong>ConTabilizalo Academy</strong><br>
+
+@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'blue'])
+Ampliar información
 @endcomponent
-
-<h1 style="text-align: center; background:red; color:white;">QUIERO QUE HAGAS PARTE DE LA <i>CONTABILIZALO ACADEMY</i></h1>
-<h2 style="text-align: center; color:grey;">y seas un ConTabilizer nivel PRO</h2>
-
-<p>✅ <strong>Aprovecha esta super oportunidad por TIEMPO LIMITADO:</strong><br>
-
-@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=xpyz', 'color' => 'blue'])
-Acceder a la C. Academy >>
-@endcomponent
-
-</div>
 
 @component('mail::panel')
 Te veo en clase,<br>
-# Wilmer Cordoba
-ConTabilizalo.com
+# Wilmer Cordoba, ConTabilizalo Academy
+<a href="https://contabilizalo.com">ConTabilizalo.com</a>
 <br>
-<a href="https://www.facebook.com/ConTabilizaloCom">Siguenos en Facebook</a>
+<a href="https://www.facebook.com/ConTabilizaloCom">Siguenos en Facebook</a> || 
+<a style="color:red;" href="https://www.youtube.com/c/Contabilizalo">Suscribete a Youtube</a>
+<hr>
+<p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">Whatsapp: +57 312 4910627 || 
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:#000;">		
+	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
+</p>
 <hr>
 <a style="font-size: 10px;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
+@endcomponent
+
+@component('mail::panel')
+<div style="background: #000; padding:5px;">
+<p style="color:#babcbf; font-size: 0.7rem; text-align: center;"><strong><span style=color:yellow;">ConTabilizalo Academy</span>,</strong> es una plataforma online dedicada a impartir conocimiento y generación de valor a sus estudiantes y/o socios.</p>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">De esta manera ofrecemos contenido de alto valor de fácil acceso a personas que deseen aprender desde cero, reforzar sus conocimientos y potencializar sus estudios y/o carreras.</p>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">Trabajamos en ayudarte a adquirir de la manera efectiva conocimientos en Excel, programación y tecnologías del futuro.</p>
+<hr>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">
+	Siguenos en redes: <a style="color:yellow;" href="https://www.youtube.com/c/Contabilizalo">Youtube</a> | <a style="color:yellow;" href="https://www.facebook.com/ConTabilizaloCom">Facebook</a>
+</p>
+<br>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">Respetamos tu privacidad, todos tus datos están seguros con nosotros. Si deseas dejar de recibir estos correos, haz clic aquí:
+<a style="font-size: 10px; text-align: center; color:yellow;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
+</p>
+<p style="text-align: center; color:#98ff98;">Whatsapp: +57 312 4910627 || 
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:yellow;">Contactar>></a>
+</p>
+</div>
 @endcomponent
 @endcomponent
