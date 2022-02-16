@@ -59,7 +59,9 @@ class SendEmail extends Command
     //::whereIn('email', INSCRITOS) 
                               //20318  id wilcor03@gmail 
 
-    //28664-29685 ULTIMO ID DE SUSCRIPTORES a webinarjam 
+    //28664-29685 ULTIMO ID DE SUSCRIPTORES a webinarjam
+
+    //vba promo id-inicio 29690- id fin-30469 
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])

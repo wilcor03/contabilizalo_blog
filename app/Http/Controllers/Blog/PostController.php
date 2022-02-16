@@ -323,7 +323,7 @@ class PostController extends Controller
       ...
       <script>
         setTimeout(() => {
-          window.location.href="https://contabilizalo.com/cursos/certificados"
+          window.location.href="https://academy.contabilizalo.com/memberships"
         }, 2000)
       </script>
       ';
