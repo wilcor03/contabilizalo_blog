@@ -58,7 +58,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'no-reply@contabilizalo.com'),
-        'name' => env('MAIL_FROM_NAME', 'Wilmer C. - ConTabilizalo'),
+        'name' => env('MAIL_FROM_NAME', 'Wilmer - Hotmart - ConTabilizalo'),
     ],
 
     /*

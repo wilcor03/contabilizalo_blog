@@ -33,6 +33,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {
-        return $this->subject("💥Ya eres parte de la Familia EXCEL VBA PRO - ConTabilizalo!")->markdown('emails.promo');
+        return $this->subject("⏰ Aún estás a tiempo - Te veo en clase!")->markdown('emails.promo');
     }
 }

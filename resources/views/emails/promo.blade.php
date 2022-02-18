@@ -1,10 +1,9 @@
 @component('mail::message')
-<img src="https://academy.contabilizalo.com/images/emails/promo_for_excel_vba_suscribers.png" />
+<img src="https://academy.contabilizalo.com/images/emails/estas_a_tiempo.png" />
 <br>
-<p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Actualmente estás inscrito a nuestro curso <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, sin embargo...</p>
-<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡QUEREMOS QUE SEAS PLATINUM!</h1>
-
+<p><strong>{{ strtoupper($suscriber->name) }}, todavía se puede!</strong></p>
+<p>Ya eres <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, y por ser parte de la familia obtienes estos beneficios!</p>
+<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡ESTÁS A TIEMPO DE CONVERTIRTE EN PLATINUM POR PRECIO EXCLUSIVO!</h1>
 
 <p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY:</strong></em></p>
 
@@ -24,12 +23,12 @@
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
 
-<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡No dejes que el tiempo avance, toma la decisión HOY!</i></h1>
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡El reloj corre, pero aún estás a tiempo!</i></h1>
 
-<p style="text-align: center;">✅ Cumple tus metas de 2022 de la mano de <strong>ConTabilizalo Academy</strong><br>
+<p style="text-align: center;">✅ Queremos que disfrutes de TODO ahora y en el futuro.<br>
 
 @component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'blue'])
-Ampliar información
+Me interesa
 @endcomponent
 
 @component('mail::panel')
@@ -40,7 +39,9 @@ Te veo en clase,<br>
 <a href="https://www.facebook.com/ConTabilizaloCom">Siguenos en Facebook</a> || 
 <a style="color:red;" href="https://www.youtube.com/c/Contabilizalo">Suscribete a Youtube</a>
 <hr>
-<p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">Whatsapp: +57 312 4910627 || 
+<p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">
+<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:#000;">
+Whatsapp: +57 312 4910627</a> || 
 	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:#000;">		
 	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
 </p>

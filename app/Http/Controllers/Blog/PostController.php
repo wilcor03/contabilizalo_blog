@@ -300,10 +300,7 @@ class PostController extends Controller
     //return redirect()->to('https://go.hotmart.com/H42856436B');
     //
     //udemy
-    //https://www.udemy.com/course/de-0-a-experto-en-macros-y-vba-excel-facil-para-humanos/?referralCode=E7FC50E0FB91493D69A3
-    
-
-    
+    //https://www.udemy.com/course/de-0-a-experto-en-macros-y-vba-excel-facil-para-humanos/?referralCode=E7FC50E0FB91493D69A3    
   }
 
   public function deleteSuscriber(Request $r){    
