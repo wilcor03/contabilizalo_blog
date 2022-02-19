@@ -1,13 +1,14 @@
 @component('mail::message')
 <img src="https://academy.contabilizalo.com/images/emails/promo_for_excel_vba_suscribers.png" />
 <br>
-<p><strong>{{ strtoupper($suscriber->name) }}, todavía se puede!</strong></p>
-<p>Ya eres alumno de <em style="color:#f1853b;"><strong>EXCEL</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia queremos que seas PLATINUM!</p>
-<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡ESTÁS A TIEMPO DE CONVERTIRTE EN PLATINUM POR PRECIO EXCLUSIVO!</h1>
+<p><strong>{{ strtoupper($suscriber->name) }}, queremos premiarte!</strong></p>
+<p>Ya eres alumno de <em style="color:#f1853b;"><strong>EXCEL</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia queremos que aproveches esta opción POR TIEMPO LIMITADO!</p>
+<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡CONVIERTETE HOY EN UN ALUMNO PLATINUM!</h1>
 
 <p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY <span style="color:red;">DE POR VIDA:</span></strong></em></p>
 
 <ul>
+<li>Excel 0 a 100 (Power Query, Power Pivot)</li>
 <li>Curso Completo de Power BI + DAX</li>
 <li>Curso Completo de Macros (Sin Programar)</li>
 <li>Curso completo Excel VBA</li>
@@ -23,7 +24,7 @@
 
 <h1 style="text-align: center;color:red; font-size: 1.7rem;">¡El reloj corre, pero aún estás a tiempo!</i></h1>
 
-<p style="text-align: center;">✅ Queremos que disfrutes de TODO ahora y en el futuro.<br>
+<p style="text-align: center;">✅ Cosas nuevas te esperan en EXCEL y tecnologías del futuro.<br>
 
 @component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'blue'])
 Me interesa
