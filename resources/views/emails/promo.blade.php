@@ -1,24 +1,22 @@
 @component('mail::message')
-<img src="https://academy.contabilizalo.com/images/emails/estas_a_tiempo.png" />
+<img src="https://academy.contabilizalo.com/images/emails/promo_for_excel_vba_suscribers.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}, todavía se puede!</strong></p>
-<p>Ya eres <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia obtienes estos beneficios!</p>
+<p>Ya eres alumno de <em style="color:#f1853b;"><strong>EXCEL</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia queremos que seas PLATINUM!</p>
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡ESTÁS A TIEMPO DE CONVERTIRTE EN PLATINUM POR PRECIO EXCLUSIVO!</h1>
 
-<p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY:</strong></em></p>
+<p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY <span style="color:red;">DE POR VIDA:</span></strong></em></p>
 
 <ul>
-<li>Excel, de Básico Profesional</li>
-<li>Power Query</li>
-<li>Power Pivot PRO</li>
-<li>Power BI + DAX</li>
-<li>Curso Completo de Power BI</li>
+<li>Curso Completo de Power BI + DAX</li>
 <li>Curso Completo de Macros (Sin Programar)</li>
+<li>Curso completo Excel VBA</li>
 <li>Curso Completo de WEB Scraping</li>
-<li>+ Actualizaciones</li>
+<li>+ Actualizaciones de por vida</li>
 <li>+ Descargas</li>
 <li>+ Acceso 24/7</li>
 <li>+ Clases en vivo</li>
+<li>+ Certificado por cada curso</li>
 </ul>
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
@@ -40,9 +38,9 @@ Te veo en clase,<br>
 <a style="color:red;" href="https://www.youtube.com/c/Contabilizalo">Suscribete a Youtube</a>
 <hr>
 <p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">
-<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:#000;">
+<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20y%20quiero%20ser%20PLATINUM" style="color:#000;">
 Whatsapp: +57 312 4910627</a> || 
-	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:#000;">		
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20y%20quiero%20ser%20PLATINUM" style="color:#000;">		
 	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
 </p>
 <hr>
@@ -63,7 +61,7 @@ Whatsapp: +57 312 4910627</a> ||
 <a style="font-size: 10px; text-align: center; color:yellow;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
 </p>
 <p style="text-align: center; color:#98ff98;">Whatsapp: +57 312 4910627 || 
-	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20VBA%20PRO,%20y%20quiero%20ser%20PLATINUM" style="color:yellow;">Contactar>></a>
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20[Alumno],%20EXCEL%20y%20quiero%20ser%20PLATINUM" style="color:yellow;">Contactar>></a>
 </p>
 </div>
 @endcomponent
