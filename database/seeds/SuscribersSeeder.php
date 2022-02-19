@@ -29,8 +29,8 @@ class SuscribersSeeder extends Seeder
       	$exists = Suscriber::where('email', $s[0])->exists();
       	if($exists){
       		//continue;
-          $s = Suscriber::where('email', $s[0])->first();
-          $s->delete();
+          $sy = Suscriber::where('email', $s[0])->first();
+          $sy->delete();
       	}
         
       	$sus = new Suscriber;
