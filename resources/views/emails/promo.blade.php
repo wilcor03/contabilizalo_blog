@@ -2,7 +2,7 @@
 <img src="https://academy.contabilizalo.com/images/emails/estas_a_tiempo.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}, todavía se puede!</strong></p>
-<p>Ya eres <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, y por ser parte de la familia obtienes estos beneficios!</p>
+<p>Ya eres <em style="color:#f1853b;"><strong>EXCEL VBA PRO</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia obtienes estos beneficios!</p>
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡ESTÁS A TIEMPO DE CONVERTIRTE EN PLATINUM POR PRECIO EXCLUSIVO!</h1>
 
 <p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY:</strong></em></p>

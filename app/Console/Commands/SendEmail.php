@@ -61,7 +61,8 @@ class SendEmail extends Command
 
     //28664-29685 ULTIMO ID DE SUSCRIPTORES a webinarjam
 
-    //vba promo id-inicio 29690- id fin-30469 
+    //vba promo id-inicio 29690- id fin-30469
+    //excel  
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
