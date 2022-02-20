@@ -33,6 +33,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {
-        return $this->subject("💝Quiero que hagas parte de la familia")->markdown('emails.promo-no-affiliates');
+        return $this->subject("🟢Te saludo desde ConTabilizalo y quiero hacerte una invitación")->markdown('emails.promo-no-affiliates');
     }
 }

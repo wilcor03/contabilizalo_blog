@@ -2,7 +2,7 @@
 <img src="https://academy.contabilizalo.com/images/emails/has_parte_de_la_familia.png" />
 <br>
 <p><strong>HOLA, {{ strtoupper($suscriber->name) }}</strong></p>
-<p>Quiero que hagas parte de la familia <strong>ConTabilizalo Academy - Hotmart</strong> con el mega mega bono <span style="color:white; background: #5754f1; padding:4px;">SER-PRO</span></p>
+<p>Ya nos conoces y estuviste con nosotros, ahora queremos que hagas parte de la familia <strong>ConTabilizalo Academy - Hotmart</strong>, de manera oficial.</p>
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡No accedes a un curso, DISFRUTAS DE TODOS LOS CURSOS Y CONTENIDOS!</h1>
 
 <p style="color:grey; text-align:center;">Tendrás acceso a los siguientes cursos de manera inmediata:</p>
@@ -29,7 +29,7 @@
 
 <p style="text-align: center;">✅ No aprendes Excel. Conviertes Excel en un estilo de vida.<br>
 
-@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=xpyz', 'color' => 'blue'])
+@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz', 'color' => 'blue'])
 Me interesa
 @endcomponent
 
