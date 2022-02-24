@@ -64,6 +64,7 @@ class SendEmail extends Command
     //vba promo id-inicio 29690- id fin-30469
     //excel 30470 - 30564
     //preinscritos 30565 - 31104
+    //pasaron examen 31105 - 31949
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
