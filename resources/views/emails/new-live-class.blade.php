@@ -1,5 +1,5 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/emails/clase_en_vivo_24_febrero.png" />
+<img src="https://contabilizalo.com/images/email/clase_en_vivo_24_febrero.png" />
 <br>
 <p><strong>HOLA, {{ strtoupper($suscriber->name) }}</strong></p>
 <p>Hoy tendremos clase en vivo (GRATUITA) en nuestro canal de <span style="color:white; background: red; padding: 6px;border-radius: 6px;">YouTube</span><strong> (ConTabilizaloCom)</strong> y queremos que asistas.</p>
@@ -12,9 +12,17 @@
 <li><strong>DÍA: 24 de Febrero de 2022.</strong></li>
 <li><strong>HORA: 7:00 PM (Hora Colombiana)</strong></li>
 <li><strong>Donde:</strong> por nuestro canal de Youtube (ConTabilizalo)</li>
+<li><strong>link de acceso:</strong> <a href="https://youtu.be/Pu0YtFKHfI4">https://youtu.be/Pu0YtFKHfI4</a></li>
 </ul>
 <br>
 <p><strong>¿Que debo hacer para acceder?.</strong> Solo ingresar en el siguiente enlace a las 7:00 PM hora colombiana</p>
+
+<ul>
+	<li>Hora Costa Rica, México: <strong>6:00PM</strong></li>
+	<li>Hora Colombia, Perú, Ecuador, Panamá: <strong>7:00PM</strong></li>
+	<li>Hora Bolivia, Venezuela: <strong>8:00PM</strong></li>
+	<li>Hora Chile, Uruguay, Paraguay, Argentina: <strong>9:00PM</strong></li>	
+</ul>
 
 <h1 style="text-align: center;color:red; font-size: 1.7rem;">¡TE VEO EN CLASE!</i></h1>
 
