@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es-ES">
   <head>
@@ -122,23 +121,7 @@
             </article>
           </section>
         </div>
-        <div class="col-sm-3 col-lg-3" align="center">
-
-        <!--<a href="https://play.google.com/store/apps/details?id=com.wilcor.detrips" title="Descarga guía turistica DeTrips" target="_blank">
-        <picture class="text-center">
-          {!! Html::image('images/banner_detrips_contabilizalo.png', 'Descarga DeTrips', ['width' => '280px','height' => '220px','class' => 'img-responsive']) !!}
-        </picture>
-        </a>-->
-
-        
-
-        <!--<a href="{{ route('promo.apl.renta.j') }}" title="Descarga Liquidador Renta Personas Jurídicas">
-        <picture class="text-center">
-          {!! Html::image('images/renta-personas-juridicas-banner.png', 'renta personas jurídicas en Excel', ['width' => '280px','height' => '220px','class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
-            box-shadow: 1px 2px 2px #000;']) !!}
-        </picture>
-        </a>
-          <br>-->   
+        <div class="col-sm-3 col-lg-3" align="center">        
           @if(Route::currentRouteName() != "promo.apl.renta.j" && Route::currentRouteName() != "promo.apl.renta")
             @if(@$post->category_id != 10)
             <script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
@@ -157,47 +140,6 @@
             @endif
           @endif
           
-          <!--<a href="{{ url('cursos/tecnicos') }}" title="Cursos Técnicos laborales Colombia">
-          <picture class="text-center">
-            {!! Html::image('images/banner_hemisferio_cursos.jpg', 'Formación técnico laboral Colombia', ['width' => '280px','height' => '220px','class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
-              box-shadow: 1px 2px 2px #000;']) !!}
-          </picture>
-          </a>-->
-
-          <!--<br>
-          <a href="{{ route('promo.apl.renta') }}" title="Descarga Liquidador Renta Personas Naturales">
-            <picture class="text-center">
-              {!! Html::image('images/banner-people-tax.png', 'renta personas naturales en Excel', ['width' => '280px','height' => '220px','class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
-                box-shadow: 1px 2px 2px #000;']) !!}
-            </picture>
-          </a>
-          <br>-->          
-          <!--<a target="_blank" href="https://trabajo.contabilizalo.com/app/auth/pre-register" title="Encontrar ofertas de empleo en Colombia">
-            <picture class="text-center">
-              {!! Html::image('images/empleo-trabajador.png', 'Encontrar trabajo en Colombia', ['width' => '280px','height' => '220px','class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
-                box-shadow: 1px 2px 2px #000;']) !!}
-            </picture>
-          </a>      
-          <br>-->
-            {{-- @if(isset($soldCategories[@$post->category_id]))  --}}
-              <!--<div class="panel panel-primary">
-                <div class="panel-body">
-
-                  <H4 class="text-danger" style="text-shadow: 1px 1px 2px #ccc">DESCARGA TODOS LOS VIDEOS Y FORMATOS DE ESTE CURSO</H4>
-                  <br>
-                  <i class="fa fa-file-video-o fa-3x text-danger" aria-hidden="true"></i> 
-                  <i class="fa fa-plus fa-2x" aria-hidden="true"></i>
-                  <i class="fa fa-file-excel-o fa-3x text-success" aria-hidden="true"></i>
-                  <i class="fa fa-plus fa-2x" aria-hidden="true"></i>
-                  <i class="fa fa-file-pdf-o fa-3x text-warning"" aria-hidden="true"></i>
-                  <hr>            
-
-                  <a href="{{ route('promo.courses', ['course' => $post->category_id]) }}" class="btn btn-primary"><i class="fa fa-download" aria-hidden="true"></i> Descargar Curso Completo</a>
-
-                </div>
-              </div>
-              <hr>-->
-            {{-- @endif --}}
           @if(Route::currentRouteName() != "promo.apl.renta.j")
           <div class="fb-page"
           data-href="https://www.facebook.com/Contabilizalocom-559714470714981/" 

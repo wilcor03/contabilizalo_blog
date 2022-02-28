@@ -129,29 +129,27 @@
 	</section>
 	@endif
 
-	@if(count($collectionOfPosts))
+	@if(isset($post->complements['menus']))
 	<section>
 		<div class="panel panel-danger">
 		  <div class="panel-heading">
 		    <h3 class="panel-title">
 		    	<i class="fa fa-list-alt fa-3x" aria-hidden="true"></i> 
 		    	Videos y Artículos Relacionados con <span class="text-uppercase">
-		    		{{ $post->hasCategory->title }}</span></h3>
+		    		{{ $post->category->title }}</span></h3>
 		  </div>
 		  <div class="panel-body">  	
 				<div class="list-group table-of-contents">            
-					@foreach($collectionOfPosts as $ps)				
-						@if($ps->id !== $post->id)
-						<a class="list-group-item" href="{{ route('post.show', $ps) }}" title="{{ $ps->title }}"> 
-						<span> {{ $ps->title }} </span>
+					@foreach($post->complements['menus'] as $ps)						
+						<a class="list-group-item" href="{{ route('post.show', $ps['slug']) }}" title="{{ $ps['title'] }}"> 
+						<span> {{ $ps['title'] }} </span>
 
-						@if(count($ps->videos))
-							<span class="pull-right">(Video) <i class="fa fa-video-camera" aria-hidden="true" style="color:#AF3E42;"></i></span>
-						@else
-						<span class="pull-right">(Texto) <i class="fa fa-file-text-o" aria-hidden="true"></i></span>
-						@endif
-						</a>		
-						@endif		
+							@if($ps['has_videos'])
+								<span class="pull-right">(Video) <i class="fa fa-video-camera" aria-hidden="true" style="color:#AF3E42;"></i></span>
+							@else
+							<span class="pull-right">(Texto) <i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+							@endif
+							</a>
 					@endforeach	
 				</div>
 			</div>
@@ -159,7 +157,7 @@
 	</section>
 	@endif
 
-	@if(count($post->postsBelongs))
+	@if(isset($post->complements['related_posts']) && count($post->complements['related_posts']))
 	<section>
 	<div class="panel panel-danger">
 	  <div class="panel-heading">
@@ -169,10 +167,10 @@
 	  </div>
 	  <div class="panel-body">  	
 			<div class="list-group table-of-contents">
-			@foreach($post->postsBelongs as $recommended)
-				<a class="list-group-item" href="{{ route('post.show', $recommended) }}" title="{{ $recommended->title }}"> 
-					<span class="text-primary">{{ $recommended->title }}</span>
-					@if(count($recommended->videos))
+			@foreach($post->complements['related_posts'] as $recomded)
+				<a class="list-group-item" href="{{ route('post.show', $recomded['slug']) }}" title="{{ $recomded['title'] }}"> 
+					<span class="text-primary">{{ $recomded['title'] }}</span>
+					@if($recomded['has_videos'])
 					<span class="pull-right">(Video) <i class="fa fa-video-camera" aria-hidden="true" style="color:#AF3E42;"></i></span>
 					@else
 						<span class="pull-right">(Texto) <i class="fa fa-file-text-o" aria-hidden="true"></i></span>
@@ -252,7 +250,7 @@
 		</div>
 	@endif	
 
-	@if(isset($collectionOfPosts))
+	@if(isset($post->complements['prev_post']) || isset($post->complements['next_post']))
 	<section>
 	<div class="panel panel-danger">
 	  <div class="panel-heading">
@@ -263,20 +261,16 @@
 	  <div class="panel-body">  
 	  	
 	  <ul class="list-inline text-center">
-	  	@if($prevPost)
-	  		@if($prevPost->id !== $principalPost->id)
-	  		<li><a title="{{ $prevPost->title }}" class="text-capitalize" href="{{ route('post.show', $prevPost) }}"><!--<small class="hidden-xs hidden-sm hidden-md">({{ str_limit($prevPost->title, 30) }})</small>--> <span class="btn btn-warning btn-sm"> <i class="fa fa-long-arrow-left" aria-hidden="true"></i> Anterior</span></a></li>
-	  		@endif
+	  	@if($post->complements['prev_post'])	  		
+	  		<li><a title="{{ $post->complements['prev_post']['title'] }}" class="text-capitalize" href="{{ route('post.show', $post->complements['prev_post']['slug']) }}"><span class="btn btn-warning btn-sm"> <i class="fa fa-long-arrow-left" aria-hidden="true"></i> Anterior</span></a></li>	  		
 	  	@endif
 
 	  	<li>	  		
-	  		<a class="btn btn-info" title="{{ $post->category->post->title }}" href="{{ route('post.show', $post->category->post) }}">INDICE DEL CURSO <i class="fa fa-list-alt" aria-hidden="true"></i></a>
+	  		<a class="btn btn-info" title="{{ $post->complements['principal_post']['title'] }}" href="{{ route('post.show', $post->complements['principal_post']['slug']) }}">INDICE DEL CURSO <i class="fa fa-list-alt" aria-hidden="true"></i></a>
 	  	</li>
 
-	  	@if($nextPost)
-	  		@if($nextPost->id !== $principalPost->id)
-	  		<li><a class="text-capitalize" title="{{ $nextPost->title }}" href="{{ route('post.show', $nextPost) }}"><span class="btn btn-warning btn-sm">Siguiente <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span> <!--<small class="hidden-xs hidden-sm hidden-md">({{ str_limit($nextPost->title, 30) }})</small></a></li>-->
-	  		@endif
+	  	@if($post->complements['next_post'])	  		
+	  		<li><a class="text-capitalize" title="{{ $post->complements['next_post']['title'] }}" href="{{ route('post.show', $post->complements['next_post']['slug']) }}"><span class="btn btn-warning btn-sm">Siguiente <i class="fa fa-long-arrow-right" aria-hidden="true"></i></span> 
 	  	@endif
 	  </ul>
 		</div>
@@ -331,7 +325,7 @@
 				    </div>
 				  </li>
 				  @endif
-				@endforeach	
+				@endforeach
 			</ul>
 		</div>
 	</div>
@@ -359,9 +353,9 @@
     }
   </script>
 
-  <script type='text/javascript' src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'>    
+  <!--<script type='text/javascript' src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'>    
   </script>
-  <script type='text/javascript'>  	/*(function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text'; /*
+  <script type='text/javascript'>  	(function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text'; 
  
 $.extend($.validator.messages, {
   required: "Este campo es obligatorio.",
@@ -381,6 +375,6 @@ $.extend($.validator.messages, {
   range: $.validator.format("Por favor, escribe un valor entre {0} y {1}."),
   max: $.validator.format("Por favor, escribe un valor menor o igual a {0}."),
   min: $.validator.format("Por favor, escribe un valor mayor o igual a {0}.")
-});}(jQuery));var $mcj = jQuery.noConflict(true);*/</script>
+});}(jQuery));var $mcj = jQuery.noConflict(true);</script>-->
 <!--End mc_embed_signup-->
 @endsection

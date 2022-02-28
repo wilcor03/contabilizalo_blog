@@ -43,12 +43,11 @@ class RouteServiceProvider extends ServiceProvider
         Route::bind('post', function($value){  
 
           $minutes = config('custom.cache.time_duration_in_post');     
-          $post = Cache::remember($value, $minutes, function() use($value){ 
-
+          $post = Cache::remember($value, $minutes, function() use($value){
             if(!auth()->check()){
               $post =  Post::where('slug', $value)
                         ->where('status', 'public')
-                        ->with('videos', 'comments', 'images', 'files', 'posts', 'postsBelongs', 'hasCategory', 'comments.parentComment', 'category.post')                       
+                        /*->with('videos', 'comments', 'images', 'files', 'posts', 'postsBelongs', 'hasCategory', 'comments.parentComment', 'category.post')*/
                         ->first();  
             }else{
               $post =  Post::where('slug', $value)                        
@@ -59,10 +58,11 @@ class RouteServiceProvider extends ServiceProvider
             return $post;
           });          
 
-          if(\Route::currentRouteName() == 'post.show'){
-            //pass category post like menu
+          if(\Route::currentRouteName() == 'post.show'){            
+            //pass category post like menu            
             View::composer('layouts.Blog.cerulean_bwacth', function ($view) use($post) {
-              $posts = $post->category->posts()->get(['title', 'slug']);//All posts of category
+              $posts = $post->category->posts()->get(['title', 'slug']);//All posts of category              
+
               $view->with(['menus' => $posts, 'cat_name' => $post->category->title]);
             });
           }

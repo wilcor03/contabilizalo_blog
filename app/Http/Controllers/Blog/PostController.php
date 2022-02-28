@@ -108,27 +108,31 @@ class PostController extends Controller
   {
     //Cache::forget('postsCat'.$post->category_id);
     //Cache::flush(); 
-    $collectionOfPosts = [];
+
+    //dd($post->postsBelongs);
+
+    //dd($post->complements);
+
+    /*$collectionOfPosts = [];
     if($post->category->post->id === $post->id)
     {
       $collectionOfPosts = $this->post->_getCollectionCategory($post);
-    }
+    }*/
 
-    $principalPost = $this->post->_principalPost($post);
+    //dd($post->complements['menus']);
+
+    //dd($post->complements['related_posts']);
+
+    /*$principalPost = $this->post->_principalPost($post);
 
     $prevPost = $this->post->_previousPost($post);
-    $nextPost = $this->post->_nextPost($post);
+    $nextPost = $this->post->_nextPost($post);*/
 
     //$soldCategories = $this->post->setSellingCourses();
     //dd($soldCategories);
 
     return view('Blog.post.show', compact(
-                                  'post', 
-                                  'prevPost', 
-                                  'nextPost', 
-                                  'collectionOfPosts', 
-                                  'principalPost',
-                                  //'soldCategories'
+                                  'post'
                                 ));
   }
 

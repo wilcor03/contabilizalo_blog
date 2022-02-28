@@ -79,7 +79,7 @@ class PostRepository
 	  	return $value->id < $post->id;
 	  });
 
-	  $maxID    = $filtered->max('id');  
+	  $maxID    = $filtered->max('id');
 
     $prevPost = $filtered->first(function ($value, $key) use($maxID){
 		  return $value->id === $maxID;

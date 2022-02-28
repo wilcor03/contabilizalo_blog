@@ -21,6 +21,10 @@ class Post extends Model
  	protected $table = 'posts';
  	protected $fillable = ['title', 'description', 'slug', 'status', 'meta_keywords', 'meta_description'];
 
+  protected $casts = [
+    'complements' => 'array'
+  ];
+
  	/*-------------------------
 	! ACCESSORS
  	-------------------------*/
