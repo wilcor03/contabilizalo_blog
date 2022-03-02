@@ -33,6 +33,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {
-        return $this->subject("🔥Así estuvo la clase de Excel Power Pivot y Tablas dinámicas")->markdown('emails.asi-estuvo-la-clase');
+        return $this->subject("🔴 Nueva clase en VIVO - Formularios en Excel VBA")->markdown('emails.new-live-class');
     }
 }
