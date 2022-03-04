@@ -5,6 +5,11 @@
 <br>
 <br>
 <br>
+
+@php
+print_r(session('info'));
+@endphp
+
 <form method="POST" action="/admin/emails/alumns">
 	@csrf
   <div class="form-group">

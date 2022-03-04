@@ -54,13 +54,15 @@ class VariousController extends Controller
     $resp = $this->getData($url, true, $params);
 
     $data = [
-      'name' => $name,
-      'email' => $email,
-      'membership' => $membership,
+      'name' => $r->name,
+      'email' => $r->email,
+      'membership' => $r->membership,
       'password' => json_decode($resp)->pass
-    ];
+    ];    
 
     Mail::to($data['email'])->queue(new CourseSuscriber($data));
+
+    return redirect()->back()->with(['info' => $data]);
   }
 
   public function preinscritos(Request $r){
