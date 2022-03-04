@@ -8,6 +8,7 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Contracts\Queue\ShouldQueue;
 
 use Illuminate\Support\Str;
+use App\Setting;
 
 class DetripsRaffleEmail extends Mailable
 {
@@ -20,10 +21,12 @@ class DetripsRaffleEmail extends Mailable
      */
 
     public $suscriber;
+    public $setting;
 
     public function __construct($suscriber)
     {
         $this->suscriber = $suscriber;
+        $this->setting = Setting::where('option', 'home_courses_list')->first();
     }
 
     /**
@@ -32,7 +35,7 @@ class DetripsRaffleEmail extends Mailable
      * @return $this
      */
     public function build()
-    {
-        return $this->subject("🔴 Nueva clase en VIVO - Formularios en Excel VBA")->markdown('emails.new-live-class');
+    {        
+        return $this->subject("Accede a estos 7 Cursos - Tiempo limitado!")->markdown('emails.promo');
     }
 }

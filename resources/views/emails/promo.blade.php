@@ -1,23 +1,55 @@
 @component('mail::message')
-<img src="https://academy.contabilizalo.com/images/emails/promo_for_excel_vba_suscribers.png" />
+<img src="https://contabilizalo.com/images/email/email_ale_accedes_a_todo.png" />
 <br>
-<p><strong>{{ strtoupper($suscriber->name) }}, queremos premiarte!</strong></p>
-<p>Ya eres alumno de <em style="color:#f1853b;"><strong>EXCEL</strong></em>, en <strong>ConTabilizalo - Hotmart</strong> y por ser parte de la familia queremos que aproveches esta opción POR TIEMPO LIMITADO!</p>
-<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">¡CONVIERTETE HOY EN UN ALUMNO PLATINUM!</h1>
+<p><strong>{{ strtoupper($suscriber->name) }}, Ya eres parte de la familia!</strong></p>
+<p>Sin embargo queremos que accedas a todos nuestros cursos <em style="color:#f1853b;"><strong>EXCEL PRO</strong></em>, en <strong>ConTabilizalo</strong> y por eso NO queremos darte solo un curso, te lo queremos dar <strong>TODOOO!</strong></p>
 
-<p style="color:grey; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY <span style="color:red;">DE POR VIDA:</span></strong></em></p>
+<h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">
+	ACCEDES A TODOS ESTOS CURSOS
+</h1>
+<div>
+	<div style="max-width:49%; float: left;">
+		@foreach($setting['opt_values']['list_1'] as $set)
+		<div>	
+			<div style="max-width: 70%; margin: auto;">
+				<img src="https://academy.contabilizalo.com/{{ $set['imgs_path']['mockup']}}">
+			</div>
+			<h2 style="text-align:center;margin-top: 10px; color:orange;">{{ $set['title'] }}</h2>	
+			<p style="text-align:center;">
+				{{ Str::limit($set['complements']['mockup_desc'], 100) }}
+			</p>
+			
+		</div>
+		@endforeach
+	</div>
 
+	<div style="max-width: 49%; float: left;">
+		@foreach($setting['opt_values']['list_2'] as $set)
+		<div>	
+			<div style="max-width: 70%; margin: auto;">
+				<img src="https://academy.contabilizalo.com/{{ $set['imgs_path']['mockup']}}">
+			</div>
+			<h2 style="text-align:center;margin-top: 10px; color:orange;">{{ $set['title'] }}</h2>	
+			<p style="text-align:center;">
+				{{ Str::limit($set['complements']['mockup_desc'], 100) }}
+			</p>			
+		</div>
+		@endforeach
+	</div>
+</div>
+
+<hr>	
+<div style="clear:both;">
+
+<h1 style="background: green; color:white; text-align:center;">Tendrás acceso a TODO el contenido de la <em><strong>CONTABILIZALO ACADEMY <span style="color:yellow;">DE POR VIDA:</span></strong></em></h1>
 <ul>
-<li>Excel 0 a 100 (Power Query, Power Pivot)</li>
-<li>Curso Completo de Power BI + DAX</li>
-<li>Curso Completo de Macros (Sin Programar)</li>
-<li>Curso completo Excel VBA</li>
-<li>Curso Completo de WEB Scraping</li>
 <li>+ Actualizaciones de por vida</li>
 <li>+ Descargas</li>
 <li>+ Acceso 24/7</li>
 <li>+ Clases en vivo</li>
 <li>+ Certificado por cada curso</li>
+<li>+ Acceso desde cualquier país</li>
+<li>+ Aprende a tu ritmo</li>
 </ul>
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
@@ -26,8 +58,10 @@
 
 <p style="text-align: center;">✅ Cosas nuevas te esperan en EXCEL y tecnologías del futuro.<br>
 
+</div>
+
 @component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'blue'])
-Me interesa
+Quiero acceder a TODO >>
 @endcomponent
 
 @component('mail::panel')
