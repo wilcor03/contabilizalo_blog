@@ -5,7 +5,7 @@ Route::group(['middleware' => 'auth.basic'], function(){
 
 	Route::group(['prefix' => 'admin'], function(){
 		Route::get('administracion', ['as' => 'dashboard', 'uses' => 'UserController@dashboard']);
-		
+
 		Route::group(['namespace' => 'Blog'], function() {
 			/*
 			!-----------------------------------------------
@@ -62,6 +62,8 @@ Route::group(['middleware' => 'auth.basic'], function(){
 			! VARIOUS
 			!--------------------------------------------*/
 			Route::get('get-url', 'PostController@getUrl');
+			Route::get('/emails/alumns', 'VariousController@sendRegisterEmail');
+			Route::post('/emails/alumns', 'VariousController@postSendEmailRegister');
 
 		});
 	});

@@ -20,7 +20,6 @@ use Dompdf\Options;
 use App\Preinscrito;
 use App\Suscriber;
 
-
 use Endroid\QrCode\Color\Color;
 use Endroid\QrCode\Encoding\Encoding;
 use Endroid\QrCode\ErrorCorrectionLevel\ErrorCorrectionLevelLow;
@@ -32,6 +31,37 @@ use Endroid\QrCode\Writer\PngWriter;
 
 class VariousController extends Controller
 {
+  public function __construct(){    
+    $ch = curl_init();
+    Self::setConfigCH($ch);
+    $this->cookie_file = "/tmp/".time();
+  }
+
+  public function sendRegisterEmail(){
+    return view('various.email-subscriber');
+  }
+
+  public function postSendEmailRegister(Request $r){
+    
+    $url = "https://academy.contabilizalo.com/payment/events/manual";    
+
+    $params = [
+      'name' => $r->name,
+      'email' => $r->email,
+      'membership' => $r->membership      
+    ];
+
+    $resp = $this->getData($url, true, $params);
+
+    $data = [
+      'name' => $name,
+      'email' => $email,
+      'membership' => $membership,
+      'password' => json_decode($resp)->pass
+    ];
+
+    Mail::to($data['email'])->queue(new CourseSuscriber($data));
+  }
 
   public function preinscritos(Request $r){
     if($r->isMethod('post')){      
@@ -339,5 +369,30 @@ class VariousController extends Controller
     return view('academy.users.create');
   }
 
+  private function getData($url, $is_POST = FALSE, $params = []){
+    $ch = $this->ch;
+    $cookie_file = $this->cookie_file;
+    curl_setopt($ch, CURLOPT_URL, $url);
+    curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0');
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array("Accept-Language: es-es,en"));
+    curl_setopt($ch, CURLOPT_TIMEOUT, 10);
+    curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
+    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+    curl_setopt($ch, CURLOPT_COOKIEFILE, $cookie_file);
+    curl_setopt($ch, CURLOPT_COOKIEJAR, $cookie_file); 
+    curl_setopt($ch, CURLOPT_POST, $is_POST);
+    if($is_POST){
+      curl_setopt($ch, CURLOPT_POSTFIELDS, $params);  
+    }
+
+    $result = curl_exec($ch);
+    $error = curl_error($ch);           
+
+    return $result;
+  }
+
+  private function setConfigCH($ch){
+    $this->ch = $ch;
+  }
 
 }
