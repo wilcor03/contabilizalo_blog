@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("Accede a estos 7 Cursos - Tiempo limitado!")->markdown('emails.promo');
+        return $this->subject("Accede a estos 7 Cursos - Tiempo limitado!")->markdown('emails.new-live-class');
     }
 }

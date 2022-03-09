@@ -1,20 +1,21 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/email/clase_en_vivo_03_marzo_2022.png" />
+<img src="https://contabilizalo.com/images/email/clase_en_vivo_10_marzo_2022.png" />
 <br>
 <p><strong>HOLA, {{ strtoupper($suscriber->name) }}</strong></p>
-<p>Mañana Jueves 03 de Marzo de 2022 habrá nueva clase en VIVO en <span style="color:white; background: red; padding: 6px;border-radius: 6px;">YouTube</span><strong> (ConTabilizaloCom)</strong> y queremos que asistas.</p>
+<p>HOY Jueves 10 de Marzo de 2022 habrá nueva clase en VIVO en <span style="color:white; background: red; padding: 6px;border-radius: 6px;">YouTube</span><strong> (ConTabilizaloCom)</strong> y queremos que asistas.</p>
 <p style="text-align: center;"><strong>TEMA:</strong></p>
 <h1 style="text-align:center; background: #931414; color:white; padding: 7px 3px;">
-	FORMULARIOS CON EXCEL Y VBA PARA SISTEMA DE INVENTARIOS
+	FORMULARIOS CON EXCEL Y VBA PARA SISTEMA DE INVENTARIOS CLASE #2
 </h1>
 <br>
 <ul>
-<li><strong>DÍA: 03 de Marzo de 2022.</strong></li>
+<li><strong>DÍA: 10 de Marzo de 2022.</strong></li>
 <li><strong>HORA: 7:00 PM (Hora Colombiana)</strong></li>
 <li><strong>Donde:</strong> por nuestro canal de Youtube (ConTabilizalo)</li>
-<li><strong>link de acceso:</strong> <a href="https://youtu.be/_22rZfBlVbs">https://youtu.be/Pu0YtFKHfI4</a></li>
+<li><strong>link de acceso:</strong> <a href="https://youtu.be/oHgbYdUAPVs">https://youtu.be/oHgbYdUAPVs</a></li>
 </ul>
-<br>
+
+<h2 style="background: orange; padding:3px; text-align: center;">NOS VEMOS TODOS LOS JUEVES!</h2>
 
 <ul>
 	<li>Hora Costa Rica, México: <strong>6:00PM</strong></li>
@@ -35,12 +36,12 @@ Así te avisaremos apenas vaya a empezar la clase:<br>
 
 <p style="text-align: center;">✅ Guarda este correo para acceder a la hora indicada.<br>
 
-@component('mail::button', ['url' => 'https://youtu.be/_22rZfBlVbs', 'color' => 'red'])
+@component('mail::button', ['url' => 'https://youtu.be/oHgbYdUAPVs', 'color' => 'red'])
 Acceso a la clase
 @endcomponent
 
 <p><strong>Enlace de acceso:</strong><br>
-<a href="https://youtu.be/_22rZfBlVbs">https://youtu.be/_22rZfBlVbs</a>
+<a href="https://youtu.be/oHgbYdUAPVs">https://youtu.be/oHgbYdUAPVs</a>
 </p>
 
 @component('mail::panel')
