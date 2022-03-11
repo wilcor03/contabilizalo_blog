@@ -2,7 +2,7 @@
 <img src="https://contabilizalo.com/images/email/email_ale_accedes_a_todo.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}, Queremos que seas parte de la familia ConTabilizalo Academy</strong></p>
-<p>Accede a TODOS nuestros cursos, los de ahora y los futuros con esta super PROMO y asegura tu aprendizaje en estas y otras super tecnologías.</p>
+<p style="text-align: center;">Accede a TODOS nuestros cursos, los de ahora y los futuros con esta super PROMO y asegura tu aprendizaje en <strong>Excel</strong> y otras super tecnologías.</p>
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">
 	TODOS NUESTROS CURSOS:
 </h1>
