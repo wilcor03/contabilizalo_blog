@@ -1,9 +1,8 @@
 @component('mail::message')
 <img src="https://contabilizalo.com/images/email/email_ale_accedes_a_todo.png" />
 <br>
-<p><strong>{{ strtoupper($suscriber->name) }}, Ya eres parte de la familia!</strong></p>
-<p>Sin embargo queremos que accedas a todos nuestros cursos <em style="color:#f1853b;"><strong>EXCEL PRO</strong></em>, en <strong>ConTabilizalo</strong> y por eso NO queremos darte solo un curso, te lo queremos dar <strong>TODOOO!</strong></p>
-
+<p><strong>{{ strtoupper($suscriber->name) }}, Queremos que seas parte de la familia ConTabilizalo Academy</strong></p>
+<p>Queremos accedas a TODOS nuestros cursos, los de ahora y los futuros.</p>
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">
 	ACCEDES A TODOS ESTOS CURSOS
 </h1>
@@ -60,7 +59,7 @@
 
 </div>
 
-@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'blue'])
+@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz', 'color' => 'blue'])
 Quiero acceder a TODO >>
 @endcomponent
 
