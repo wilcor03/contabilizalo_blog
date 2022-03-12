@@ -411,10 +411,10 @@ class VariousController extends Controller
       'email' => 'required|email:rfc,dns',
     ]);
 
-    $sus = Suscriber::where('email', $r->email)->first();
-    if(!$sus){
+    //$sus = Suscriber::where('email', $r->email)->first();
+    //if(!$sus){
       $sus = new Suscriber;
-    }
+    //}
 
     $sus->email = $r->email;
     $sus->name = $r->name;
