@@ -419,9 +419,10 @@ class VariousController extends Controller
     $sus->email = $r->email;
     $sus->name = $r->name;
     $sus->phone = $r->phone;
+    $sus->type = "renta";
     $sus->save();    
 
-    //Mail::to($sus->email)->queue(new EventsEmail($sus));
+    Mail::to($sus->email)->queue(new EventsEmail($sus));
 
     return response()->json($sus);
   }
