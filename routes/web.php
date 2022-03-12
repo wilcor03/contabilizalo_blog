@@ -146,7 +146,13 @@ Route::group(['namespace' => 'Blog'], function() {
 	Route::get('payu/pago-no-exitoso', ['as' => 'payu.no.success', 'uses' => 'PostController@payStates']);
 	Route::get('payu/pago-pendiente', ['as' => 'payu.pending', 'uses' => 'PostController@payStates']);
 
-	
+	/*--------------------------------------
+		EVENTOS
+	---------------------------------------*/
+
+	Route::get('eventos/registro', ['as' => 'events.register', 'uses' => 'VariousController@register']);
+	Route::post('eventos/registro', ['as' => 'events.register-pos', 'uses' => 'VariousController@registerPost']);
+
 	//Route::post('cursos/contact', 'VariousController@contact');
 	/*Route::get('cursos/detalle/{slug}', 'VariousController@courseDetail')->name('course.detail');*/
 });
@@ -164,8 +170,8 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 /*Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');*/
 
 Route::get('courses/test', function(){	
-	$user = App\Suscriber::find(1);	
-  return (new App\Mail\DetripsRaffleEmail($user))->render(); 
+	$user = App\Suscriber::find(1);		
+  return (new App\Mail\EventsEmail($user))->render(); 
 });
 
 /*Route::get('courses/test', function(){	

@@ -4,7 +4,10 @@ namespace App\Http\Controllers\Blog;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+
 use App\Mail\CourseSuscriber;
+use App\Mail\EventsEmail;
+
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -395,6 +398,32 @@ class VariousController extends Controller
 
   private function setConfigCH($ch){
     $this->ch = $ch;
+  }
+
+  public function register(){
+    return view('events.register');
+  }
+
+  public function registerPost(Request $r){
+
+    $r->validate([
+      'name' => 'required',
+      'email' => 'required|email:rfc,dns',
+    ]);
+
+    $sus = Suscriber::where('email', $r->email)->first();
+    if(!$sus){
+      $sus = new Suscriber;
+    }
+
+    $sus->email = $r->email;
+    $sus->name = $r->name;
+    $sus->phone = $r->phone;
+    $sus->save();    
+
+    //Mail::to($sus->email)->queue(new EventsEmail($sus));
+
+    return response()->json($sus);
   }
 
 }
