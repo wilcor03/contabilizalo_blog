@@ -64,6 +64,8 @@ Route::group(['middleware' => 'auth.basic'], function(){
 			Route::get('get-url', 'PostController@getUrl');
 			Route::get('/emails/alumns', 'VariousController@sendRegisterEmail');
 			Route::post('/emails/alumns', 'VariousController@postSendEmailRegister');
+			//REGISTERS EVENTS
+			Route::get('eventos/registers', ['as' => 'events.registers', 'uses' => 'VariousController@registers']);
 
 		});
 	});

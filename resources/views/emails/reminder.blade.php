@@ -19,7 +19,7 @@
 Acceder al Webinar >>
 @endcomponent
 
-<h1 style="text-align: center; background:red; color:white;">Únete a nuestro grupo de Whatsapp. Así te notificaremos cuando vaya a iniciar la clase"</i></h1>
+<h1 style="text-align: center; background:red; color:white;">Únete a nuestro grupo de Whatsapp. Así te notificaremos cuando vaya a iniciar la clase</i></h1>
 
 @component('mail::button', ['url' => 'https://chat.whatsapp.com/LnIXR5GPu0l3I3ftPw20Ca', 'color' => 'blue'])
 Unirme al grupo Whatsapp >>

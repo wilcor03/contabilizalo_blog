@@ -427,4 +427,10 @@ class VariousController extends Controller
     return response()->json($sus);
   }
 
+  public function registers(){
+    $regs = Suscriber::where('type', 'renta')->paginate();
+    //dd($regs);
+    return view('events.registers', compact('regs'));
+  }
+
 }
