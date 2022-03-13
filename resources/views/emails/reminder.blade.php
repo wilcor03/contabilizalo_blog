@@ -1,5 +1,5 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/evento_renta_marzo.png" />
+<img src="https://contabilizalo.com/images/email/email_renta_18_marzo.png" />
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>

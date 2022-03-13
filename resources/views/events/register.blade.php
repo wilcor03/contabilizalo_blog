@@ -283,8 +283,6 @@
   <script type="text/javascript" src="/bower_components/jquery.countdown.package-2.1.0/js/jquery.countdown.js"></script>
   <script type="text/javascript" src="/bower_components/jquery.countdown.package-2.1.0/js/jquery.countdown-es.js"></script>
 
-
-
   <script type="text/javascript">
     $(function(){
 
