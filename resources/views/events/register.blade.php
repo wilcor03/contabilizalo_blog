@@ -183,7 +183,7 @@
                     <span class="card-title">Presentador:</span>
                     <h4 class="card-title" style="font-size: 2rem;">William Dusan:</h4>
                     <p class="yellow-text">consultorcontable.com</p>
-                    <p>CEO de consultorcontable.com, egresado de la universidad XXX y con mas de 10 años de Experiencia en el área contable y tributaria en Colombia.</p>
+                    <p>Contador Público, Especialista en Derecho Tributario (Universidad Externado de Colombia) Certificado en Presentación de información financiera internacional Association of Chartered Certified A A, asesor tributario. CEO de www.consultorcontable.com y con experiencia en diseño de herramientas tributarias. Coautor del libros "reforma tributaria comentada" últimas 5 reformas.</p>
                   </div>                    
                 </div>
 
