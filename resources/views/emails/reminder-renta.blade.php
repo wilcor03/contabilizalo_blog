@@ -3,7 +3,7 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Hoy es nuestra cita con William Dusan en WEBINAR</p>
+<p>Hoy es nuestra cita con William Dusan en WEBINAR, <strong>a las 8:00 PM (Hora de Colombia)</strong></p>
 
 <h1 style="background: green; color:white; text-align: center;">
 <i>RENTA PERSONAS JURÍDICAS Y DILIGENCIAMIENTO FORMATO DIAN 2516</i>

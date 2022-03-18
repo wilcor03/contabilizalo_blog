@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("💥URGENTE! Hoy es nuestra cita de Renta.")->markdown('emails.promo-buss-tax');
+        return $this->subject("💥URGENTE! Hoy es nuestra cita de Renta.")->markdown('emails.reminder-renta');
     }
 }
