@@ -28,7 +28,7 @@ class DetripsRaffleEmail extends Mailable
         $this->suscriber = $suscriber;
         //$this->setting = Setting::where('option', 'home_courses_list')->first();
     }
-
+//promo-buss-tax
     /**
      * Build the message.
      *
@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("💥URGENTE! Hoy es nuestra cita de Renta.")->markdown('emails.reminder-renta');
+        return $this->subject("💥URGENTE! Hoy es nuestra cita de Renta.")->markdown('emails.promo-buss-tax');
     }
 }

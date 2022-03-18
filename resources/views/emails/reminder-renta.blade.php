@@ -13,7 +13,7 @@
 </p>
 
 <p>Dia: 18 de Marzo de 2022.</p>
-<p>Hora: <strong>20:00</strong> (Hora de colombia).</p>
+<p>Hora: <strong>8:00 PM</strong> (Hora de Colombia).</p>
 <p>🔴 EN VIVO!</p>
 @component('mail::button', ['url' => 'https://youtu.be/2jKdVizJgV8', 'color' => 'green'])
 Acceso a la clase

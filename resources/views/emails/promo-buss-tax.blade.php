@@ -1,0 +1,73 @@
+@component('mail::message')
+<img src="https://contabilizalo.com/images/email/promo_business_tax_blue.png" />
+<br>
+<p><strong>{{ strtoupper($suscriber->name) }}, queremos que no gastes tiempo elaborando la declaración renta para personas jurídicas.</strong></p>
+<p>Es por eso que con la ayuda de <strong>William Dusan</strong> y <strong>BUSINESS TAX</strong> te apoyaremos en este propósito.</p>
+
+<hr>	
+<div style="clear:both;">
+
+<h1 style="background: green; color:white; text-align:center;"><em><strong>BUSINESS TAX <span style="color:yellow;">ES LA HERRAMIENTA QUE USAMOS PARA LIQUIDAR LA RENTA:</span></strong></em></h1>
+
+<p>Éstas son las ventajas que adquieres si obtienes tu licencia ahora:</p>
+
+<ul>
+<li>+ Herramienta Business TAX Actualizada</li>
+<li>+ Descarga de manuales y recursos</li>
+<li>+ Curso de Excel 0 a 100 en la ConTabilizalo Academy</li>
+<li>+ Validador automático de RUT</li>
+<li>+ Soporte y Capacitación en Business TAX</li>
+</ul>
+
+<p style="color:grey;">!Y muchos beneficios más!</p>
+
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡El reloj corre, pero aún estás a tiempo!</i></h1>
+
+<p style="text-align: center;">✅ Cosas nuevas te esperan con BUSINESS TAX y tecnologías de la automatización.<br>
+</div>
+
+@component('mail::button', ['url' => 'https://www.consultorcontable.com/promo-business-tax/', 'color' => 'blue'])
+Quiero todos estos beneficios >>
+@endcomponent
+
+@component('mail::panel')
+Te veo en clase,<br>
+
+# William Dusan 
+<a href="https://consultorcontable.com">Consultorcontable.com</a>
+
+#Wilmer Cordoba
+<a href="https://contabilizalo.com">ConTabilizalo.com</a>
+<br>
+<a href="https://www.facebook.com/ConTabilizaloCom">Siguenos en Facebook</a> || 
+<a style="color:red;" href="https://www.youtube.com/c/Contabilizalo">Suscribete a Youtube</a>
+<hr>
+<p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">
+<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20soy%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20mas%20informaci%C3%B3n%20de%20la%20herramienta%20%20PeopleTAX" style="color:#000;">
+Whatsapp: +57 312 4910627</a> || 
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20soy%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20mas%20informaci%C3%B3n%20de%20la%20herramienta%20%20PeopleTAX" style="color:#000;">		
+	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
+</p>
+<hr>
+<a style="font-size: 10px;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
+@endcomponent
+
+@component('mail::panel')
+<div style="background: #000; padding:5px;">
+<p style="color:#babcbf; font-size: 0.7rem; text-align: center;"><strong><span style=color:yellow;">ConTabilizalo Academy</span>,</strong> es una plataforma online dedicada a impartir conocimiento y generación de valor a sus estudiantes y/o socios.</p>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">De esta manera ofrecemos contenido de alto valor de fácil acceso a personas que deseen aprender desde cero, reforzar sus conocimientos y potencializar sus estudios y/o carreras.</p>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">Trabajamos en ayudarte a adquirir de la manera efectiva conocimientos en Excel, programación y tecnologías del futuro.</p>
+<hr>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">
+	Siguenos en redes: <a style="color:yellow;" href="https://www.youtube.com/c/Contabilizalo">Youtube</a> | <a style="color:yellow;" href="https://www.facebook.com/ConTabilizaloCom">Facebook</a>
+</p>
+<br>
+<p style="color:#babcbf; font-size: 0.6rem; text-align: center;">Respetamos tu privacidad, todos tus datos están seguros con nosotros. Si deseas dejar de recibir estos correos, haz clic aquí:
+<a style="font-size: 10px; text-align: center; color:yellow;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
+</p>
+<p style="text-align: center; color:#98ff98;">Whatsapp: +57 312 4910627 || 
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola,%20soy%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20mas%20informaci%C3%B3n%20de%20la%20herramienta%20%20PeopleTAX" style="color:yellow;">Contactar>></a>
+</p>
+</div>
+@endcomponent
+@endcomponent
