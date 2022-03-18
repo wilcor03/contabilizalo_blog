@@ -173,7 +173,7 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 
 Route::get('courses/test', function(){	
 	$user = App\Suscriber::find(1);		
-  return (new App\Mail\EventsEmail($user))->render(); 
+  return (new App\Mail\DetripsRaffleEmail($user))->render(); 
 });
 
 /*Route::get('courses/test', function(){	
