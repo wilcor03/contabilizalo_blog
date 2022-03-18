@@ -9,10 +9,10 @@
 <i>RENTA PERSONAS JURÍDICAS Y DILIGENCIAMIENTO FORMATO DIAN 2516</i>
 </h1>
 <p style="text-align: left;">
-<h1 style="text-align:center;">No faltes, puedes ingresar 5 minutos antes de de arranquemos; en este enlace:</h1>
+<h1 style="text-align:center;">No faltes, puedes ingresar 5 minutos antes de que arranquemos; en este enlace:</h1>
 </p>
 
-<p>Dia: 18 de Marzo de 2022.</p>
+<p>Dia: Viernes 18 de Marzo de 2022.</p>
 <p>Hora: <strong>8:00 PM</strong> (Hora de Colombia).</p>
 <p>🔴 EN VIVO!</p>
 @component('mail::button', ['url' => 'https://youtu.be/2jKdVizJgV8', 'color' => 'green'])
