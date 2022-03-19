@@ -3,20 +3,20 @@
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Hoy es nuestra cita con William Dusan en WEBINAR, <strong>a las 8:00 PM (Hora de Colombia)</strong></p>
+<p>en 10 minutos arranca nuestro WEBINAR EN VIVO con William Dussán, <strong>a las 8:00 PM (Hora de Colombia)</strong></p>
 
 <h1 style="background: green; color:white; text-align: center;">
 <i>RENTA PERSONAS JURÍDICAS Y DILIGENCIAMIENTO FORMATO DIAN 2516</i>
 </h1>
 <p style="text-align: left;">
-<h1 style="text-align:center;">No faltes, puedes ingresar 5 minutos antes de que arranquemos; en este enlace:</h1>
+<h1 style="text-align:center;">Conectate ahora, que yá vamos a iniciar:</h1>
 </p>
 
 <p>Dia: Viernes 18 de Marzo de 2022.</p>
 <p>Hora: <strong>8:00 PM</strong> (Hora de Colombia).</p>
 <p>🔴 EN VIVO!</p>
 @component('mail::button', ['url' => 'https://youtu.be/2jKdVizJgV8', 'color' => 'green'])
-Acceso a la clase
+Unirme a la Clase >
 @endcomponent
 
 <h1 style="text-align: center; background:red; color:white;">Únete a nuestro grupo de Whatsapp. Así te notificaremos cuando vaya a iniciar la clase</i></h1>
