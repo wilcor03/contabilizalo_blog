@@ -2,7 +2,7 @@
 <img src="https://contabilizalo.com/images/email/promo_business_tax_blue.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}, queremos que no gastes tiempo elaborando la declaración renta para personas jurídicas.</strong></p>
-<p>Es por eso que con la ayuda de <strong>William Dusan</strong> y <strong>BUSINESS TAX</strong> te apoyaremos en este propósito.</p>
+<p>Es por eso que con la ayuda de <strong>William Dussán</strong> y <strong>BUSINESS TAX</strong> te apoyaremos en este propósito.</p>
 
 <hr>	
 <div style="clear:both;">
