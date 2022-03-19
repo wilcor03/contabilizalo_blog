@@ -28,7 +28,7 @@ class DetripsRaffleEmail extends Mailable
         $this->suscriber = $suscriber;
         //$this->setting = Setting::where('option', 'home_courses_list')->first();
     }
-//promo-buss-tax
+
     /**
      * Build the message.
      *
@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("🤗 Arrancamos! en 10 minutos daremos inicio.")->markdown('emails.reminder-renta');
+        return $this->subject("🔥Solo para ti - Herramienta de Renta - William Dussán")->markdown('emails.promo-buss-tax');
     }
 }
