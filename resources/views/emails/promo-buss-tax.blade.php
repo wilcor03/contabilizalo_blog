@@ -1,9 +1,10 @@
 @component('mail::message')
 <img src="https://contabilizalo.com/images/email/promo_business_tax_blue.png" />
 <br>
-<p><strong>{{ strtoupper($suscriber->name) }}, queremos que no gastes tiempo elaborando la declaración renta para personas jurídicas.</strong></p>
-<p>Es por eso que con la ayuda de <strong>William Dussán</strong> y <strong>BUSINESS TAX</strong> te apoyaremos en este propósito.</p>
-
+<p><strong>hola {{ strtoupper($suscriber->name) }}</strong></p>
+<p style="color:red;"><strong>Hoy a las 11:59 PM acaba la promo, todavía puedes aprovechar!</strong></p>
+<p><strong>William Dussán (consultorcontable.com)</strong> y <strong style="color:#4291d5;">BUSINESS TAX</strong> te ayudarán a AUTOMATIZAR la elaboración de tu declaración de renta (Personas jurídicas).</p>
+<p><strong style="color:#4291d5;">BUSINESS TAX</strong> te ayuda a elaborar la renta en minutos y sin margen de error.</p>
 <hr>	
 <div style="clear:both;">
 
@@ -11,12 +12,12 @@
 
 <p>Éstas son las ventajas que adquieres si obtienes tu licencia ahora:</p>
 
-<ul>
-<li>+ Herramienta Business TAX Actualizada</li>
-<li>+ Descarga de manuales y recursos</li>
-<li>+ Curso de Excel 0 a 100 en la ConTabilizalo Academy</li>
-<li>+ Validador automático de RUT</li>
-<li>+ Soporte y Capacitación en Business TAX</li>
+<ul style="list-style-type: none;">
+<li><span style="color:green;">+</span> Herramienta Business TAX Actualizada</li>
+<li><span style="color:green;">+</span> Descarga de manuales y recursos</li>
+<li><span style="color:green;">+</span> Curso de Excel 0 a 100 en la ConTabilizalo Academy</li>
+<li><span style="color:green;">+</span> Validador automático de RUT</li>
+<li><span style="color:green;">+</span> Soporte y Capacitación en Business TAX</li>
 </ul>
 
 <p style="color:grey;">!Y muchos beneficios más!</p>

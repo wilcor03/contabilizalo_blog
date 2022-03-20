@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("🔥Solo para ti - Herramienta de Renta - William Dussán")->markdown('emails.promo-buss-tax');
+        return $this->subject("🎁Aún estás a tiempo de Automatizar tu Renta")->markdown('emails.promo-buss-tax');
     }
 }
