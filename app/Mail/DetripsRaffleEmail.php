@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("Tu declaración de renta P.J en 10 minutos")->markdown('emails.promo-buss-tax');
+        return $this->subject("👍🏼 Así estuvo nuestra clase de Renta P. Jurídicas")->markdown('emails.reminder-renta');
     }
 }

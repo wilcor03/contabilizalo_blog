@@ -1,30 +1,18 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/email/evento_hoy_william_dusan.png" />
+<img src="https://contabilizalo.com/images/email/tus_anfitriones.png" />
 <div style="text-align: left;">
 <br>
 <p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>en 10 minutos arranca nuestro WEBINAR EN VIVO con William Dussán, <strong>a las 8:00 PM (Hora de Colombia)</strong></p>
+<p>Así estuvo nuestra clase en VIVO con <strong>William Dussán</strong> Contador Público Experto en impuestos de consultorcontable.com</p>
 
 <h1 style="background: green; color:white; text-align: center;">
 <i>RENTA PERSONAS JURÍDICAS Y DILIGENCIAMIENTO FORMATO DIAN 2516</i>
 </h1>
-<p style="text-align: left;">
-<h1 style="text-align:center;">Conectate ahora, que yá vamos a iniciar:</h1>
-</p>
+<h1 style="text-align:center;">Puedes ver la REPE en este enlace:</h1>
 
-<p>Dia: Viernes 18 de Marzo de 2022.</p>
-<p>Hora: <strong>8:00 PM</strong> (Hora de Colombia).</p>
-<p>🔴 EN VIVO!</p>
 @component('mail::button', ['url' => 'https://youtu.be/2jKdVizJgV8', 'color' => 'green'])
-Unirme a la Clase >
+Ver REPE
 @endcomponent
-
-<h1 style="text-align: center; background:red; color:white;">Únete a nuestro grupo de Whatsapp. Así te notificaremos cuando vaya a iniciar la clase</i></h1>
-
-@component('mail::button', ['url' => 'https://chat.whatsapp.com/LnIXR5GPu0l3I3ftPw20Ca', 'color' => 'blue'])
-Unirme al grupo Whatsapp >>
-@endcomponent
-
 </div>
 
 @component('mail::panel')
