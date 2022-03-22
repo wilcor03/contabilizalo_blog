@@ -1,35 +1,38 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/email/promo_business_tax_blue.png" />
+<img src="https://contabilizalo.com/images/email/business_t_jueves_24.png" />
 <br>
-<p><strong>hola {{ strtoupper($suscriber->name) }}</strong></p>
-<p style="color:red;"><strong>Hoy a las 11:59 PM acaba la promo, todavía puedes aprovechar!</strong></p>
-<p><strong>William Dussán (consultorcontable.com)</strong> y <strong style="color:#4291d5;">BUSINESS TAX</strong> te ayudarán a AUTOMATIZAR la elaboración de tu declaración de renta (Personas jurídicas).</p>
-<p><strong style="color:#4291d5;">BUSINESS TAX</strong> te ayuda a elaborar la renta en minutos y sin margen de error.</p>
-<hr>	
+<p><strong>{{ strtoupper($suscriber->name) }},</strong></p>
+<p style="color:red;">Decidimos alargarte los beneficios del mega paquete <strong>BUSINESS TAX</strong>.</p>
+<p>Sabemos que no solo quieres <strong>AUTOMATIZAR</strong> la elaboración de tu declaración de renta para Personas Jurídicas, sino que quieres ser experto en Excel.</p>
+<p>Es por eso que que queremos darte más tiempo para que aproveches <strong>TODOS LOS BENEFICIOS.</strong></p>
+
 <div style="clear:both;">
 
-<h1 style="background: green; color:white; text-align:center;"><em><strong>BUSINESS TAX <span style="color:yellow;">ES LA HERRAMIENTA QUE USAMOS PARA LIQUIDAR LA RENTA:</span></strong></em></h1>
+<h1 style="background: green; color:white; text-align:center; padding:5px;"><em>
+	OBTIENES TODO UN PAQUETE DE ORO
+</em></h1>
 
 <p>Éstas son las ventajas que adquieres si obtienes tu licencia ahora:</p>
 
 <ul style="list-style-type: none;">
-<li><span style="color:green;">+</span> Herramienta Business TAX Actualizada</li>
-<li><span style="color:green;">+</span> Descarga de manuales y recursos</li>
-<li><span style="color:green;">+</span> Curso de Excel 0 a 100 en la ConTabilizalo Academy</li>
+<li><span style="color:green;">+</span> Herramienta <span style="color:#4291d5;">BUSINESS TAX</span> Actualizada</li>
 <li><span style="color:green;">+</span> Validador automático de RUT</li>
+<li><span style="color:green;">+</span> <strong>7 CURSOS, EXCEL, VBA Y POWER BI</strong></li>
+<li><span style="color:green;">+</span> Descarga de manuales y recursos</li>
 <li><span style="color:green;">+</span> Soporte y Capacitación en Business TAX</li>
 </ul>
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
 
-<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡El reloj corre, pero aún estás a tiempo!</i></h1>
-
-<p style="text-align: center;">✅ Cosas nuevas te esperan con BUSINESS TAX y tecnologías de la automatización.<br>
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡Válido hasta el día jueves 24 de Marzo 11:59 PM (Hora colombiana)!</i></h1>
 </div>
 
-@component('mail::button', ['url' => 'https://www.consultorcontable.com/promo-business-tax/', 'color' => 'blue'])
-Quiero todos estos beneficios >>
+@component('mail::button', ['url' => 'https://www.consultorcontable.com/promo-business-tax/', 'color' => 'green'])
+Adquirir beneficios >>
 @endcomponent
+
+<p><strong>William Dussán (consultorcontable.com)</strong> y <strong style="color:#4291d5;">BUSINESS TAX</strong> te ayudarán a AUTOMATIZAR la elaboración de tu declaración de renta (Personas jurídicas). En minutos!</p>
+<p>Nota: <strong>aplíca para versiones ESTANDAR Y CORPORATIVA</strong></p>
 
 @component('mail::panel')
 Te veo en clase,<br>

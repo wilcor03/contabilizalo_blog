@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("🎁Descarga Gratis - Renombrar Archivos con Excel")->markdown('emails.promo');
+        return $this->subject("🎁Importante! Oportunidad de Oro.")->markdown('emails.promo-buss-tax');
     }
 }
