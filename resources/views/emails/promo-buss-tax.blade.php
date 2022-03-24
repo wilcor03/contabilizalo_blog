@@ -2,14 +2,13 @@
 <img src="https://contabilizalo.com/images/email/business_t_jueves_24.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p style="color:red;">Decidimos alargarte los beneficios del mega paquete <strong>BUSINESS TAX</strong>.</p>
-<p>Sabemos que no solo quieres <strong>AUTOMATIZAR</strong> la elaboración de tu declaración de renta para Personas Jurídicas, sino que quieres ser experto en Excel.</p>
-<p>Es por eso que que queremos darte más tiempo para que aproveches <strong>TODOS LOS BENEFICIOS.</strong></p>
+<p style="color:red;">HOY 24 de Marzo finaliza la suscripción con privilegios al  paquete <strong>BUSINESS TAX</strong>.</p>
+<p>Recibe la herramienta de liquidación de renta <strong style="color:green;">BUSINESS TAX + 7 Cursos de Excel y Power BI + Prevalidador DIAN de RUTs.</strong></p>
 
 <div style="clear:both;">
 
 <h1 style="background: green; color:white; text-align:center; padding:5px;"><em>
-	OBTIENES TODO UN PAQUETE DE ORO
+	PAQUETE TODO EN 1 <span style="color:#f7f78b;">BUSINESS TAX</span>
 </em></h1>
 
 <p>Éstas son las ventajas que adquieres si obtienes tu licencia ahora:</p>

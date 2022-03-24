@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("🎁Importante! Oportunidad de Oro.")->markdown('emails.promo-buss-tax');
+        return $this->subject("⏳IMPORTANTE! Cierre de inscripciones.")->markdown('emails.promo-buss-tax');
     }
 }
