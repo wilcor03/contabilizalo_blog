@@ -29,7 +29,7 @@
           </div>
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Automatización de reportes contaables con Excel</strong></i> Webinar 03 y 04 de Febrero de 2022.</p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong>Automatización de inventarios con Excel</strong></i></p>
 
             <hr>
 
@@ -74,7 +74,7 @@
             </div>                    
           </div>
           <div class="card-footer text-danger">
-            Este formulario se desactivará a las 23:59 horas del 04 de Febrero de 2022 (h. Colombia)
+            Este formulario se desactivará a las 23:59 horas del 25 de Marzo de 2022 (h. Colombia)
           </div>
         </div>
       </div>      
@@ -185,7 +185,7 @@
       }, 2000);
 
       setTimeout(function(){        
-        window.location.href="https://academy.contabilizalo.com/memberships"
+        window.location.href="https://academy.contabilizalo.com/memberships?promo=xpyz"
       }, 10000);      
     });
 
