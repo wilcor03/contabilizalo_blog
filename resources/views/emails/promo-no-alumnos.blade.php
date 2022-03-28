@@ -2,9 +2,11 @@
 <img src="https://contabilizalo.com/images/email/email_ale_accedes_a_todo.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}, Queremos que seas parte de la familia ConTabilizalo Academy</strong></p>
-<p style="text-align: center;">Accede a TODOS nuestros cursos, los de ahora y los futuros con esta super PROMO y asegura tu aprendizaje en <strong>Excel</strong> y otras super tecnologías.</p>
+<p style="text-align: center;">Accede a TODOS nuestros cursos, los de ahora y los futuros con esta super OPORTUNIDAD y asegura tu aprendizaje en <strong>Excel</strong> y otras super tecnologías.</p>
+<h2 style="text-align:center; font-size: 24px; color:red;">¡SOLO POR HOY! <span style="font-size: 30px; color:green;">85%</span> de ahorro!</h2>
+
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">
-	TODOS NUESTROS CURSOS:
+	ACCEDE A TODOS NUESTROS CURSOS:
 </h1>
 <div>
 	<div style="max-width:49%; float: left;">
@@ -59,8 +61,8 @@
 
 </div>
 
-@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz', 'color' => 'blue'])
-Quiero acceder a TODO >>
+@component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships?promo=alm&sus='.$suscriber->email, 'color' => 'green'])
+Obtener beneficios >>
 @endcomponent
 
 @component('mail::panel')
@@ -72,9 +74,9 @@ Te veo en clase,<br>
 <a style="color:red;" href="https://www.youtube.com/c/Contabilizalo">Suscribete a Youtube</a>
 <hr>
 <p style="text-align: center; background: #f1853b; color:white; padding: 7px 7px;">
-<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}" style="color:#000;">
+<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20la%2085-PROMO" style="color:#000;">
 Whatsapp: +57 312 4910627</a> || 
-	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}" style="color:#000;">		
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20la%2085-PROMO" style="color:#000;">		
 	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
 </p>
 <hr>
@@ -83,7 +85,7 @@ Whatsapp: +57 312 4910627</a> ||
 
 @component('mail::panel')
 <div style="background: #000; padding:5px;">
-<p style="color:#babcbf; font-size: 0.7rem; text-align: center;"><strong><span style=color:yellow;">ConTabilizalo Academy</span>,</strong> es una plataforma online dedicada a impartir conocimiento y generación de valor a sus estudiantes y/o socios.</p>
+<p style="color:#babcbf; font-size: 0.7rem; text-align: center;"><strong><span style="color:yellow;">ConTabilizalo Academy</span>,</strong> es una plataforma online dedicada a impartir conocimiento y generación de valor a sus estudiantes y/o socios.</p>
 <p style="color:#babcbf; font-size: 0.6rem; text-align: center;">De esta manera ofrecemos contenido de alto valor de fácil acceso a personas que deseen aprender desde cero, reforzar sus conocimientos y potencializar sus estudios y/o carreras.</p>
 <p style="color:#babcbf; font-size: 0.6rem; text-align: center;">Trabajamos en ayudarte a adquirir de la manera efectiva conocimientos en Excel, programación y tecnologías del futuro.</p>
 <hr>
@@ -95,7 +97,7 @@ Whatsapp: +57 312 4910627</a> ||
 <a style="font-size: 10px; text-align: center; color:yellow;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
 </p>
 <p style="text-align: center; color:#98ff98;">Whatsapp: +57 312 4910627 || 
-	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}" style="color:yellow;">Contactar>></a>
+	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }}%20y%20quiero%20la%2085-PROMO" style="color:yellow;">Contactar>></a>
 </p>
 </div>
 @endcomponent

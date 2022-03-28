@@ -21,12 +21,12 @@ class DetripsRaffleEmail extends Mailable
      */
 
     public $suscriber;
-    //public $setting;
+    public $setting;
 
     public function __construct($suscriber)
     {
         $this->suscriber = $suscriber;
-        //$this->setting = Setting::where('option', 'home_courses_list')->first();
+        $this->setting = Setting::where('option', 'home_courses_list')->first();
     }
 
     /**
@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("⏳IMPORTANTE! Cierre de inscripciones.")->markdown('emails.promo-buss-tax');
+        return $this->subject("🥳 Accede a estos 7 Cursos desde ahora!")->markdown('emails.promo-no-alumnos');
     }
 }
