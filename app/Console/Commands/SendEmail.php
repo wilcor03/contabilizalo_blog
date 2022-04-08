@@ -66,6 +66,7 @@ class SendEmail extends Command
     //preinscritos 30565 - 31104
     //pasaron examen 31105 - 31949
     //renta 31950 - 32391
+    //32539 enlace final
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
