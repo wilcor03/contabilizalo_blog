@@ -2,8 +2,8 @@
 <img src="https://contabilizalo.com/images/email/automatiza_banner.png" />
 <div style="text-align: left;">
 <br>
-<p>Hola, <strong>{{ strtoupper($suscriber->name) }},</strong></p>
-<p>Empezamos en 5 minutos <strong>ConTabilizalo.com</strong>
+<p>Hola <strong>{{ strtoupper($suscriber->name) }},</strong> soy Wilmer, de la ConTabilizalo Academy y HOY quiero darte acceso a TODOS los cursos de la plataforma</p>
+<p>Se que quieres ser el mejor en Excel y otras tecnologías, por eso esta es tu oportunidad!
 <br><br>
 <i>AUTOMATIZACIÓN DE REPORTES CONTABLES Y ADMINISTRATIVOS CON EXCEL</i></p>
 <p style="text-align: left;">

@@ -1,8 +1,8 @@
 @component('mail::message')
 <img src="https://contabilizalo.com/images/email/email_ale_accedes_a_todo.png" />
 <br>
-<p><strong>{{ strtoupper($suscriber->name) }}, Queremos que seas parte de la familia ConTabilizalo Academy</strong></p>
-<p style="text-align: center;">Accede a TODOS nuestros cursos, los de ahora y los futuros con esta super OPORTUNIDAD y asegura tu aprendizaje en <strong>Excel</strong> y otras super tecnologías.</p>
+<p>Hola {{ strtoupper($suscriber->name) }}, soy Wilmer, de la ConTabilizalo Academy y HOY quiero darte acceso a TODOS los cursos de la plataforma.</p>
+<p style="text-align: center;">Sé que deseas reforzar tus conocimientos en Excel y otras tecnologías que te ayudarán a mejorar tu empleo y calidad de vida!</p>
 <h2 style="text-align:center; font-size: 24px; color:red;">¡SOLO POR HOY! <span style="font-size: 30px; color:green;">85%</span> de ahorro!</h2>
 
 <h1 style="text-align:center; background: #f1853b; color:white; padding: 7px 3px;">
@@ -55,9 +55,7 @@
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
 
-<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡El reloj corre, pero aún estás a tiempo!</i></h1>
-
-<p style="text-align: center;">✅ Cosas nuevas te esperan en EXCEL y tecnologías del futuro.<br>
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡Válido hasta el día 9 de Abril de 2022 a las 23:59!</i></h1>
 
 </div>
 
