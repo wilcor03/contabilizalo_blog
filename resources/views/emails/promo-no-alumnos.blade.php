@@ -55,7 +55,7 @@
 
 <p style="color:grey;">!Y muchos beneficios más!</p>
 
-<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡Válido hasta el día 9 de Abril de 2022 a las 23:59!</i></h1>
+<h1 style="text-align: center;color:red; font-size: 1.7rem;">¡Válido hasta el día 11 de Abril de 2022 a las 23:59!</i></h1>
 
 </div>
 
