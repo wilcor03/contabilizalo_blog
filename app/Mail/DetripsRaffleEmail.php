@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("🤗Excel Ilimitado de por vida!")->markdown('emails.promo-no-alumnos');
+        return $this->subject("🤗Excel Ilimitado de por vida💚❤️!")->markdown('emails.promo-no-alumnos');
     }
 }

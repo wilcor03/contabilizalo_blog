@@ -67,6 +67,7 @@ class SendEmail extends Command
     //pasaron examen 31105 - 31949
     //renta 31950 - 32391
     //32539 enlace final
+    //32539 - 32983 ventas cnceladas hotmart
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
