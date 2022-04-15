@@ -712,7 +712,6 @@ class SuscribersSeeder extends Seeder
 ['nancygil2804@gmail.com','Nancy Gil Caballero'],
 ['rj.montecinos123@gmail.com','Raul montecinos'],
 ['jlizarragas@gmail.com','JAVIER LIZARRAGA SALAZAR'],
-['jlizarragas@gmail.com','JAVIER LIZARRAGA SALZAR'],
 ['davilom009@gmail.com','David Hernando Lombana Gracia'],
 ['marinomaldonados@gmail.com','Simon Alberto Marino Maldonado'],
 ['omarhzambrano@hotmail.com','Omar Humberto Zambrano'],
