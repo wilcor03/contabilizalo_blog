@@ -20,10 +20,10 @@ Ver clase
 
 <p style="text-align: center;">INSCRIBETE A LA <strong>CONTABILIZALO ACADEMY CON SUPER PROMO</strong> y conviertete en un PRO de Excel y otras tecnologías.</p>
 
-<p style="color:red; text-align: center;"><strong>Por ser un suscriptor, tienes derecho a esta super oportunidad de acceder a TODO el contenido de la CONTABILIZALO ACADEMY con un 85% OFF, en semana santa.</strong></p>
+<p style="color:red; text-align: center;"><strong>Por ser un suscriptor, tienes derecho a esta super oportunidad de acceder a TODO el contenido de la CONTABILIZALO ACADEMY con un 85% MENOS, en semana santa.</strong></p>
 
 @component('mail::button', ['url' => 'https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz', 'color' => 'green'])
-APROVECHAR PROMOCIÓN
+ME INTERESA
 @endcomponent
 
 
@@ -39,7 +39,7 @@ Te veo en clase,<br>
 <a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }},%20quiero%20más%20información%20de%20la%20promo%20SEMANA-SANTA%20" style="color:#000;">
 Whatsapp: +57 312 4910627</a> || 
 	<a href="https://api.whatsapp.com/send?phone=573124910627&text=Hola%20mi%20nombre%20es%20{{ strtoupper($suscriber->name) }},%20quiero%20más%20información%20de%20la%20promo%20SEMANA-SANTA%20" style="color:#000;">		
-	Contactar:: <img width="25" src="https://academy.contabilizalo.com/images/whatsapp-symbol.svg" /></a>
+	Contactar:: <img width="25" src="https://contabilizalo.com/images/logo-whats-ok.png" /></a>
 </p>
 <hr>
 <a style="font-size: 10px;" href="{{ route('promo.delete.suscriber', ['e' => $suscriber->email, 'id' => $suscriber->id]) }}">Salir de esta lista</a>
