@@ -29,7 +29,7 @@
           </div>
           <div class="card-body">
             <h5 class="card-title text-success">Descarga de Certificado</h5>
-            <p class="card-text">Certificación #soyContabilizer - <i><strong>Automatización de inventarios con Excel</strong></i></p>
+            <p class="card-text">Certificación #soyContabilizer - <i><strong></strong></i></p>
 
             <hr>
 
@@ -74,7 +74,7 @@
             </div>                    
           </div>
           <div class="card-footer text-danger">
-            Este formulario se desactivará a las 23:59 horas del 25 de Marzo de 2022 (h. Colombia)
+            Este formulario se desactivará a las 23:59 horas del 29 de abril de 2022 (h. Colombia)
           </div>
         </div>
       </div>      

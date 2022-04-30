@@ -35,7 +35,7 @@
 		<br>		
 		<h2>{{ Str::upper($student->name) }}</h2>
 		<div style="max-width: 600px; margin: 0 auto 0">
-			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>AUTOMATIZACIÓN DE INVENTARIOS CON EXCEL.</i> Durante el Día 25 de Marzo de 2022. (Duración 2 horas aprox).</p>	
+			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>LIQUIDACIÓN DE SALARIOS, FORMULAS, TABLAS DINÁMICAS Y AUTOMATIZACIÓN CON EXCEL.</i> entre los días 27 de abril y 29 del mismo mes de 2022. (Duración 5 horas aprox).</p>	
 		</div>		
 		<br>
 		<br>
