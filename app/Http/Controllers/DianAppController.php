@@ -26,7 +26,7 @@ class DianAppController extends Controller
       $val = Setting::where('option','rut_validator_is_active')->first();
       if($val->opt_values['is_active'] === true){
         //                      is_active, message
-        $data = "bool, true, string, el mensaje";
+        $data = "bool,". $val->opt_values['is_active'] .", string, el mensaje";
         return response()->json($data, 200);
       }       
     }    
