@@ -72,14 +72,20 @@ Route::group(['middleware' => 'auth.basic'], function(){
 
 });
 
+/* --------------------------
+	DIAN VALIDATOR
+---------------------------*/
+
+Route::get('apps/dian/prevalidator', 'DianAppController@appIsActive');
+
 /*----------------------------
 ! PUBLIC ROUTES
 -----------------------------*/
-Route::get('emails', function(){
+/*Route::get('emails', function(){
 	$suscriber = App\Suscriber::find(1);
 	//dd($suscriber);
 	return (new App\Mail\DetripsRaffleEmail($suscriber))->render();
-});
+});*/
 
 /*Route::get('redirecting-to-detrips', 'UserController@clickOnEmail')->name('redir.detrips');*/
 
@@ -171,10 +177,10 @@ Route::any('cursos/preinscritos', 'Blog\VariousController@preinscritos')->name('
 
 /*Route::get('academy/users/create', 'Blog\VariousController@acUserCreate')->name('ac.users.create');*/
 
-Route::get('courses/test', function(){	
+/*Route::get('courses/test', function(){	
 	$user = App\Suscriber::find(1);		
   return (new App\Mail\DetripsRaffleEmail($user))->render(); 
-});
+});*/
 
 /*Route::get('courses/test', function(){	
 	$data = [
