@@ -21,15 +21,16 @@ class DianAppController extends Controller
   public function appIsActive(Request $r){ 
     $key = $r->headers->get('X-Api-Key');
         
-    if (isset($key) && $key == "$2y$10$3wq/Vf3NPa/4wwojdpiJK.vpSvSWCL4aZWziIw7of9jysCiswF9will"){
+    if (isset($key) && $key == "$2y$10$3wq/Vf3NPa/4wwojdpiJK.vpSvSWCL4aZWziIw7of9jysCiswF9will")
+    {
       
-      $val = Setting::where('option','rut_validator_is_active')->first();
-      if($val->opt_values['is_active'] === true){
-        //                      is_active, message
-        $data = "bool,". $val->opt_values['is_active'] .", string, el mensaje";
-        return response()->json($data, 200);
-      }       
+      $val = Setting::where('option','rut_validator_is_active')->first();      
+      //                      is_active, message
+      $data = "bool,". $val->opt_values['is_active'] .",string,el mensaje";
+      return response()->json($data, 200);      
     }    
+
+    return response()->json("", 404);
   }
 
 
