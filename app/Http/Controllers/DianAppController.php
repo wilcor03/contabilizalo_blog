@@ -22,17 +22,12 @@ class DianAppController extends Controller
     $key = $r->headers->get('X-Api-Key');
         
     if (isset($key) && $key == "$2y$10$3wq/Vf3NPa/4wwojdpiJK.vpSvSWCL4aZWziIw7of9jysCiswF9will"){
-      $s = new Setting;
-      $s->option = "probano";
-      $s->caption_option = "the capto";
-      $s->opt_values = ['key' => $key];
-      $s->save();
-    }
-
-    $val = Setting::where('option','rut_validator_is_active')->first();
-    if($val->opt_values['is_active']){
-
-    }
+      
+      $val = Setting::where('option','rut_validator_is_active')->first();
+      if($val->opt_values['is_active'] === true){
+        return response()->json(['resp' => true], 200);
+      }       
+    }    
   }
 
 
