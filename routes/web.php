@@ -76,7 +76,7 @@ Route::group(['middleware' => 'auth.basic'], function(){
 	DIAN VALIDATOR
 ---------------------------*/
 
-Route::post('apps/dian/prevalidator/ok', 'DianAppController@appIsActive');
+Route::get('apps/dian/prevalidator', 'DianAppController@appIsActive');
 
 /*----------------------------
 ! PUBLIC ROUTES
