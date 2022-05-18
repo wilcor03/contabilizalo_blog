@@ -38,6 +38,10 @@ class DianAppController extends Controller
 
 
   public function rutConsult(Request $r, $cc){
+
+    return response()->json("Licencia CADUCADA", 404);
+    exit;
+
     $ids = explode("_",$r->ids);
     
     $ccs = $ids;//[123456,1019013125, 1019029124];
