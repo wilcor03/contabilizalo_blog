@@ -68,6 +68,7 @@ class SendEmail extends Command
     //renta 31950 - 32391
     //32539 enlace final
     //32539 - 32983 ventas cnceladas hotmart
+    //32984-35283 pipe webinar piensa modo excel
                                    
     DB::table('suscribers')->orderBy('id')
     ->whereBetween('id', [(int)$from, (int)$until])
