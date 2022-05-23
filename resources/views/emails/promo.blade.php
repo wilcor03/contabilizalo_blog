@@ -1,16 +1,49 @@
 @component('mail::message')
-<img src="https://contabilizalo.com/images/email/renombrar_archivos.jpg" />
+<img src="https://contabilizalo.com/images/email/curso_online_excel_vivo.png" />
 <br>
 <p><strong>{{ strtoupper($suscriber->name) }}</strong></p>
-<p>Quiero compartirte un archivo de Excel de manera Gratuita y que te ayudará a renombrar archivos, imagenes, pdfs y muchos otro documentos de tu PC, en segundos.</p>
+<p>Queremos darte la oportunidad de dominar <strong>Excel</strong> en tan solo 4 días, 100% en vivo.</p>
 <h1 style="text-align:center; background: green; color:white; padding: 7px 3px;">
-	DESCARGA CONTABILIZALO_renombrar_archivos.xslm Gratis!
+	<i>LO QUE NECESITAS APRENDER DE EXCEL PARA EL TRABAJO</i>
 </h1>
+<p>Algunas veces quisieras aprender Excel para lograr ese trabajo que tanto has buscado o reforzar tus habilidades con esta herramienta.</p>
+<p>En este curso 100% Online te enseñaré todo lo necesario para que cuando estés en frente de un libro de <strong>Excel</strong> lo domines a la perfección.</p>
+<div style="font-size: 0.8em;">
+<h2 style="text-align: center; color:red;">¿QUE APRENDERÁS EN ESTE CURSO?</h2>
+<h3 style="color:green;">CLASE 1 (24 mayo):</h3>
+<ul>
+<li>Interfaz de Excel</li>
+<li>Funciones que debes dominar</li>
+<li>Anidamiento de funciones de Excel</li>
+</ul>
+<h3 style="color:green;">CLASE 2 (25 mayo):</h3>
+<ul>
+<li>Inserción de Filtros básicos</li>
+<li>Uso práctico de Filtros Avanzados</li>
+<li>Validación de datos</li>
+<li>Automatización Power Query</li>
+</ul>
+<h3 style="color:green;">CLASE 3 (26 mayo):</h3>
+<ul>
+<li>Formatos condicionales y estilos</li>
+<li>Tablas dinámicas</li>
+<li>Combinación de Tablas dinámicas</li>
+</ul>
+<h3 style="color:green;">CLASE 4 (27 mayo):</h3>
+<ul>
+<li>Introducción a gráficos</li>
+<li>Desarrollo de Dashboards avanzados</li>
+<li>Comienzo con macros de Excel</li>
+</ul>
+</div>
+<p>Aprenderás esto y mucho más, 100% en vivo para que podamos interactuar!</p>
 
-<p style="text-align: center;">Espero que te sea de mucha utilidad.</p>
+<h2>NOTA: las clases inician el día 24 de Mayo de 2022. Por lo que tienes poco tiempo para suscribirte y los cupos son limitados!</h2>
 
-@component('mail::button', ['url' => 'https://youtu.be/Mv457dMv0qI', 'color' => 'blue'])
-Ver video y Descargar archivo >>
+<h2 style="text-align: center;">APARTA TU CUPO Y TE VERÉ EN CLASE!</h2>
+
+@component('mail::button', ['url' => 'https://balooweb.com/excel-en-vivo/', 'color' => 'red'])
+Inscribirme >>
 @endcomponent
 
 @component('mail::panel')

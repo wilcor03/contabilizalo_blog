@@ -300,23 +300,5 @@ src="https://www.facebook.com/tr?id=292038629361004&ev=PageView&noscript=1"
 @endsection
 
 @section('scripts')
-  <script type="text/javascript" src="{{ asset('js/cookie.js') }}"></script>
-  <script type="text/javascript"
-        src="//www.google.com/cse/brand?form=cse-search-box-form-id&inputbox=cse-search-input-box-id">
-  </script>
-  <!-- End of Google branding watermark -->
-
-  <!-- Element code snippet -->
-  <script type="text/javascript">
-    function executeQuery() {
-      var input = document.getElementById('cse-search-input-box-id');
-      var element = google.search.cse.element.getElement('searchresults-only0');
-      if (input.value == '') {
-        element.clearAllResults();
-      } else {
-        element.execute(input.value);
-      }
-      return false;
-    }
-  </script>  
+  <script type="text/javascript" src="{{ asset('js/cookie.js') }}"></script> 
 @endsection

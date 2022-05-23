@@ -93,51 +93,79 @@
       </section>
     </main>
 
-     <footer class="page-footer black">
-      <div class="container">
-        <div class="row">
-          <div class="col m6 s12" style="padding-top: 10px; border-right: 1px solid;">
-            <img class="logo" style="max-width: 120px;" src="https://contabilizalo.com/logocontabilizalo-300x82.png">
+   <footer class="page-footer black">
+    <div class="container">
+      <div class="row">
+        <div class="col m6 s12" style="padding-top: 10px; border-right: 1px solid;">
+          <img class="logo" style="max-width: 120px;" src="https://contabilizalo.com/logocontabilizalo-300x82.png">
 
-            <h5>Siguenos en redes</h5>
-            <hr>
+          <h5>Siguenos en redes</h5>
+          <hr>
 
-            <div class="row">
-              <div class="col s6">
-                <a target="_blank" class="orange-text text-lighten-3" href="https://www.youtube.com/c/Contabilizalo">                
-                  <img class="responsive-img" src="/images/youtube.svg" style="background: white; border-radius: 27px;">
-                </a>
-              </div>
-              <div class="col s6">
-                <a target="_blank" class="orange-text text-lighten-3" href="https://www.facebook.com/ConTabilizaloCom/">
-                  <img style="border-radius: 27px;" class="responsive-img" src="/images/facebook-2015.svg">
-                </a>
-              </div>
+          <div class="row">
+            <div class="col s6">
+              <a target="_blank" class="orange-text text-lighten-3" href="https://www.youtube.com/c/Contabilizalo">                
+                <img class="responsive-img" src="/images/youtube.svg" style="background: white; border-radius: 27px;">
+              </a>
+            </div>
+            <div class="col s6">
+              <a target="_blank" class="orange-text text-lighten-3" href="https://www.facebook.com/ConTabilizaloCom/">
+                <img style="border-radius: 27px;" class="responsive-img" src="/images/facebook-2015.svg">
+              </a>
             </div>
           </div>
-          
-          <div class="col m6 s12">
-            <h6 class="center-align grey-text text-lighten-1">Enterate de nuestros boletines, novedades, clases en vivo y más</h6>
+        </div>
+        
+        <div class="col m6 s12">
+          <h6 class="center-align grey-text text-lighten-1">Enterate de nuestros boletines, novedades, clases en vivo y más</h6>
 
-            <div class="row">
-              <div class="input-field col s8 text-white">
-                <i class="material-icons prefix">email</i>
-                <input style="color:white;" placeholder="Ingresa tu correo electrónico" id="first_name" type="text" class="validate">
-              </div>
-              <div class="input-field col s4 text-white">
-                <a class="waves-effect waves-light btn">Registrarme</a>
-              </div>
+          <div class="row">
+            <div class="input-field col s8 text-white">
+              <i class="material-icons prefix">email</i>
+              <input style="color:white;" placeholder="Ingresa tu correo electrónico" id="first_name" type="text" class="validate">
             </div>
-
+            <div class="input-field col s4 text-white">
+              <a class="waves-effect waves-light btn">Registrarme</a>
+            </div>
           </div>
+          <h5 class="yellow-text"><i class="material-icons">star</i> Enlaces de interés</h5>
+          <div class="row">
+            <div class="input-field col s12 m6 text-white">              
+              <ul>
+                <li>
+                  <a href="/curso-de-contabilidad-gratis" title="Curso contabilidad gratis">
+                  <i class="material-icons">keyboard_arrow_right</i> Contabilidad básica</a>
+                </li>
+                <li><a href="/curso-de-contabilidad-gratis-en-colombia" title="Curso online de contabilidad">
+                  <i class="material-icons">keyboard_arrow_right</i> Contabilidad intermedia</a></li>
+                <li><a href="/publicaciones-contabilizalo" title="publicaciones contabilizalo"><i class="material-icons">keyboard_arrow_right</i> Contabilidad publicaciones</a></li>
+                <li><a href="/curso-nomina-y-laboral-gratis-en-video-online" title="Información laboral contabilizalo"><i class="material-icons">keyboard_arrow_right</i> Laboral</a></li>
+                <li><a href="/niif" title="Normas internacionales de información financiera"><i class="material-icons">keyboard_arrow_right</i> NIIF</a></li>
+              </ul>
+            </div>
+            <div class="input-field col s12 m6 text-white">              
+              <ul>
+                <li><a href="/sitio-web-desde-cero-con-wordpress" title="Curso online Wordpress Gratis">
+                  <i class="material-icons">keyboard_arrow_right</i> Curso Wordpress</a></li>
+                <li><a href="/curso-de-excel-gratis" title="Curso básico de Excel online gratuito">
+                  <i class="material-icons">keyboard_arrow_right</i> Excel básico</a></li>
+                <li><a href="/curso-de-excel-avanzado-gratis" title="Curso avanzado de Excel gratuito">
+                  <i class="material-icons">keyboard_arrow_right</i> Excel intermedio</a></li>
+                <li><a href="/clases-en-vivo-excel-masters-pro-contabilizalo-live-01" title="Eventos en vivo de Excel">
+                  <i class="material-icons">keyboard_arrow_right</i> En vivos</a></li>
+              </ul>
+            </div>
+          </div>
+
         </div>
       </div>
-      <div class="footer-copyright">
-        <div class="container center-align">
-        Todos los derechos: <a class="orange-text text-lighten-3" href="https://contabilizalo.com">ConTabilizalo.com</a>
-        </div>
+    </div>
+    <div class="footer-copyright">
+      <div class="container center-align">
+      Todos los derechos: <a class="orange-text text-lighten-3" href="https://contabilizalo.com">ConTabilizalo.com</a>
       </div>
-    </footer>   
+    </div>
+  </footer>   
 
     <!--<script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>-->
 
