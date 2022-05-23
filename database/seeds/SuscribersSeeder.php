@@ -36,7 +36,7 @@ class SuscribersSeeder extends Seeder
       	$sus = new Suscriber;
       	$sus->name = $s[1] == "" ? NULL : strtoupper($s[1]);        
       	$sus->email = $s[0];
-        $sus->type = 'vent cancel hotmart';
+        $sus->type = 'pipe-piensa-m-excel';
       	if($sus->save()){
       		echo $s[0]." Saved!\n";
       	}      	
