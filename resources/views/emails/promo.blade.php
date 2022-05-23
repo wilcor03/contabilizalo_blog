@@ -43,7 +43,7 @@
 <h2 style="text-align: center;">APARTA TU CUPO Y TE VERÉ EN CLASE!</h2>
 
 @component('mail::button', ['url' => 'https://balooweb.com/excel-en-vivo/', 'color' => 'red'])
-Inscribirme >>
+INSCRIBETE AQUÍ >>
 @endcomponent
 
 @component('mail::panel')
