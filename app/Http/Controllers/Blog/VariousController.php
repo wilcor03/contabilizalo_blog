@@ -95,8 +95,8 @@ class VariousController extends Controller
 
   public function certification(){
     //este
-    return redirect()->to("https://academy.contabilizalo.com/memberships");
-    //return $this->certGener();
+    //return redirect()->to("https://academy.contabilizalo.com/memberships");
+    return $this->certGener();
     /*$exam = Exam::first();  
     $correctAnswers = [];
     $results = 4;
@@ -163,7 +163,7 @@ class VariousController extends Controller
     $dompdf->setHttpContext($context);
 
     //$student = Exam::where('temp_token', request()->tt)->first();  
-    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=20220429';
+    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=20220622';
     $qrUri = $this->QrCodeGenerator($url);      
     $htmlView = view('examenes.certificade', compact('qrUri', 'student'));
     //$htmlView = view('examenes.certificate-pq', compact('qrUri', 'student'));

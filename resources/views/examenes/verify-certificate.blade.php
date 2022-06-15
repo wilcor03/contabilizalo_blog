@@ -164,6 +164,28 @@
 		</p>
 	@endif
 
+	@if(request()->has('wb') && request()->day == '20220622')
+		<p class="text-muted">
+			la persona: <strong>{{ Str::upper($student->name) }}</strong> reposa en nuestra base de datos como asistente efectivo a la capacitación virtual durante el Día 24 y hasta el 27 de mayo de 2022.
+		</p>
+		<p>
+			Esta capacitación se llevó a cabo durante aproximadamente 8 hora(s) y se impartió a través de la modalidad de Webinar.
+		</p>
+		<p>
+			La certificación impartida por <strong>ConTabilizalo</strong> da fé de que la persona:
+			<ul>				
+				<li>asistió y/o se retroalimento del contenido impartido y publicado a través de la plataforma de Webinar</li>
+				<li><strong>Temas tratados:</strong></li>
+				<li>Formulas y funciones de Excel</li>
+				<li>Táblas dinámicas intermedias</li>
+				<li>Validación de datos</li>
+				<li>Automatización con Power Query</li>
+				<li>Diseño de Dashboards</li>
+				<li>Introducción a macros</li>				
+			</ul>
+		</p>
+	@endif
+
 <div class="alert alert-info">
 	<p>
 		Responsable: <strong>WILMER CORDOBA</strong>
