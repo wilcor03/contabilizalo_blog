@@ -35,7 +35,7 @@
 		<br>		
 		<h2>{{ Str::upper($student->name) }}</h2>
 		<div style="max-width: 600px; margin: 0 auto 0">
-			<p>Por demostrar compromiso y asistencia durante al evento en vivo sobre <i>FÓRMULAS, TABLAS DINÁMICAS, FILTROS, VALIDACIONES, AUTOMATIZACIÓN, DASHBOARDS E INTRODUCCIÓN A MACROS.</i> entre los días 24 de mayo y 27 del mismo mes de 2022. (Duración 8 horas aprox).</p>	
+			<p>Por demostrar compromiso y asistencia durante el evento en vivo sobre <i>FÓRMULAS, TABLAS DINÁMICAS, FILTROS, VALIDACIONES, AUTOMATIZACIÓN, DASHBOARDS E INTRODUCCIÓN A MACROS.</i> entre los días 24 de mayo y 27 del mismo mes de 2022. (Duración 8 horas aprox).</p>	
 		</div>		
 		<br>
 		<br>
