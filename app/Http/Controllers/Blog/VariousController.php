@@ -96,7 +96,7 @@ class VariousController extends Controller
   public function certification(){
     //este
     //return redirect()->to("https://academy.contabilizalo.com/memberships");
-    return $this->certGener();
+    //return $this->certGener();
     /*$exam = Exam::first();  
     $correctAnswers = [];
     $results = 4;
