@@ -185,6 +185,27 @@
 			</ul>
 		</p>
 	@endif
+	@if(request()->has('wb') && request()->day == '99999999')
+		<p class="text-muted">
+			la persona: <strong>{{ Str::upper($student->name) }}</strong> reposa en nuestra base de datos como estudiante del curso de Excel 0 a Profesional
+		</p>
+		<p>
+			Esta capacitación se llevo a cabo de manera online.
+		</p>
+		<p>
+			La certificación impartida por <strong>ConTabilizalo</strong> da fé de que la persona:
+			<ul>				
+				<li>Adquirío el conocimiento relacionado en nuestra plataforma ConTabilizalo Academy</li>
+				<li><strong>Temas tratados:</strong></li>
+				<li>Formulas y funciones de Excel</li>
+				<li>Táblas dinámicas intermedias</li>
+				<li>Validación de datos</li>
+				<li>Automatización con Power Query</li>
+				<li>Diseño de Dashboards</li>
+				<li>Introducción a macros</li>				
+			</ul>
+		</p>
+	@endif
 
 <div class="alert alert-info">
 	<p>
