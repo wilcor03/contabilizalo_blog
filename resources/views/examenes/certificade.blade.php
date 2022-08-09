@@ -35,7 +35,7 @@
 		<br>		
 		<h2>{{ Str::upper($student->name) }}</h2>
 		<div style="max-width: 600px; margin: 0 auto 0">
-			<p>Por demostrar compromiso y asistencia al curso <i>EXCEL DESDE 0 A PROFESIONAL:</i> Aspectos básicos, Formulas, Tablas dinámicas, formatos y aspectos esenciales.</p>	
+			<p>Por demostrar compromiso y asistencia al curso <i>GRABADORA DE MACROS EN EXCEL.</i> Creación de macros, manipulación intermedia de código VBA e interacción dinámica con libros Excel.</p>	
 		</div>		
 		<br>
 		<br>

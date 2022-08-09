@@ -163,7 +163,7 @@ class VariousController extends Controller
     $dompdf->setHttpContext($context);
 
     //$student = Exam::where('temp_token', request()->tt)->first();  
-    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=99999999';
+    $url = 'https://contabilizalo.com/examen/certificacion?wb='.$student->temp_token.'&day=c-grabadora-m'; //colocar fecha en day
     $qrUri = $this->QrCodeGenerator($url);      
     $htmlView = view('examenes.certificade', compact('qrUri', 'student'));
     //$htmlView = view('examenes.certificate-pq', compact('qrUri', 'student'));

@@ -206,6 +206,26 @@
 			</ul>
 		</p>
 	@endif
+	@if(request()->has('wb') && request()->day == 'c-grabadora-m')
+		<p class="text-muted">
+			la persona: <strong>{{ Str::upper($student->name) }}</strong> reposa en nuestra base de datos como estudiante del curso de Grabadora de Macros en Excel
+		</p>
+		<p>
+			Esta capacitación se llevo a cabo de manera online.
+		</p>
+		<p>
+			La certificación impartida por <strong>ConTabilizalo</strong> da fé de que la persona:
+			<ul>				
+				<li>Adquirío el conocimiento relacionado en nuestra plataforma ConTabilizalo Academy</li>
+				<li><strong>Temas tratados:</strong></li>
+				<li>Grabadora de macros</li>
+				<li>Uso Intermedio de Código VBA Excel</li>
+				<li>Referencias relativas y absolutas en Macros</li>
+				<li>Creación de sistemas intermedios con macros</li>
+				<li>Interacción con celdas, hojas, libros con macros</li>
+			</ul>
+		</p>
+	@endif
 
 <div class="alert alert-info">
 	<p>
