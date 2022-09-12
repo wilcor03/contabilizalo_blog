@@ -6,6 +6,8 @@ use Illuminate\Console\Command;
 
 use Illuminate\Support\Facades\Mail;
 use App\Mail\CourseSuscriber;
+use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class Custom extends Command
 {
@@ -42,7 +44,7 @@ class Custom extends Command
    * @return mixed
    */
   public function handle()
-  {
+  {    
     $url = "https://academy.contabilizalo.com/payment/events/manual";   
 
 
@@ -77,7 +79,7 @@ class Custom extends Command
     $cookie_file = $this->cookie_file;
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/4.0 (compatible; MSIE 5.01; Windows NT 5.0');
-    curl_setopt($ch, CURLOPT_HTTPHEADER, array("Accept-Language: es-es,en"));
+    curl_setopt($ch, CURLOPT_HTTPHEADER, array("Accept-Language: es-es,en", "Content-Type: application/json"));
     curl_setopt($ch, CURLOPT_TIMEOUT, 10);
     curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);

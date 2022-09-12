@@ -21,16 +21,17 @@ print_r(session('info'));
     <input required name="email" type="email" class="form-control" id="exampleInputPassword1" placeholder="email">
   </div>  
   <select required class="form-control" name="membership">
-	  <option value="1">1</option>
-	  <option value="2">2</option>
-	  <option value="3">3</option>
-	  <option value="4">4</option>
-	  <option value="5">5</option>
-	  <option value="6">6</option>
-	  <option value="7">7</option>
-	  <option value="8">8</option>
-	  <option value="9">9</option>
-	  <option value="10">10</option>
+	  <option value="1">1 GRATIS</option>
+	  <option value="2">2 SILVER NORMAL</option>
+	  <option value="3">3 GOLDEN NORMAL</option>
+	  <option value="4">4 PLATINUM NORMAL</option>
+	  <option value="5">5 GOLDEN 39 USD</option>
+	  <option value="6">6 PLATINUM 79 USD</option>
+	  <option value="7">7 SILVER ALUMNOS 14.99</option>
+	  <option value="8">8 GOLDEN ALUMNOS 29.99</option>
+	  <option value="9">9 PLATINUM PROMO ALUMNOS 49.99</option>
+	  <option value="10">10 CONSULTOR ACCESO A UN CURSO</option>
+	  <option value="10">11 PLATINUM EMPRESAS</option>
 	</select>
   
   <button type="submit" class="btn btn-default">Submit</button>
