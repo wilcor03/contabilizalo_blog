@@ -31,7 +31,7 @@ print_r(session('info'));
 	  <option value="8">8 GOLDEN ALUMNOS 29.99</option>
 	  <option value="9">9 PLATINUM PROMO ALUMNOS 49.99</option>
 	  <option value="10">10 CONSULTOR ACCESO A UN CURSO</option>
-	  <option value="10">11 PLATINUM EMPRESAS</option>
+	  <option value="11">11 PLATINUM EMPRESAS</option>
 	</select>
   
   <button type="submit" class="btn btn-default">Submit</button>

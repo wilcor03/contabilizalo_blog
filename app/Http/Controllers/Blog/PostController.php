@@ -278,21 +278,21 @@ class PostController extends Controller
     if($r->c){
       $this->saveRegisters("EXCEL PÁCTICO: ");
       //return redirect()->to('https://excel-vba-pro.contabilizalo.com/excel-para-contadores-y-financieros/');
-      return redirect()->to('https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado');
+      return redirect()->to('https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz');
     } elseif ($r->h) {//consultor de ruts
       $this->saveRegisters("CONSULTOR RUT: ");
       return redirect()->to('https://www.consultorcontable.com/verificador-de-rut');
     } elseif ($r->v) {//en vivos ?v=1
       $this->saveRegisters("ENVIVO SEMANA 27-4: ");
       //return redirect()->to('https://contabilizalo.lpages.co/lanzamiento-1/');
-      return redirect()->to('https://academy.contabilizalo.com/memberships');
+      return redirect()->to('https://academy.contabilizalo.com/memberships?promo=xpyz');
     } elseif($r->m){
       //$this->saveRegisters("MASTER: ");
       //return redirect()->to('https://go.hotmart.com/W50538853D?ap=ee7c');
-      return redirect()->to('https://academy.contabilizalo.com/memberships');
+      return redirect()->to('https://academy.contabilizalo.com/memberships?promo=xpyz');
     }   
     
-    return redirect()->to('https://academy.contabilizalo.com/memberships/macros-excel-vba');
+    return redirect()->to('https://academy.contabilizalo.com/memberships/macros-excel-vba?promo=xpyz');
     //$this->saveRegisters("CURSO VBA: ");
 
     //return redirect()->to('https://excel-vba-pro.contabilizalo.com');
@@ -324,7 +324,7 @@ class PostController extends Controller
       ...
       <script>
         setTimeout(() => {
-          window.location.href="https://academy.contabilizalo.com/memberships"
+          window.location.href="https://academy.contabilizalo.com/memberships?promo=xpyz"
         }, 2000)
       </script>
       ';

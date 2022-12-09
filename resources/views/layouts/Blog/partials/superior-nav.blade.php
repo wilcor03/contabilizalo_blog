@@ -56,7 +56,10 @@
             <li>
               <a title="Excel Avanzado Gratis en Internet" href="{{ route('post.show', 'curso-de-excel-avanzado-gratis') }}"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Profesional</a></li>                  
               <li>
-              <a title="Curso de macros y VBA Gratis" href="/excel-macros-relax-curso-gratuito-de-macros-de-excel-online"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Macros Relax</a></li>                  
+                <a title="Curso control inventarios en Excel" href="/curso-introduccion-al-control-de-inventarios-gratis-plantilla-excel-vba"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Control inventarios Excel</a>
+              </li>
+            <li>
+              <a title="Curso de macros y VBA Gratis" href="/excel-macros-relax-curso-gratuito-de-macros-de-excel-online"><i class="fa fa-file-excel-o text-success" aria-hidden="true"></i> Excel Macros Relax</a></li>
           </ul>
         </li>
         <li>

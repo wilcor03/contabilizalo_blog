@@ -82,7 +82,7 @@
             <a href="https://www.hostgator.la/3244-6-1-1552.html" target="_blank" rel="nofollow"><img style="border:0px" src="https://latam-files.hostgator.com/es/afiliados/webhosting/160x600.png" width="160" height="600" alt=""></a>
             <hr>
           @endif
-          <a href="https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado" target="_blank" title="Video curso Macros y VBA Excel - Programación en Excel">
+          <a href="https://academy.contabilizalo.com/memberships/excel-basico-intermedio-avanzado?promo=xpyz" target="_blank" title="Video curso Macros y VBA Excel - Programación en Excel">
             <picture class="text-center">
               {!! Html::image('images/banner_contabilizalo_promo_excel_sp.png', 'Curso de Excel Desde 0 a Avanzado', ['class' => 'img-responsive', 'style' => 'border: 1px solid #c7c7c7;
                 box-shadow: 1px 2px 2px #000;']) !!}

@@ -45,7 +45,7 @@ class VariousController extends Controller
   }
 
   public function postSendEmailRegister(Request $r){
-    
+
     $url = "https://academy.contabilizalo.com/payment/events/manual";    
 
     $params = [
