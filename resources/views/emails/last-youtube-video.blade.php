@@ -25,7 +25,7 @@ Te invito para que revices el último curso en video de nuestro canal de YouTube
 			Aprende a controlar nuestros inventarios con Excel
 		</p>
 
-		@component('mail::button', ['url' => 'https://contabilizalo.com/curso-introduccion-al-control-de-inventarios-gratis-plantilla-excel-vba', 'color' => 'green'])
+		@component('mail::button', ['url' => 'https://youtu.be/OT-Tb0G5fmU', 'color' => 'green'])
 		Ver	Clase
 		@endcomponent
 	</div>

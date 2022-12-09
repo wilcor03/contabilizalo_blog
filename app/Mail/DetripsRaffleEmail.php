@@ -36,6 +36,6 @@ class DetripsRaffleEmail extends Mailable
      */
     public function build()
     {        
-        return $this->subject("💚Nuevo curso Control Inventarios en Excel - Clase 01!")->markdown('emails.last-youtube-video');
+        return $this->subject("💚Clase 01 - Nuevo curso Control Inventarios en Excel!")->markdown('emails.last-youtube-video');
     }
 }
