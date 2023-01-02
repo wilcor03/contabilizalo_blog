@@ -434,4 +434,8 @@ class VariousController extends Controller
     return view('events.registers', compact('regs'));
   }
 
+  public function invExcelTpl(){ //excel tpl inventories
+    return view("various.excel-inv-tpl");
+  }
+
 }

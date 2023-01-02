@@ -136,6 +136,14 @@ Route::group(['namespace' => 'Blog'], function() {
 	Route::get('promo/curso-excel-macros-vba', ['as' => 'promo.excel-vba', 'uses' => 'PostController@promoExcel']);
 
 	/*
+	|--------------------------------------
+	| APPS
+	|--------------------------------------
+	*/
+	Route::get('apps/plantilla-excel-inventarios-pro', ['as' => 'promo.invent-pro', 'uses' => 'VariousController@invExcelTpl']);
+
+
+	/*
 	|-------------------
 	| WHO WE ARE
 	|--------------------	
