@@ -23,7 +23,7 @@ class DianAppController extends Controller
         
     if (isset($key) && $key == "$2y$10$3wq/Vf3NPa/4wwojdpiJK.vpSvSWCL4aZWziIw7of9jysCiswF9will"){      
 
-      if($r->has("version") && $r->version === 2023){
+      if($r->has("version") && $r->version == 2023){
 
         $val = Setting::where('option','rut_validator_is_active')->first();
         if($val->opt_values['is_active'] === true){
