@@ -1,5 +1,5 @@
 <?php
-Route::get('apps/dian/rut-consult/{cc}', 'DianAppController@rutConsult');
+// Route::get('apps/dian/rut-consult/{cc}', 'DianAppController@rutConsult');
 
 Route::group(['middleware' => 'auth.basic'], function(){
 
