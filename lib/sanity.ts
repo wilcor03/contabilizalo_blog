@@ -1,0 +1,253 @@
+import { createClient } from '@sanity/client';
+import imageUrlBuilder from '@sanity/image-url';
+import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+
+/** Si es `local`, los datos salen de `public/data/*.json` (ver scripts/build_public_data.py). */
+function useLocalBlogData(): boolean {
+  return process.env.NEXT_PUBLIC_BLOG_DATA_SOURCE === 'local';
+}
+
+// ---------------------------------------------------------------------------
+// Sanity client
+// ---------------------------------------------------------------------------
+
+/** Sanity solo permite a-z, 0-9 y guiones en projectId. */
+const rawProjectId = (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID ?? '').trim();
+const SANITY_PROJECT_ID =
+  /^[a-z0-9-]+$/.test(rawProjectId) && rawProjectId.length > 0
+    ? rawProjectId
+    : 'configure-your-sanity-id';
+
+export const sanityClient = createClient({
+  projectId: SANITY_PROJECT_ID,
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production',
+  apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION ?? '2024-01-01',
+  useCdn: true,
+});
+
+/** Evita tumbar la app en dev si el proyecto/dataset aún no existen. */
+async function sanityFetch<T>(
+  fallback: T,
+  query: string,
+  params?: Record<string, unknown>,
+  options?: { next?: { revalidate?: number } }
+): Promise<T> {
+  try {
+    const result = await sanityClient.fetch<T>(query, params ?? {}, options ?? {});
+    if (result === undefined || result === null) {
+      return fallback;
+    }
+    return result;
+  } catch {
+    return fallback;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Image URL builder
+// ---------------------------------------------------------------------------
+
+const builder = imageUrlBuilder(sanityClient);
+
+export function urlForImage(source: SanityImageSource) {
+  return builder.image(source);
+}
+
+// ---------------------------------------------------------------------------
+// TypeScript types (alineados con el schema Sanity)
+// ---------------------------------------------------------------------------
+
+export interface SanitySlug {
+  _type: 'slug';
+  current: string;
+}
+
+export interface SanityImageField {
+  _type: 'image';
+  asset?: { _ref: string; _type: 'reference' };
+  alt?: string;
+  url?: string; // para imágenes migradas con URL directa
+}
+
+export interface VideoEmbed {
+  _key: string;
+  title: string;
+  youtubeUrl: string;
+}
+
+export interface DownloadableFile {
+  _key: string;
+  title: string;
+  fileUrl: string;
+  fileType: 'pdf' | 'excel' | 'ppt' | 'txt' | 'word' | 'zip';
+  downloads?: number;
+}
+
+export interface Category {
+  _id: string;
+  title: string;
+  slug: SanitySlug;
+  description?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+}
+
+export interface Author {
+  _id: string;
+  name: string;
+}
+
+export interface Post {
+  _id: string;
+  legacyId?: number;
+  title: string;
+  slug: SanitySlug;
+  status: 'publish' | 'draft';
+  publishedAt?: string;
+  _updatedAt?: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoKeywords?: string[];
+  category?: Category;
+  author?: Author;
+  featuredImage?: SanityImageField;
+  bodyHtml?: string;
+  videos?: VideoEmbed[];
+  downloadableFiles?: DownloadableFile[];
+  relatedPosts?: Post[];
+}
+
+// ---------------------------------------------------------------------------
+// GROQ queries
+// ---------------------------------------------------------------------------
+
+const POST_FIELDS = `
+  _id,
+  legacyId,
+  title,
+  slug,
+  status,
+  publishedAt,
+  _updatedAt,
+  seoTitle,
+  seoDescription,
+  seoKeywords,
+  "category": category->{_id, title, slug},
+  "author": author->{_id, name},
+  featuredImage,
+  bodyHtml,
+  videos,
+  downloadableFiles,
+  "relatedPosts": relatedPosts[]->{_id, title, slug, featuredImage}
+`;
+
+const CATEGORY_FIELDS = `
+  _id, title, slug, description, seoTitle, seoDescription
+`;
+
+/** Obtiene todos los slugs de posts publicados (para generateStaticParams). */
+export async function getAllPostSlugs(): Promise<{ slug: string }[]> {
+  if (useLocalBlogData()) {
+    const { getAllPostSlugsLocal } = await import('./local-blog-data');
+    return getAllPostSlugsLocal();
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish"]{ "slug": slug.current }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+}
+
+/** Obtiene un post completo por slug. */
+export async function getPostBySlug(slug: string): Promise<Post | null> {
+  if (useLocalBlogData()) {
+    const { getPostBySlugLocal } = await import('./local-blog-data');
+    return getPostBySlugLocal(slug);
+  }
+  return sanityFetch(
+    null,
+    `*[_type == "post" && slug.current == $slug && status == "publish"][0]{ ${POST_FIELDS} }`,
+    { slug },
+    { next: { revalidate: 60 } }
+  );
+}
+
+/** Obtiene los posts más recientes para la home. */
+export async function getRecentPosts(limit = 12): Promise<Post[]> {
+  if (useLocalBlogData()) {
+    const { getRecentPostsLocal } = await import('./local-blog-data');
+    return getRecentPostsLocal(limit);
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish"] | order(publishedAt desc) [0...$limit]{
+      ${POST_FIELDS}
+    }`,
+    { limit },
+    { next: { revalidate: 60 } }
+  );
+}
+
+/** Obtiene posts de una categoría por slug. */
+export async function getPostsByCategory(categorySlug: string, page = 1, perPage = 12): Promise<Post[]> {
+  if (useLocalBlogData()) {
+    const { getPostsByCategoryLocal } = await import('./local-blog-data');
+    return getPostsByCategoryLocal(categorySlug, page, perPage);
+  }
+  const offset = (page - 1) * perPage;
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish" && category->slug.current == $categorySlug]
+     | order(publishedAt desc) [$offset...$end]{
+       ${POST_FIELDS}
+     }`,
+    { categorySlug, offset, end: offset + perPage },
+    { next: { revalidate: 300 } }
+  );
+}
+
+/** Obtiene todas las categorías. */
+export async function getAllCategories(): Promise<Category[]> {
+  if (useLocalBlogData()) {
+    const { getAllCategoriesLocal } = await import('./local-blog-data');
+    return getAllCategoriesLocal();
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "category"] | order(title asc){ ${CATEGORY_FIELDS} }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+}
+
+/** Obtiene una categoría por slug. */
+export async function getCategoryBySlug(slug: string): Promise<Category | null> {
+  if (useLocalBlogData()) {
+    const { getCategoryBySlugLocal } = await import('./local-blog-data');
+    return getCategoryBySlugLocal(slug);
+  }
+  return sanityFetch(
+    null,
+    `*[_type == "category" && slug.current == $slug][0]{ ${CATEGORY_FIELDS} }`,
+    { slug },
+    { next: { revalidate: 3600 } }
+  );
+}
+
+/** Obtiene todos los posts para el sitemap. */
+export async function getAllPostsForSitemap(): Promise<{ slug: string; updatedAt: string }[]> {
+  if (useLocalBlogData()) {
+    const { getAllPostsForSitemapLocal } = await import('./local-blog-data');
+    return getAllPostsForSitemapLocal();
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish"]{
+      "slug": slug.current,
+      "updatedAt": _updatedAt
+    }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+}

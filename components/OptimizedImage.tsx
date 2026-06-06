@@ -1,0 +1,75 @@
+'use client';
+
+import Image from 'next/image';
+import { useState } from 'react';
+import type { SanityImageField } from '@/lib/sanity';
+
+interface OptimizedImageProps {
+  image: SanityImageField | string;
+  alt: string;
+  width?: number;
+  height?: number;
+  priority?: boolean;
+  className?: string;
+  sizes?: string;
+  fill?: boolean;
+}
+
+/**
+ * Wrapper de next/image con:
+ * - blur placeholder para reducir CLS
+ * - fallback si la imagen falla
+ * - soporte para URLs directas (imágenes migradas) y objetos Sanity
+ */
+export default function OptimizedImage({
+  image,
+  alt,
+  width = 800,
+  height = 450,
+  priority = false,
+  className = '',
+  sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px',
+  fill = false,
+}: OptimizedImageProps) {
+  const [imgError, setImgError] = useState(false);
+
+  const src = typeof image === 'string'
+    ? image
+    : (image?.url ?? null);
+
+  if (!src || imgError) {
+    return (
+      <div
+        className={`bg-gray-100 flex items-center justify-center text-gray-400 text-sm ${className}`}
+        style={fill ? undefined : { width, height }}
+        aria-label={alt}
+        role="img"
+      >
+        <span>Imagen no disponible</span>
+      </div>
+    );
+  }
+
+  const commonProps = {
+    src,
+    alt,
+    priority,
+    className: `object-cover ${className}`,
+    onError: () => setImgError(true),
+    sizes,
+  };
+
+  if (fill) {
+    return <Image {...commonProps} fill />;
+  }
+
+  return (
+    <Image
+      {...commonProps}
+      width={width}
+      height={height}
+      placeholder="blur"
+      blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjQ1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PC9zdmc+"
+    />
+  );
+}

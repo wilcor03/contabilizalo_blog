@@ -1,0 +1,64 @@
+import type { Post } from '@/lib/sanity';
+import OptimizedImage from './OptimizedImage';
+
+interface FeaturedPostProps {
+  post: Post;
+}
+
+/**
+ * Artículo destacado en el home: prioriza imagen + CTA para LCP y engagement.
+ */
+export default function FeaturedPost({ post }: FeaturedPostProps) {
+  const href = `/${post.slug.current}`;
+  const excerpt =
+    post.seoDescription?.trim() ||
+    'Artículo destacado: contabilidad, NIIF, Excel y más para Colombia y Latinoamérica.';
+
+  return (
+    <section
+      className={`featured-post mb-10 ${!post.featuredImage ? 'lg:flex-col' : ''}`}
+      aria-labelledby="featured-post-heading"
+    >
+      {post.featuredImage ? (
+        <a href={href} className="featured-post__media group block shrink-0">
+          <OptimizedImage
+            image={post.featuredImage}
+            alt={post.featuredImage.alt || post.title}
+            fill
+            priority
+            className="transition-transform duration-500 group-hover:scale-[1.02]"
+            sizes="(max-width: 1024px) 100vw, 58vw"
+          />
+        </a>
+      ) : null}
+      <div
+        className={`featured-post__content ${!post.featuredImage ? 'lg:max-w-none' : ''}`}
+      >
+        {post.category && (
+          <a
+            href={`/categoria/${post.category.slug.current}`}
+            className="mb-3 inline-block text-xs font-semibold uppercase tracking-wide text-brand-600 hover:text-brand-700"
+          >
+            {post.category.title}
+          </a>
+        )}
+        <h2
+          id="featured-post-heading"
+          className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl lg:text-4xl"
+        >
+          <a href={href} className="hover:text-brand-700 transition-colors">
+            {post.title}
+          </a>
+        </h2>
+        <p className="mt-4 line-clamp-3 text-base leading-relaxed text-gray-600 sm:text-lg">
+          {excerpt}
+        </p>
+        <div className="mt-6">
+          <a href={href} className="btn-primary">
+            Leer artículo →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
