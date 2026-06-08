@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import type { SanityImageField } from '@/lib/sanity';
+import { resolveMediaUrl } from '@/lib/mediaUrl';
 
 interface OptimizedImageProps {
   image: SanityImageField | string;
@@ -33,9 +34,8 @@ export default function OptimizedImage({
 }: OptimizedImageProps) {
   const [imgError, setImgError] = useState(false);
 
-  const src = typeof image === 'string'
-    ? image
-    : (image?.url ?? null);
+  const rawSrc = typeof image === 'string' ? image : (image?.url ?? null);
+  const src = rawSrc ? resolveMediaUrl(rawSrc) : null;
 
   if (!src || imgError) {
     return (

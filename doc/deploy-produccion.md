@@ -62,7 +62,7 @@ Marca al menos **Production** (y Preview si quieres previews con datos reales).
 | `NEXT_PUBLIC_SANITY_DATASET` | `production` (o el dataset que uses). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | `2024-01-01` (o la que uses en Sanity). |
 | `NEXT_PUBLIC_SITE_URL` | `https://contabilizalo.com` |
-| `NEXT_PUBLIC_MEDIA_BASE_URL` | `https://contabilizalo.com/media` |
+| `NEXT_PUBLIC_MEDIA_BASE_URL` | `https://media.contabilizalo.com` (R2 + dominio público; sin `/` final) |
 
 ### Importante: no usar JSON local en producción
 

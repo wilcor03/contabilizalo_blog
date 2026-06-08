@@ -5,6 +5,7 @@ import PostCard from '@/components/PostCard';
 import FeaturedPost from '@/components/FeaturedPost';
 import { AdSenseBanner } from '@/components/AdSense';
 import { getSiteUrl } from '@/lib/siteUrl';
+import { absolutizeAssetUrl } from '@/lib/mediaUrl';
 
 const siteUrl = getSiteUrl();
 
@@ -12,12 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const posts = await getRecentPosts(1);
   const featured = posts[0];
   const ogImageUrl = featured?.featuredImage?.url;
-  const absoluteOg =
-    ogImageUrl ?
-      ogImageUrl.startsWith('http') ?
-        ogImageUrl
-      : new URL(ogImageUrl, siteUrl).href
-    : undefined;
+  const absoluteOg = absolutizeAssetUrl(ogImageUrl);
 
   return {
     title: 'Blog de Contabilidad, Excel y NIIF | Contabilizalo.com',

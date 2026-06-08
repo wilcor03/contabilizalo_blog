@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import type { Post, Category } from './sanity';
 import { htmlToPlainText } from './sanitizeHtml';
 import { getSiteUrl } from './siteUrl';
+import { absolutizeAssetUrl } from './mediaUrl';
 
 const siteName = 'Contabilizalo.com';
 
@@ -18,7 +19,7 @@ export function generatePostMetadata(post: Post): Metadata {
   // Imagen OG: featured image del post o placeholder por defecto
   let ogImage: string | undefined;
   if (post.featuredImage?.url) {
-    ogImage = post.featuredImage.url;
+    ogImage = absolutizeAssetUrl(post.featuredImage.url);
   }
 
   return {
@@ -111,7 +112,7 @@ export function generateArticleJsonLd(post: Post): object {
     image: post.featuredImage?.url
       ? {
           '@type': 'ImageObject',
-          url: post.featuredImage.url,
+          url: absolutizeAssetUrl(post.featuredImage.url) ?? post.featuredImage.url,
           description: post.featuredImage.alt || post.title,
         }
       : undefined,

@@ -1,4 +1,5 @@
 import { sanitizeRichHtml } from '@/lib/sanitizeHtml';
+import { rewriteMediaUrlsInHtml } from '@/lib/mediaUrl';
 
 /**
  * Descripción de categoría con HTML del legado (Summernote).
@@ -13,10 +14,12 @@ export default function CategoryDescription({ html }: { html: string }) {
   }
   if (!safe) return null;
 
+  const safeWithMedia = rewriteMediaUrlsInHtml(safe);
+
   return (
     <div
       className="post-body max-w-2xl text-gray-600"
-      dangerouslySetInnerHTML={{ __html: safe }}
+      dangerouslySetInnerHTML={{ __html: safeWithMedia }}
     />
   );
 }

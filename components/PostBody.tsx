@@ -1,4 +1,5 @@
 import type { VideoEmbed, DownloadableFile } from '@/lib/sanity';
+import { resolveMediaUrl, rewriteMediaUrlsInHtml } from '@/lib/mediaUrl';
 
 interface PostBodyProps {
   html: string;
@@ -21,12 +22,14 @@ const FILE_ICONS: Record<string, string> = {
  * - Muestra videos YouTube embebidos y archivos descargables al final.
  */
 export default function PostBody({ html, videos, downloadableFiles }: PostBodyProps) {
+  const bodyHtml = rewriteMediaUrlsInHtml(html);
+
   return (
     <div>
       {/* Contenido principal del artículo */}
       <div
         className="post-body"
-        dangerouslySetInnerHTML={{ __html: html }}
+        dangerouslySetInnerHTML={{ __html: bodyHtml }}
       />
 
       {/* Videos YouTube */}
@@ -58,7 +61,7 @@ export default function PostBody({ html, videos, downloadableFiles }: PostBodyPr
             {downloadableFiles.map((file) => (
               <li key={file._key}>
                 <a
-                  href={file.fileUrl}
+                  href={resolveMediaUrl(file.fileUrl)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-3 p-4 rounded-lg border border-gray-200

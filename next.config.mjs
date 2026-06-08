@@ -26,6 +26,16 @@ const nextConfig = {
         protocol: 'https',
         hostname: '*.r2.cloudflarestorage.com',
       },
+      {
+        // R2 public URL (pub-*.r2.dev) — se activa al habilitar acceso público en el bucket
+        protocol: 'https',
+        hostname: '*.r2.dev',
+      },
+      {
+        // Custom domain para media (ej: media.contabilizalo.com → apunta al bucket R2)
+        protocol: 'https',
+        hostname: 'media.contabilizalo.com',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
