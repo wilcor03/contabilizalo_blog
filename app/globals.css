@@ -103,9 +103,19 @@
     display: none;
   }
 
-  /* Reserva altura para AdSense y reduce CLS */
+  /* Reserva altura para AdSense y reduce CLS (display / multiplex en sm+) */
   .ad-slot {
-    @apply min-h-[90px] w-full flex items-center justify-center;
+    @apply min-h-[90px] w-full flex items-center justify-center sm:min-h-[250px];
+  }
+
+  /* In-article: altura típica menor; centrado en el flujo del texto */
+  .ad-slot--inline {
+    @apply min-h-[90px] w-full flex items-center justify-center text-center sm:min-h-[90px];
+  }
+
+  /* Columna lateral (~300px): display responsive de AdSense */
+  .ad-slot--sidebar {
+    @apply max-w-[300px] shrink-0;
   }
 
   /* Hero del home: imagen + texto en desktop */

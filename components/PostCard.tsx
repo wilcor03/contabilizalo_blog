@@ -33,12 +33,17 @@ export default function PostCard({ post }: PostCardProps) {
   return (
     <article className="card flex flex-col">
       {post.featuredImage && (
-        <a href={`/${post.slug.current}`} className="relative block h-52 overflow-hidden">
+        <a
+          href={`/${post.slug.current}`}
+          className="relative block aspect-[4/3] w-full overflow-hidden bg-gray-50"
+        >
           <OptimizedImage
             image={post.featuredImage}
             alt={post.featuredImage.alt || post.title}
             fill
-            className="transition-transform duration-300 hover:scale-105"
+            objectFit="contain"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="transition-opacity duration-300 hover:opacity-95"
           />
         </a>
       )}

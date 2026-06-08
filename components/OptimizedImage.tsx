@@ -14,6 +14,8 @@ interface OptimizedImageProps {
   className?: string;
   sizes?: string;
   fill?: boolean;
+  /** `contain` evita recortes en cards; `cover` llena el recuadro (puede recortar). */
+  objectFit?: 'contain' | 'cover';
 }
 
 /**
@@ -31,11 +33,14 @@ export default function OptimizedImage({
   className = '',
   sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 800px',
   fill = false,
+  objectFit = 'cover',
 }: OptimizedImageProps) {
   const [imgError, setImgError] = useState(false);
 
   const rawSrc = typeof image === 'string' ? image : (image?.url ?? null);
   const src = rawSrc ? resolveMediaUrl(rawSrc) : null;
+
+  const fitClass = objectFit === 'contain' ? 'object-contain' : 'object-cover';
 
   if (!src || imgError) {
     return (
@@ -54,7 +59,7 @@ export default function OptimizedImage({
     src,
     alt,
     priority,
-    className: `object-cover ${className}`,
+    className: `${fitClass} ${className}`.trim(),
     onError: () => setImgError(true),
     sizes,
   };

@@ -2,16 +2,18 @@
 
 import { useEffect, useRef } from 'react';
 
+export type AdSenseLayout = 'display' | 'in-article' | 'multiplex' | 'sidebar';
+
 interface AdSenseProps {
   adSlot: string;
-  adFormat?: 'auto' | 'rectangle' | 'vertical' | 'horizontal';
-  fullWidthResponsive?: boolean;
+  /** display: banner responsive; in-article: fluid nativo; multiplex: autorelaxed; sidebar: display responsive en columna estrecha */
+  layout?: AdSenseLayout;
   className?: string;
 }
 
 const adSenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
-/** Carga el script global de AdSense una sola vez (sin `next/script` → evita `data-nscript` y avisos de Google). */
+/** Carga el script global de AdSense una sola vez */
 let scriptLoadPromise: Promise<void> | null = null;
 
 function loadAdsByGoogleScript(client: string): Promise<void> {
@@ -40,15 +42,11 @@ function loadAdsByGoogleScript(client: string): Promise<void> {
 }
 
 /**
- * Unidad de anuncio. El `push` solo corre en el cliente tras montar el `<ins>`.
- * Sin `next/script` en el init para no inyectar atributos que AdSense rechaza.
+ * Unidad de anuncio. Un `push` por `<ins>` montado.
+ * @see https://support.google.com/adsense/answer/9274522 (In-article)
+ * @see https://support.google.com/adsense/answer/9189566 (Multiplex / autorelaxed)
  */
-export default function AdSense({
-  adSlot,
-  adFormat = 'auto',
-  fullWidthResponsive = true,
-  className = '',
-}: AdSenseProps) {
+export default function AdSense({ adSlot, layout = 'display', className = '' }: AdSenseProps) {
   const insRef = useRef<HTMLModElement>(null);
 
   useEffect(() => {
@@ -66,7 +64,7 @@ export default function AdSense({
           w.adsbygoogle.push({});
           didPush = true;
         } catch {
-          // Slot inválido o ancho insuficiente: no romper la página
+          // Slot inválido o contenedor estrecho
         }
       })
       .catch(() => {});
@@ -74,43 +72,106 @@ export default function AdSense({
     return () => {
       cancelled = true;
     };
-  }, [adSlot, adFormat, fullWidthResponsive]);
+  }, [adSlot, layout]);
 
   if (!adSenseClient) {
     return null;
   }
 
+  const baseClass = `adsbygoogle ${className}`.trim();
+
+  if (layout === 'in-article') {
+    return (
+      <ins
+        ref={insRef}
+        className={baseClass}
+        style={{ display: 'block', textAlign: 'center' }}
+        data-ad-client={adSenseClient}
+        data-ad-slot={adSlot}
+        data-ad-layout="in-article"
+        data-ad-format="fluid"
+      />
+    );
+  }
+
+  if (layout === 'multiplex') {
+    return (
+      <ins
+        ref={insRef}
+        className={baseClass}
+        style={{ display: 'block' }}
+        data-ad-client={adSenseClient}
+        data-ad-slot={adSlot}
+        data-ad-format="autorelaxed"
+      />
+    );
+  }
+
+  if (layout === 'sidebar') {
+    /* Misma firma que la unidad “display” en columna lateral (p. ej. NEW_blog-sidebar-display). */
+    return (
+      <ins
+        ref={insRef}
+        className={baseClass}
+        style={{ display: 'block' }}
+        data-ad-client={adSenseClient}
+        data-ad-slot={adSlot}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+    );
+  }
+
   return (
     <ins
       ref={insRef}
-      className={`adsbygoogle ${className}`.trim()}
+      className={baseClass}
       style={{ display: 'block' }}
       data-ad-client={adSenseClient}
       data-ad-slot={adSlot}
-      data-ad-format={adFormat}
-      data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
+      data-ad-format="auto"
+      data-full-width-responsive="true"
     />
   );
 }
 
-/** Clases del contenedor banner (único string → evita desajuste SSR/hidratación). */
 const AD_BANNER_WRAPPER_CLASS = 'ad-slot my-8 w-full min-w-0';
 
-/**
- * Bloque horizontal en flujo de lectura. `auto` + responsive se adapta mejor a anchos ~200–400px que `horizontal`.
- */
+/** Display responsive en flujo de lectura (home, categoría, entre bloques). */
 export function AdSenseBanner({ adSlot }: { adSlot: string }) {
   return (
     <div className={AD_BANNER_WRAPPER_CLASS} aria-label="Publicidad">
-      <AdSense adSlot={adSlot} adFormat="auto" fullWidthResponsive className="w-full max-w-2xl mx-auto" />
+      <AdSense adSlot={adSlot} layout="display" className="w-full max-w-3xl mx-auto" />
     </div>
   );
 }
 
+/** In-article: integración con el texto (recomendado tras varios párrafos). */
+export function AdSenseInArticle({ adSlot }: { adSlot: string }) {
+  return (
+    <div
+      className="ad-slot--inline my-8 w-full min-w-0 max-w-3xl mx-auto"
+      aria-label="Publicidad"
+    >
+      <AdSense adSlot={adSlot} layout="in-article" className="w-full" />
+    </div>
+  );
+}
+
+/** Multiplex: fin de lectura / grid nativo (AdSense). */
+export function AdSenseMultiplex({ adSlot }: { adSlot: string }) {
+  return (
+    <div className={AD_BANNER_WRAPPER_CLASS} aria-label="Publicidad">
+      <AdSense adSlot={adSlot} layout="multiplex" className="w-full max-w-3xl mx-auto" />
+    </div>
+  );
+}
+
+/** Sidebar desktop: display responsive en columna ~300px; sticky vía el padre en la página. */
 export function AdSenseSidebar({ adSlot }: { adSlot: string }) {
   return (
-    <aside className="w-full min-w-0" aria-label="Publicidad">
-      <AdSense adSlot={adSlot} adFormat="rectangle" className="w-full" />
-    </aside>
+    <div className="ad-slot ad-slot--sidebar my-6 w-full min-w-0" aria-label="Publicidad">
+      <AdSense adSlot={adSlot} layout="sidebar" className="w-full" />
+    </div>
   );
 }

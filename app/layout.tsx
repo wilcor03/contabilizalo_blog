@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
@@ -7,6 +8,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const siteUrl = getSiteUrl();
 const HEADER_NAV_VISIBLE = 5;
+const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -53,9 +55,29 @@ export default async function RootLayout({
 
   return (
     <html lang="es">
+      <head>
+        {adsenseClient ? (
+          <>
+            <link
+              rel="preconnect"
+              href="https://pagead2.googlesyndication.com"
+              crossOrigin="anonymous"
+            />
+            <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+          </>
+        ) : null}
+      </head>
       <body>
+        {adsenseClient ? (
+          <Script
+            id="adsense-adsbygoogle"
+            strategy="afterInteractive"
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`}
+            crossOrigin="anonymous"
+          />
+        ) : null}
         <SiteHeader categories={navCategories} />
-        <main>{children}</main>
+        <main className="min-h-[50vh] bg-slate-50/70">{children}</main>
         <SiteFooter categories={navCategories} />
       </body>
     </html>
@@ -79,7 +101,10 @@ function SiteHeader({ categories }: { categories: Category[] }) {
         <div className="site-header__nav-wrap">
           <MobileMenu categories={categories} />
           <div className="site-header__nav-desktop">
-            <nav className="site-header__nav-scroll" aria-label="Categorías principales">
+            <nav className="site-header__nav-scroll" aria-label="Navegación principal">
+              <a href="/" className="site-header__pill shrink-0" title="Ir al inicio del blog">
+                <span className="site-header__pill-inner">Inicio</span>
+              </a>
               {visible.map((cat) => (
                 <a key={cat._id} href={catHref(cat)} title={cat.title} className="site-header__pill">
                   <span className="site-header__pill-inner">{cat.title}</span>

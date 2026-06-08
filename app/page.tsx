@@ -4,6 +4,7 @@ import CategoryNav from '@/components/CategoryNav';
 import PostCard from '@/components/PostCard';
 import FeaturedPost from '@/components/FeaturedPost';
 import { AdSenseBanner } from '@/components/AdSense';
+import { adsenseSlots } from '@/lib/adsenseSlots';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { absolutizeAssetUrl } from '@/lib/mediaUrl';
 
@@ -57,6 +58,9 @@ export default async function HomePage() {
   const featured = list[0];
   const grid1 = list.slice(1, 7);
   const grid2 = list.slice(7, 13);
+  const slotHomeFeatured = adsenseSlots.homeFeatured();
+  const slotHomeTop = adsenseSlots.homeTop();
+  const slotHomeMid = adsenseSlots.homeMid();
 
   return (
     <div className="container-blog py-8 sm:py-10">
@@ -72,13 +76,15 @@ export default async function HomePage() {
 
       {featured ? <FeaturedPost post={featured} /> : null}
 
+      {slotHomeFeatured ? <AdSenseBanner adSlot={slotHomeFeatured} /> : null}
+
       <div className="mb-8">
         <CategoryNav categories={categories ?? []} />
       </div>
 
       {list.length > 0 ? (
         <>
-          <AdSenseBanner adSlot="SLOT_HOME_TOP" />
+          {slotHomeTop ? <AdSenseBanner adSlot={slotHomeTop} /> : null}
           {grid1.length > 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {grid1.map((post) => (
@@ -86,7 +92,7 @@ export default async function HomePage() {
               ))}
             </div>
           ) : null}
-          <AdSenseBanner adSlot="SLOT_HOME_MID" />
+          {slotHomeMid ? <AdSenseBanner adSlot={slotHomeMid} /> : null}
           {grid2.length > 0 ? (
             <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {grid2.map((post) => (

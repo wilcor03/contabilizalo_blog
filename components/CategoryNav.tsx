@@ -11,7 +11,11 @@ interface CategoryNavProps {
  */
 export default function CategoryNav({ categories, activeSlug }: CategoryNavProps) {
   return (
-    <nav aria-label="Categorías del blog">
+    <nav aria-label="Categorías del blog" className="rounded-xl border border-gray-100 bg-white/90 p-3 shadow-sm sm:p-4">
+      <div className="mb-2 flex flex-col gap-1 sm:mb-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">Explorar por tema</p>
+        <p className="hidden text-xs text-gray-400 sm:block">Desliza en móvil para ver todas</p>
+      </div>
       <div className="-mx-1 overflow-x-auto pb-1 scrollbar-hide">
         <div className="flex min-w-min flex-nowrap gap-2 px-1">
           <a

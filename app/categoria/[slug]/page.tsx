@@ -5,6 +5,8 @@ import { generateCategoryMetadata } from '@/lib/seo';
 import CategoryNav from '@/components/CategoryNav';
 import CategoryDescription from '@/components/CategoryDescription';
 import PostCard from '@/components/PostCard';
+import { AdSenseBanner, AdSenseMultiplex } from '@/components/AdSense';
+import { adsenseSlots } from '@/lib/adsenseSlots';
 
 interface CategoryPageProps {
   params: { slug: string };
@@ -39,8 +41,23 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
     notFound();
   }
 
+  const slotCategoryTop = adsenseSlots.categoryTop();
+  const slotCategoryEnd = adsenseSlots.categoryEnd();
+
   return (
     <div className="container-blog py-10">
+      <nav aria-label="Ruta de navegación" className="mb-6 text-sm text-gray-400">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li>
+            <a href="/" className="hover:text-brand-600">
+              Inicio
+            </a>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="truncate text-gray-600">{category.title}</li>
+        </ol>
+      </nav>
+
       {/* Header de categoría */}
       <header className="mb-8">
         <h1 className="text-3xl font-bold text-gray-900 mb-3">{category.title}</h1>
@@ -53,6 +70,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       <div className="mb-8">
         <CategoryNav categories={allCategories} activeSlug={params.slug} />
       </div>
+
+      {slotCategoryTop ? <AdSenseBanner adSlot={slotCategoryTop} /> : null}
 
       {/* Grid de posts */}
       {posts.length > 0 ? (
@@ -85,6 +104,8 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
           ) : null}
         </div>
       )}
+
+      {slotCategoryEnd ? <AdSenseMultiplex adSlot={slotCategoryEnd} /> : null}
     </div>
   );
 }

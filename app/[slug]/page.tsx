@@ -11,7 +11,8 @@ import {
 } from '@/lib/seo';
 import OptimizedImage from '@/components/OptimizedImage';
 import PostBody from '@/components/PostBody';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseMultiplex, AdSenseSidebar } from '@/components/AdSense';
+import { adsenseSlots } from '@/lib/adsenseSlots';
 
 interface PostPageProps {
   params: { slug: string };
@@ -36,6 +37,11 @@ export default async function PostPage({ params }: PostPageProps) {
   if (!post) {
     notFound();
   }
+
+  const slotArticleTop = adsenseSlots.articleTop();
+  const slotArticleBottom = adsenseSlots.articleBottom();
+  const slotArticleEnd = adsenseSlots.articleEnd();
+  const slotSidebar = adsenseSlots.sidebar();
 
   const publishedFormatted = post.publishedAt
     ? new Date(post.publishedAt).toLocaleDateString('es-CO', {
@@ -62,11 +68,18 @@ export default async function PostPage({ params }: PostPageProps) {
       />
 
       <div className="container-blog py-8">
-        <div className="max-w-3xl mx-auto">
+        <div
+          className={
+            slotSidebar ?
+              'mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10'
+            : 'mx-auto max-w-3xl'
+          }
+        >
+          <div className="min-w-0 max-w-3xl mx-auto lg:mx-0 lg:max-w-none">
 
           {/* Breadcrumb */}
           <nav aria-label="Ruta de navegación" className="text-sm text-gray-400 mb-6">
-            <ol className="flex items-center gap-1.5">
+            <ol className="flex flex-wrap items-center gap-1.5">
               <li><a href="/" className="hover:text-brand-600">Inicio</a></li>
               {post.category && (
                 <>
@@ -112,23 +125,21 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {/* Imagen destacada */}
           {post.featuredImage && (
-            <div className="mb-8 rounded-xl overflow-hidden">
+            <div className="mb-8 overflow-hidden rounded-xl bg-gray-50 ring-1 ring-gray-100">
               <OptimizedImage
                 image={post.featuredImage}
                 alt={post.featuredImage.alt || post.title}
                 width={800}
                 height={450}
                 priority
+                objectFit="contain"
                 className="w-full"
                 sizes="(max-width: 768px) 100vw, 800px"
               />
             </div>
           )}
 
-          {/* Anuncio AdSense antes del contenido */}
-          {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
-            <AdSenseBanner adSlot="SLOT_ID_ARRIBA_CONTENIDO" />
-          )}
+          {slotArticleTop ? <AdSenseBanner adSlot={slotArticleTop} /> : null}
 
           {/* Cuerpo del artículo */}
           {post.bodyHtml ? (
@@ -141,10 +152,7 @@ export default async function PostPage({ params }: PostPageProps) {
             <p className="text-gray-400 italic">Contenido no disponible.</p>
           )}
 
-          {/* Anuncio AdSense después del contenido */}
-          {process.env.NEXT_PUBLIC_ADSENSE_CLIENT && (
-            <AdSenseBanner adSlot="SLOT_ID_DEBAJO_CONTENIDO" />
-          )}
+          {slotArticleBottom ? <AdSenseBanner adSlot={slotArticleBottom} /> : null}
 
           {/* Posts relacionados */}
           {post.relatedPosts && post.relatedPosts.length > 0 && (
@@ -164,6 +172,17 @@ export default async function PostPage({ params }: PostPageProps) {
               </ul>
             </section>
           )}
+
+          {slotArticleEnd ? <AdSenseMultiplex adSlot={slotArticleEnd} /> : null}
+          </div>
+
+          {slotSidebar ? (
+            <aside className="hidden lg:block w-[300px] shrink-0" aria-label="Publicidad lateral">
+              <div className="sticky top-24">
+                <AdSenseSidebar adSlot={slotSidebar} />
+              </div>
+            </aside>
+          ) : null}
         </div>
       </div>
     </>

@@ -20,13 +20,14 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
       aria-labelledby="featured-post-heading"
     >
       {post.featuredImage ? (
-        <a href={href} className="featured-post__media group block shrink-0">
+        <a href={href} className="featured-post__media group block shrink-0 bg-gray-50">
           <OptimizedImage
             image={post.featuredImage}
             alt={post.featuredImage.alt || post.title}
             fill
             priority
-            className="transition-transform duration-500 group-hover:scale-[1.02]"
+            objectFit="contain"
+            className="transition-opacity duration-300 group-hover:opacity-95"
             sizes="(max-width: 1024px) 100vw, 58vw"
           />
         </a>
