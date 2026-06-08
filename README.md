@@ -36,3 +36,8 @@ npm run dev
 - **Opcional (solo desarrollo):** previsualizar sin Sanity con JSON en `public/data/` — ver [doc/local-blog-data.md](doc/local-blog-data.md) (no sustituye el plan de Sanity).
 
 Dump de referencia (volcado v1, para alimentar el ETL si restauras una copia temporal en MySQL): [doc/legacy/admin_conta_blog.sql](doc/legacy/admin_conta_blog.sql).
+
+## Infraestructura y producción
+
+- Guía central: [doc/infra-sanity-vercel-cloudflare.md](doc/infra-sanity-vercel-cloudflare.md) (Vercel, Cloudflare DNS/R2, Sanity, AdSense, checklist de deploy).
+- Checklist corto Vercel + DNS: [doc/deploy-produccion.md](doc/deploy-produccion.md).

@@ -117,6 +117,9 @@ export interface Post {
   relatedPosts?: Post[];
 }
 
+/** Post mínimo para navegación temario (orden cronológico en categoría). */
+export type PostNavLite = Pick<Post, '_id' | 'title' | 'slug'>;
+
 // ---------------------------------------------------------------------------
 // GROQ queries
 // ---------------------------------------------------------------------------
@@ -233,6 +236,39 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
     { slug },
     { next: { revalidate: 3600 } }
   );
+}
+
+/** Posts publicados de una categoría, orden temario: más antiguos primero (publishedAt asc). */
+export async function getPostsInCategoryChronological(
+  categorySlug: string
+): Promise<PostNavLite[]> {
+  if (useLocalBlogData()) {
+    const { getPostsInCategoryChronologicalLocal } = await import('./local-blog-data');
+    return getPostsInCategoryChronologicalLocal(categorySlug);
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish" && category->slug.current == $categorySlug]
+     | order(publishedAt asc, title asc) {
+       _id, title, slug
+     }`,
+    { categorySlug },
+    { next: { revalidate: 300 } }
+  );
+}
+
+/** Anterior y siguiente en el temario de la categoría (mismo orden que getPostsInCategoryChronological). */
+export async function getAdjacentPostsInCategory(
+  currentSlug: string,
+  categorySlug: string
+): Promise<{ prev: PostNavLite | null; next: PostNavLite | null }> {
+  const list = await getPostsInCategoryChronological(categorySlug);
+  const idx = list.findIndex((p) => p.slug?.current === currentSlug);
+  if (idx === -1) return { prev: null, next: null };
+  return {
+    prev: idx > 0 ? list[idx - 1]! : null,
+    next: idx < list.length - 1 ? list[idx + 1]! : null,
+  };
 }
 
 /** Obtiene todos los posts para el sitemap. */

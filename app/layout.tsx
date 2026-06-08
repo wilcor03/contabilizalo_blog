@@ -3,12 +3,14 @@ import Script from 'next/script';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { htmlToPlainText } from '@/lib/sanitizeHtml';
 import { getSiteUrl } from '@/lib/siteUrl';
 
 const siteUrl = getSiteUrl();
 const HEADER_NAV_VISIBLE = 5;
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -56,14 +58,21 @@ export default async function RootLayout({
   return (
     <html lang="es">
       <head>
-        {adsenseClient ? (
+        {adsenseClient || gaMeasurementId ? (
           <>
-            <link
-              rel="preconnect"
-              href="https://pagead2.googlesyndication.com"
-              crossOrigin="anonymous"
-            />
-            <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+            {adsenseClient ? (
+              <>
+                <link
+                  rel="preconnect"
+                  href="https://pagead2.googlesyndication.com"
+                  crossOrigin="anonymous"
+                />
+                <link rel="dns-prefetch" href="https://googleads.g.doubleclick.net" />
+              </>
+            ) : null}
+            {gaMeasurementId ? (
+              <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+            ) : null}
           </>
         ) : null}
       </head>
@@ -76,6 +85,7 @@ export default async function RootLayout({
             crossOrigin="anonymous"
           />
         ) : null}
+        <GoogleAnalytics />
         <SiteHeader categories={navCategories} />
         <main className="min-h-[50vh] bg-slate-50/70">{children}</main>
         <SiteFooter categories={navCategories} />

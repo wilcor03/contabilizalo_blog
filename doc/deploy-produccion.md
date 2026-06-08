@@ -14,7 +14,7 @@ Esta guía asume **Next.js 14** en este repo, dominio **contabilizalo.com** en *
 | 4 | Vercel → Domains | Añadir `contabilizalo.com` y `www.contabilizalo.com`. |
 | 5 | Cloudflare → DNS | Copiar en Cloudflare **exactamente** los registros que Vercel te muestre. |
 
-Vercel construye y despliega solo en cada `git push` a la rama de producción (normalmente `main`). No necesitas GitHub Actions para eso.
+Vercel construye y despliega solo en cada `git push` a la rama de producción configurada en el proyecto (en este repo suele ser **`master`**; en otros suele ser `main`). Comprueba **Vercel → Settings → Git → Production Branch**. No necesitas GitHub Actions para eso.
 
 ---
 
@@ -30,7 +30,7 @@ Si no hay `origin` apuntando a GitHub, crea un repo vacío en GitHub y:
 
 ```bash
 git remote add origin https://github.com/TU_USUARIO/TU_REPO.git
-git push -u origin main
+git push -u origin master
 ```
 
 ---

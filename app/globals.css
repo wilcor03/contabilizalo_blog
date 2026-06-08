@@ -32,6 +32,19 @@
            hover:shadow-md transition-shadow overflow-hidden;
   }
 
+  /* Home: hero centrado y títulos de sección alineados */
+  .home-hero {
+    @apply mx-auto max-w-3xl;
+  }
+
+  .home-hero__lead {
+    @apply text-slate-600;
+  }
+
+  .home-section-title {
+    @apply mb-8 text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+  }
+
   /* Estilos del cuerpo de un artículo (sin plugin typography: clases equivalentes) */
   .post-body {
     @apply max-w-none text-base leading-relaxed text-gray-800;
@@ -121,8 +134,8 @@
   /* Hero del home: imagen + texto en desktop */
   .featured-post {
     @apply flex flex-col gap-6 lg:flex-row lg:items-stretch lg:gap-8
-           rounded-2xl border border-gray-100 bg-gray-50/80 overflow-hidden
-           shadow-sm;
+           rounded-2xl border border-slate-100/90 bg-white overflow-hidden
+           shadow-sm ring-1 ring-slate-100/80;
   }
 
   .featured-post__media {

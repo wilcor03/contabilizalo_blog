@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import {
   getPostBySlug,
   getAllPostSlugs,
+  getPostsInCategoryChronological,
+  getAdjacentPostsInCategory,
 } from '@/lib/sanity';
 import {
   generatePostMetadata,
@@ -11,6 +13,8 @@ import {
 } from '@/lib/seo';
 import OptimizedImage from '@/components/OptimizedImage';
 import PostBody from '@/components/PostBody';
+import ArticleNav from '@/components/ArticleNav';
+import CategoryArticleList from '@/components/CategoryArticleList';
 import { AdSenseBanner, AdSenseMultiplex, AdSenseSidebar } from '@/components/AdSense';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 
@@ -38,18 +42,22 @@ export default async function PostPage({ params }: PostPageProps) {
     notFound();
   }
 
+  const categorySlug = post.category?.slug?.current;
+  const [coursePosts, adjacent] =
+    categorySlug ?
+      await Promise.all([
+        getPostsInCategoryChronological(categorySlug),
+        getAdjacentPostsInCategory(params.slug, categorySlug),
+      ])
+    : [[], { prev: null, next: null } as const];
+
   const slotArticleTop = adsenseSlots.articleTop();
   const slotArticleBottom = adsenseSlots.articleBottom();
   const slotArticleEnd = adsenseSlots.articleEnd();
   const slotSidebar = adsenseSlots.sidebar();
 
-  const publishedFormatted = post.publishedAt
-    ? new Date(post.publishedAt).toLocaleDateString('es-CO', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      })
-    : null;
+  const showCourseRail =
+    Boolean(post.category && coursePosts.length > 0) || Boolean(slotSidebar);
 
   return (
     <>
@@ -70,8 +78,8 @@ export default async function PostPage({ params }: PostPageProps) {
       <div className="container-blog py-8">
         <div
           className={
-            slotSidebar ?
-              'mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10'
+            showCourseRail ?
+              'mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-8'
             : 'mx-auto max-w-3xl'
           }
         >
@@ -110,17 +118,9 @@ export default async function PostPage({ params }: PostPageProps) {
                 {post.category.title}
               </a>
             )}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight mb-4">
+            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
               {post.title}
             </h1>
-            <div className="flex items-center gap-4 text-sm text-gray-400">
-              {publishedFormatted && (
-                <time dateTime={post.publishedAt}>{publishedFormatted}</time>
-              )}
-              {post.author && (
-                <span>por <strong className="text-gray-600">{post.author.name}</strong></span>
-              )}
-            </div>
           </header>
 
           {/* Imagen destacada */}
@@ -154,6 +154,12 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {slotArticleBottom ? <AdSenseBanner adSlot={slotArticleBottom} /> : null}
 
+          <ArticleNav
+            categoryTitle={post.category?.title}
+            prev={adjacent.prev}
+            next={adjacent.next}
+          />
+
           {/* Posts relacionados */}
           {post.relatedPosts && post.relatedPosts.length > 0 && (
             <section className="mt-12 pt-8 border-t border-gray-200">
@@ -176,10 +182,21 @@ export default async function PostPage({ params }: PostPageProps) {
           {slotArticleEnd ? <AdSenseMultiplex adSlot={slotArticleEnd} /> : null}
           </div>
 
-          {slotSidebar ? (
-            <aside className="hidden lg:block w-[300px] shrink-0" aria-label="Publicidad lateral">
-              <div className="sticky top-24">
-                <AdSenseSidebar adSlot={slotSidebar} />
+          {showCourseRail ? (
+            <aside
+              className="hidden w-[280px] shrink-0 lg:block"
+              aria-label="Temario de la categoría y publicidad"
+            >
+              <div className="sticky top-24 space-y-6">
+                {post.category && coursePosts.length > 0 ? (
+                  <CategoryArticleList
+                    categoryTitle={post.category.title}
+                    categoryHref={`/categoria/${post.category.slug.current}`}
+                    items={coursePosts}
+                    currentSlug={params.slug}
+                  />
+                ) : null}
+                {slotSidebar ? <AdSenseSidebar adSlot={slotSidebar} /> : null}
               </div>
             </aside>
           ) : null}

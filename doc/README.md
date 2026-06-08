@@ -84,7 +84,10 @@ SANITY_API_TOKEN=tu_token_secreto
 
 ## Documentación adicional
 
+- [**Infraestructura y deploy (Sanity, Vercel, Cloudflare, R2)**](./infra-sanity-vercel-cloudflare.md) — mapa del stack, variables, DNS y cómo redesplegar
+- [Deploy a producción](./deploy-produccion.md) — checklist Vercel + Cloudflare DNS
 - [Modelo de datos](./data-model.md) — comparativa legado MySQL ↔ Sanity
 - [Guía de migración ETL](./migration-guide.md) — cómo correr el script hacia Sanity
 - [Arquitectura](./architecture.md) — diagrama del sistema completo
+- [AdSense + Vercel](./guia-publicacion-adsense-vercel.md) — publicación y variables
 - [Preview local sin Sanity](./local-blog-data.md) — opcional, solo desarrollo

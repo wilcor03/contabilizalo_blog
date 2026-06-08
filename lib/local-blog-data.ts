@@ -3,7 +3,7 @@ import 'server-only';
 import fs from 'fs/promises';
 import path from 'path';
 
-import type { Category, Post } from './sanity';
+import type { Category, Post, PostNavLite } from './sanity';
 
 const DATA_DIR = path.join(process.cwd(), 'public', 'data');
 
@@ -73,6 +73,25 @@ export async function getPostsByCategoryLocal(
   return filtered.slice(offset, offset + perPage);
 }
 
+/** Misma categoría, orden temario (más antiguos primero), solo campos de navegación. */
+export async function getPostsInCategoryChronologicalLocal(
+  categorySlug: string
+): Promise<PostNavLite[]> {
+  const posts = await readPosts();
+  return posts
+    .filter((p) => p.status === 'publish' && p.category?.slug?.current === categorySlug)
+    .sort((a, b) => {
+      const da = parseDate(a.publishedAt);
+      const db = parseDate(b.publishedAt);
+      if (da !== db) return da - db;
+      const la = a.legacyId ?? 0;
+      const lb = b.legacyId ?? 0;
+      if (la !== lb) return la - lb;
+      return (a.title ?? '').localeCompare(b.title ?? '', 'es');
+    })
+    .map((p) => ({ _id: p._id, title: p.title, slug: p.slug }));
+}
+
 export async function getAllPostSlugsLocal(): Promise<{ slug: string }[]> {
   const posts = await readPosts();
   return posts
@@ -92,4 +111,4 @@ export async function getAllPostsForSitemapLocal(): Promise<
     }));
 }
 
-export type { Category, Post };
+export type { Category, Post, PostNavLite };

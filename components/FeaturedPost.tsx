@@ -20,14 +20,14 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
       aria-labelledby="featured-post-heading"
     >
       {post.featuredImage ? (
-        <a href={href} className="featured-post__media group block shrink-0 bg-gray-50">
+        <a href={href} className="featured-post__media group block shrink-0 bg-slate-100">
           <OptimizedImage
             image={post.featuredImage}
             alt={post.featuredImage.alt || post.title}
             fill
             priority
-            objectFit="contain"
-            className="transition-opacity duration-300 group-hover:opacity-95"
+            objectFit="cover"
+            className="object-center transition-opacity duration-300 group-hover:opacity-95"
             sizes="(max-width: 1024px) 100vw, 58vw"
           />
         </a>
@@ -51,12 +51,18 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
             {post.title}
           </a>
         </h2>
-        <p className="mt-4 line-clamp-3 text-base leading-relaxed text-gray-600 sm:text-lg">
+        <p className="mt-4 max-w-prose line-clamp-3 text-base leading-relaxed text-slate-600 sm:text-lg">
           {excerpt}
         </p>
-        <div className="mt-6">
+        <div className="mt-6 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <a href={href} className="btn-primary">
             Leer artículo →
+          </a>
+          <a
+            href="#ultimos-articulos"
+            className="text-sm font-medium text-brand-600 underline-offset-2 hover:text-brand-800 hover:underline"
+          >
+            Ver todos los artículos
           </a>
         </div>
       </div>
