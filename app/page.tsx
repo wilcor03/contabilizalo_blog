@@ -5,11 +5,45 @@ import HomeCategorySummary from '@/components/HomeCategorySummary';
 import HomeHero from '@/components/HomeHero';
 import PostCard from '@/components/PostCard';
 import { getAllCategories, getRecentPosts } from '@/lib/sanity';
+import { generateOrganizationJsonLd, generateWebSiteJsonLd } from '@/lib/seo';
+
+const HOME_DESCRIPTION =
+  'Aprende contabilidad y Excel con cursos en vídeo, plantillas y artículos prácticos para Colombia y Latinoamérica.';
 
 export const metadata: Metadata = {
-  title: 'Inicio',
-  description:
-    'Aprende contabilidad y Excel con cursos en vídeo, plantillas y artículos prácticos para Colombia y Latinoamérica.',
+  title: { absolute: 'Contabilizalo.com — Aprende Contabilidad y Excel' },
+  description: HOME_DESCRIPTION,
+  keywords: [
+    'contabilidad',
+    'contabilidad Colombia',
+    'Excel contable',
+    'NIIF',
+    'nómina',
+    'tributaria',
+    'cursos de contabilidad',
+    'plantillas Excel',
+  ],
+  openGraph: {
+    title: 'Contabilizalo.com — Aprende Contabilidad y Excel',
+    description: HOME_DESCRIPTION,
+    type: 'website',
+    locale: 'es_CO',
+    siteName: 'Contabilizalo.com',
+    images: [
+      {
+        url: '/logocontabilizalo-300x82.png',
+        width: 300,
+        height: 82,
+        alt: 'Contabilizalo.com',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contabilizalo.com — Aprende Contabilidad y Excel',
+    description: HOME_DESCRIPTION,
+    images: ['/logocontabilizalo-300x82.png'],
+  },
 };
 
 export default async function HomePage() {
@@ -24,7 +58,13 @@ export default async function HomePage() {
   const slotHomeTop = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_TOP;
   const slotHomeMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID;
 
+  const webSiteLd = JSON.stringify(generateWebSiteJsonLd());
+  const organizationLd = JSON.stringify(generateOrganizationJsonLd());
+
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webSiteLd }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationLd }} />
     <div className="container-blog py-8 sm:py-12">
       <HomeHero />
       <HomeCategorySummary categories={categories ?? []} />
@@ -101,5 +141,6 @@ export default async function HomePage() {
         <p className="text-center text-gray-500">No hay artículos publicados todavía.</p>
       )}
     </div>
+    </>
   );
 }

@@ -27,7 +27,7 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
             fill
             priority
             objectFit="cover"
-            className="object-center transition-opacity duration-300 group-hover:opacity-95"
+            className="object-[center_30%] transition-opacity duration-300 group-hover:opacity-95"
             sizes="(max-width: 1024px) 100vw, 58vw"
           />
         </a>

@@ -3,7 +3,7 @@ import OptimizedImage from './OptimizedImage';
 
 interface PostCardProps {
   post: Post;
-  /** En home: vista más ligera (sin fecha ni tiempo de lectura). */
+  /** En home: vista más ligera (sin autor, tiempo de lectura ni meta inferior). */
   compact?: boolean;
 }
 
@@ -24,21 +24,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
   const hasDownloads =
     Array.isArray(post.downloadableFiles) && post.downloadableFiles.length > 0;
 
-  const dateFormatted =
-    !compact && post.publishedAt
-      ? new Date(post.publishedAt).toLocaleDateString('es-CO', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        })
-      : null;
-
   return (
     <article className="card flex flex-col">
       {post.featuredImage && (
         <a
           href={`/${post.slug.current}`}
-          className="relative block aspect-video w-full overflow-hidden bg-slate-100"
+          className="relative block aspect-[2/1] w-full overflow-hidden bg-slate-100"
         >
           <OptimizedImage
             image={post.featuredImage}
@@ -46,7 +37,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
             fill
             objectFit="cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-center transition-opacity duration-300 hover:opacity-95"
+            className="object-[center_30%] transition-opacity duration-300 hover:opacity-95"
           />
         </a>
       )}
@@ -93,10 +84,8 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
           ) : null
         ) : (
           <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-gray-400">
-            {dateFormatted && <time dateTime={post.publishedAt}>{dateFormatted}</time>}
-            {dateFormatted && post.author ? <span aria-hidden>·</span> : null}
             {post.author && <span>{post.author.name}</span>}
-            {(dateFormatted || post.author) && <span aria-hidden>·</span>}
+            {post.author && <span aria-hidden>·</span>}
             <span>{readMin} min lectura</span>
             {hasDownloads ? (
               <>

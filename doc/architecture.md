@@ -140,7 +140,7 @@ flowchart LR
 | `/[slug]` Post | SSG + `generateStaticParams` | ~2,570 páginas pre-renderizadas |
 | `/categoria/[slug]` | SSG + ISR (300s) | Cambia al publicar nuevos posts |
 | `/sitemap.xml` | Generado en build | Next.js 14 nativo |
-| `/robots.txt` | Archivo estático | Directo en `public/` |
+| `/robots.txt` | Generado en build | [`app/robots.ts`](../../app/robots.ts) (MetadataRoute) |
 
 ---
 

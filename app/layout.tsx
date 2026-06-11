@@ -3,9 +3,11 @@ import Script from 'next/script';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
+import SiteHeaderNavDesktop from '@/components/SiteHeaderNavDesktop';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { htmlToPlainText } from '@/lib/sanitizeHtml';
 import { getSiteUrl } from '@/lib/siteUrl';
+import { SITE_DEFAULT_DESCRIPTION } from '@/lib/siteDefaultDescription';
 
 const siteUrl = getSiteUrl();
 const HEADER_NAV_VISIBLE = 5;
@@ -18,16 +20,36 @@ export const metadata: Metadata = {
     template: '%s | Contabilizalo.com',
     default: 'Contabilizalo.com — Blog de Contabilidad y Finanzas',
   },
-  description:
-    'Aprende contabilidad, Excel, NIIF, tributaria y nómina con artículos claros y prácticos para Colombia y Latinoamérica.',
+  description: SITE_DEFAULT_DESCRIPTION,
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/favicon.png',
+  },
   openGraph: {
     type: 'website',
     locale: 'es_CO',
     siteName: 'Contabilizalo.com',
     url: siteUrl,
+    title: 'Contabilizalo.com — Blog de Contabilidad y Finanzas',
+    description: SITE_DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: '/og-default.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Contabilizalo.com — Blog de contabilidad, NIIF, Excel y tributación',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Contabilizalo.com — Blog de Contabilidad y Finanzas',
+    description: SITE_DEFAULT_DESCRIPTION,
+    images: ['/og-default.jpg'],
   },
   robots: {
     index: true,
@@ -58,6 +80,7 @@ export default async function RootLayout({
   return (
     <html lang="es">
       <head>
+        <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
         {adsenseClient || gaMeasurementId ? (
           <>
             {adsenseClient ? (
@@ -98,42 +121,19 @@ function SiteHeader({ categories }: { categories: Category[] }) {
   const visible = categories.slice(0, HEADER_NAV_VISIBLE);
   const rest = categories.slice(HEADER_NAV_VISIBLE);
 
-  const catHref = (cat: Category) =>
-    cat.slug?.current ? `/categoria/${cat.slug.current}` : '#';
-
   return (
     <header className="site-header">
       <div className="site-header__shell">
-        <a href="/" className="site-header__logo" aria-label="Contabilizalo.com — Inicio">
-          <span className="site-header__logo-mark">Contabilizalo</span>
+        <a href="/" className="site-header__logo" aria-label="ConTabilizalo.com — Inicio">
+          <span className="site-header__logo-mark">ConTabilizalo</span>
           <span className="site-header__logo-tld">.com</span>
         </a>
+        <span className="site-header__divider hidden shrink-0 text-slate-300 md:inline" aria-hidden>
+          |
+        </span>
         <div className="site-header__nav-wrap">
           <MobileMenu categories={categories} />
-          <div className="site-header__nav-desktop">
-            <nav className="site-header__nav-scroll" aria-label="Navegación principal">
-              <a href="/" className="site-header__pill shrink-0" title="Ir al inicio del blog">
-                <span className="site-header__pill-inner">Inicio</span>
-              </a>
-              {visible.map((cat) => (
-                <a key={cat._id} href={catHref(cat)} title={cat.title} className="site-header__pill">
-                  <span className="site-header__pill-inner">{cat.title}</span>
-                </a>
-              ))}
-            </nav>
-            {rest.length > 0 ? (
-              <details className="nav-dropdown">
-                <summary className="site-header__more whitespace-nowrap">Más</summary>
-                <div className="nav-dropdown__panel">
-                  {rest.map((cat) => (
-                    <a key={cat._id} href={catHref(cat)} title={cat.title}>
-                      {cat.title}
-                    </a>
-                  ))}
-                </div>
-              </details>
-            ) : null}
-          </div>
+          <SiteHeaderNavDesktop visible={visible} rest={rest} />
         </div>
       </div>
     </header>

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getCategoryBySlug, getPostsByCategory, getAllCategories } from '@/lib/sanity';
-import { generateCategoryMetadata } from '@/lib/seo';
+import { generateCategoryBreadcrumbJsonLd, generateCategoryMetadata } from '@/lib/seo';
 import CategoryNav from '@/components/CategoryNav';
 import CategoryDescription from '@/components/CategoryDescription';
 import PostCard from '@/components/PostCard';
@@ -44,7 +44,11 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const slotCategoryTop = adsenseSlots.categoryTop();
   const slotCategoryEnd = adsenseSlots.categoryEnd();
 
+  const categoryBreadcrumbLd = JSON.stringify(generateCategoryBreadcrumbJsonLd(category));
+
   return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: categoryBreadcrumbLd }} />
     <div className="container-blog py-10">
       <nav aria-label="Ruta de navegación" className="mb-6 text-sm text-gray-400">
         <ol className="flex flex-wrap items-center gap-1.5">
@@ -107,5 +111,6 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
 
       {slotCategoryEnd ? <AdSenseMultiplex adSlot={slotCategoryEnd} /> : null}
     </div>
+    </>
   );
 }

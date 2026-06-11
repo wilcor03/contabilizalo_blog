@@ -138,8 +138,9 @@
            shadow-sm ring-1 ring-slate-100/80;
   }
 
+  /* Ratio 16:9 fijo: evita contenedores ~2.4:1 que recortaban mucho el ancho de los banners */
   .featured-post__media {
-    @apply relative w-full min-h-[220px] sm:min-h-[280px] lg:w-[58%] lg:min-h-[320px];
+    @apply relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-slate-100 lg:w-[58%];
   }
 
   .featured-post__content {
@@ -152,7 +153,7 @@
   }
 
   .site-header__shell {
-    @apply container-blog flex min-h-[3.5rem] items-center justify-between gap-3 md:min-h-[4.25rem] md:gap-5;
+    @apply container-blog flex min-h-[3.5rem] items-center justify-between gap-2 md:min-h-[4rem] md:gap-4;
   }
 
   .site-header__logo {
@@ -160,11 +161,11 @@
   }
 
   .site-header__logo-mark {
-    @apply text-base font-bold tracking-tight text-brand-700 md:text-lg lg:text-xl;
+    @apply text-lg font-bold tracking-tight text-brand-700 md:text-xl lg:text-2xl;
   }
 
   .site-header__logo-tld {
-    @apply text-sm font-light text-slate-400 md:text-base;
+    @apply text-sm font-light text-slate-400 md:text-base lg:text-lg;
   }
 
   .site-header__nav-wrap {
@@ -177,24 +178,27 @@
   }
 
   .site-header__nav-scroll {
-    @apply -mx-1 flex min-w-0 flex-1 flex-nowrap items-center gap-2 overflow-x-auto overflow-y-hidden px-1 py-0.5 scrollbar-hide md:gap-2.5;
+    @apply -mx-1 flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-x-auto overflow-y-hidden px-1 py-0.5 scrollbar-hide md:gap-2;
   }
 
-  .site-header__pill {
-    @apply inline-flex max-w-[9.5rem] min-h-[2.5rem] shrink-0 flex-col items-center justify-center rounded-full border border-slate-200
-           bg-gradient-to-b from-white to-slate-50 px-2.5 py-1.5 text-center text-[11px] font-medium leading-snug text-slate-700 shadow-sm
-           transition-all duration-200 hover:border-brand-500 hover:from-sky-50 hover:to-sky-50 hover:text-brand-900 hover:shadow
-           sm:max-w-[11rem] sm:text-xs md:max-w-[12rem] lg:max-w-[13.5rem] lg:px-3;
+  .site-header__nav-link {
+    @apply shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-slate-700
+           transition-colors hover:bg-sky-50 hover:text-brand-700;
   }
 
-  .site-header__pill-inner {
-    @apply line-clamp-2 max-w-full break-words hyphens-auto;
+  .site-header__nav-link--active {
+    @apply bg-brand-50 text-brand-900 ring-1 ring-sky-200/80;
   }
 
   .site-header__more {
-    @apply flex shrink-0 list-none cursor-pointer select-none items-center rounded-full border border-slate-200 bg-slate-100 px-3.5 py-2
-           text-xs font-semibold leading-none text-slate-600 shadow-sm transition-all duration-200 hover:border-brand-500 hover:bg-sky-50
-           hover:text-brand-700 hover:shadow;
+    @apply flex shrink-0 list-none cursor-pointer select-none items-center gap-0.5 rounded-md border border-transparent
+           px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-50
+           hover:text-brand-700;
+  }
+
+  .site-header__more::after {
+    content: '▾';
+    @apply text-xs text-slate-500;
   }
 
   /* Dropdown “Más” en header (details/summary) */
@@ -204,6 +208,10 @@
 
   .nav-dropdown > summary {
     @apply list-none cursor-pointer select-none;
+  }
+
+  .nav-dropdown[open] > summary.site-header__more {
+    @apply border-slate-200 bg-slate-50 text-brand-900;
   }
 
   .nav-dropdown > summary::-webkit-details-marker {
@@ -222,14 +230,19 @@
 
   /* Menú móvil (clases compartidas con el componente) */
   .mobile-menu__btn {
-    @apply inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-50
-           text-slate-700 shadow-sm transition-all hover:border-sky-300 hover:to-sky-50 hover:text-brand-700 focus:outline-none
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white
+           text-slate-700 shadow-sm transition-all hover:border-sky-300 hover:bg-sky-50 hover:text-brand-700 focus:outline-none
            focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2;
   }
 
   /* Panel: altura viewport; el scroll va en .mobile-menu__nav (evita colapso dentro de header con backdrop-filter) */
   .mobile-menu__panel {
     @apply flex w-[min(100%,21rem)] max-w-[100vw] flex-col border-l border-slate-200 bg-white shadow-2xl;
+    animation: mobile-menu-panel-in 0.22s ease-out;
+  }
+
+  .mobile-menu__overlay {
+    @apply fixed inset-0 bg-slate-900/35 backdrop-blur-[1px];
   }
 
   .mobile-menu__panel-head {
@@ -246,5 +259,16 @@
 
   .mobile-menu__link--home {
     @apply mb-1 font-semibold text-slate-900 hover:bg-brand-50 hover:text-brand-900;
+  }
+}
+
+@keyframes mobile-menu-panel-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0.88;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
   }
 }

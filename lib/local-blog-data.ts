@@ -111,4 +111,27 @@ export async function getAllPostsForSitemapLocal(): Promise<
     }));
 }
 
+/** Páginas de listado de categoría con `?page=n` (n ≥ 2) para el sitemap. */
+export async function getCategoryPaginatedSitemapPagesLocal(
+  perPage: number
+): Promise<{ slug: string; page: number }[]> {
+  const posts = await readPosts();
+  const byCat = new Map<string, number>();
+  for (const p of posts) {
+    if (p.status !== 'publish') continue;
+    const s = p.category?.slug?.current;
+    if (!s) continue;
+    byCat.set(s, (byCat.get(s) ?? 0) + 1);
+  }
+  const out: { slug: string; page: number }[] = [];
+  for (const [slug, total] of byCat) {
+    if (total <= perPage) continue;
+    const maxPage = Math.ceil(total / perPage);
+    for (let page = 2; page <= maxPage; page++) {
+      out.push({ slug, page });
+    }
+  }
+  return out;
+}
+
 export type { Category, Post, PostNavLite };

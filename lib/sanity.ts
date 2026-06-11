@@ -287,3 +287,33 @@ export async function getAllPostsForSitemap(): Promise<{ slug: string; updatedAt
     { next: { revalidate: 3600 } }
   );
 }
+
+const CATEGORY_SITEMAP_PER_PAGE = 12;
+
+/**
+ * URLs adicionales de categorías paginadas (`?page=2`…), alineado con `getPostsByCategory(..., perPage)`.
+ */
+export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string; page: number }[]> {
+  if (useLocalBlogData()) {
+    const { getCategoryPaginatedSitemapPagesLocal } = await import('./local-blog-data');
+    return getCategoryPaginatedSitemapPagesLocal(CATEGORY_SITEMAP_PER_PAGE);
+  }
+  const rows = await sanityFetch(
+    [] as { slug: string; total: number }[],
+    `*[_type == "category" && defined(slug.current)]{
+      "slug": slug.current,
+      "total": count(*[_type == "post" && status == "publish" && category._ref == ^._id])
+    }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+  const out: { slug: string; page: number }[] = [];
+  for (const row of rows) {
+    if (!row.slug || row.total <= CATEGORY_SITEMAP_PER_PAGE) continue;
+    const maxPage = Math.ceil(row.total / CATEGORY_SITEMAP_PER_PAGE);
+    for (let page = 2; page <= maxPage; page++) {
+      out.push({ slug: row.slug, page });
+    }
+  }
+  return out;
+}

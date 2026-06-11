@@ -45,7 +45,7 @@ export default function MobileMenu({ categories }: MobileMenuProps) {
         <>
           <button
             type="button"
-            className="fixed inset-0 bg-slate-900/50 backdrop-blur-[2px]"
+            className="mobile-menu__overlay"
             style={{ zIndex: OVERLAY_Z }}
             aria-label="Cerrar menú"
             onClick={close}

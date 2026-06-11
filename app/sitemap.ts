@@ -1,17 +1,22 @@
 import type { MetadataRoute } from 'next';
-import { getAllPostsForSitemap, getAllCategories } from '@/lib/sanity';
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://contabilizalo.com';
+import {
+  getAllPostsForSitemap,
+  getAllCategories,
+  getCategoryPaginatedSitemapPages,
+} from '@/lib/sanity';
+import { getSiteUrl } from '@/lib/siteUrl';
 
 /**
- * Sitemap automático de Next.js 14.
- * Incluye: home, posts individuales y páginas de categorías.
- * Se regenera automáticamente en cada build (o con ISR si se configura revalidate).
+ * Sitemap automático (Next.js MetadataRoute).
+ * Incluye: inicio, categorías, páginas paginadas de categoría (`?page=n`), y posts.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [posts, categories] = await Promise.all([
+  const siteUrl = getSiteUrl();
+
+  const [posts, categories, categoryPages] = await Promise.all([
     getAllPostsForSitemap(),
     getAllCategories(),
+    getCategoryPaginatedSitemapPages(),
   ]);
 
   const safePosts = posts ?? [];
@@ -31,6 +36,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const categoryPagedUrls: MetadataRoute.Sitemap = categoryPages.map(({ slug, page }) => ({
+    url: `${siteUrl}/categoria/${slug}?page=${page}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly',
+    priority: 0.55,
+  }));
+
   return [
     {
       url: siteUrl,
@@ -39,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     ...categoryUrls,
+    ...categoryPagedUrls,
     ...postUrls,
   ];
 }
