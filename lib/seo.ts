@@ -4,6 +4,10 @@ import { htmlToPlainText } from './sanitizeHtml';
 import { getSiteUrl } from './siteUrl';
 import { absolutizeAssetUrl } from './mediaUrl';
 import { SITE_DEFAULT_DESCRIPTION } from './siteDefaultDescription';
+import { categoryNavLabel } from './navLabels';
+import { withFormatYear } from './formatYear';
+import { DESCARGAS_CATEGORY_SLUG } from './downloadCategory';
+import { findCatalogEntryByPostSlug } from './downloadsCatalog';
 
 export { SITE_DEFAULT_DESCRIPTION };
 
@@ -20,41 +24,60 @@ function trimMetaDescription(s: string, max = META_DESC_MAX): string {
   return `${base.trimEnd()}…`;
 }
 
+function isDescargasPost(post: Post): boolean {
+  return post.category?.slug?.current === DESCARGAS_CATEGORY_SLUG;
+}
+
+/** Hub Descargas o cualquier post enlazado en DOWNLOADS_CATALOG (año SEO evergreen). */
+function usesFormatYearSeo(post: Post): boolean {
+  return (
+    isDescargasPost(post) || Boolean(findCatalogEntryByPostSlug(post.slug?.current))
+  );
+}
+
 /**
  * Título único para `<title>` / OG: prioriza SEO del CMS; si no, enriquece con categoría o keyword.
+ * En hub Descargas, sincroniza el año civil del servidor.
  */
 export function resolvePostMetaTitle(post: Post): string {
   const seo = post.seoTitle?.trim();
-  if (seo) return seo;
-
-  const base = post.title?.trim() || 'Artículo';
-  const cat = post.category?.title?.trim();
-  if (cat && !base.toLowerCase().includes(cat.toLowerCase())) {
-    return `${base} — ${cat}`;
+  let title: string;
+  if (seo) {
+    title = seo;
+  } else {
+    const base = post.title?.trim() || 'Artículo';
+    const cat = post.category?.title?.trim();
+    if (cat && !base.toLowerCase().includes(cat.toLowerCase())) {
+      title = `${base} — ${cat}`;
+    } else {
+      const kw = post.seoKeywords?.map((k) => k.trim()).filter(Boolean)[0];
+      if (kw && !base.toLowerCase().includes(kw.toLowerCase())) {
+        title = `${base} | ${kw}`;
+      } else {
+        title = base;
+      }
+    }
   }
-
-  const kw = post.seoKeywords?.map((k) => k.trim()).filter(Boolean)[0];
-  if (kw && !base.toLowerCase().includes(kw.toLowerCase())) {
-    return `${base} | ${kw}`;
-  }
-
-  return base;
+  return usesFormatYearSeo(post) ? withFormatYear(title) : title;
 }
 
 /**
  * Meta description estable y distinta por URL cuando falta `seoDescription`.
+ * En hub Descargas, sincroniza el año civil del servidor.
  */
 export function resolvePostMetaDescription(post: Post): string {
   let raw = post.seoDescription?.trim() ?? '';
   if (raw.length >= 50) {
-    return trimMetaDescription(raw);
+    const desc = trimMetaDescription(raw);
+    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
   }
 
   if (post.bodyHtml?.trim()) {
     try {
       const plain = htmlToPlainText(post.bodyHtml).trim();
       if (plain.length > 0) {
-        return trimMetaDescription(plain);
+        const desc = trimMetaDescription(plain);
+        return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
       }
     } catch {
       /* ignore */
@@ -62,18 +85,21 @@ export function resolvePostMetaDescription(post: Post): string {
   }
 
   if (raw.length > 0) {
-    return trimMetaDescription(raw);
+    const desc = trimMetaDescription(raw);
+    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
   }
 
   const cat = post.category?.title?.trim();
   if (cat) {
-    return trimMetaDescription(
+    const desc = trimMetaDescription(
       `Guía y recursos sobre ${cat} en ${siteName}: ${post.title?.trim() || 'artículo'}.`
     );
+    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
   }
 
   const title = post.title?.trim() || siteName;
-  return trimMetaDescription(`${title}. ${SITE_DEFAULT_DESCRIPTION}`);
+  const desc = trimMetaDescription(`${title}. ${SITE_DEFAULT_DESCRIPTION}`);
+  return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
 }
 
 function defaultOgImageUrl(): string {
@@ -90,6 +116,10 @@ export function generatePostMetadata(post: Post): Metadata {
   const canonicalUrl = `${base}/${post.slug?.current ?? ''}`;
   const title = resolvePostMetaTitle(post);
   const description = resolvePostMetaDescription(post);
+  const keywords =
+    usesFormatYearSeo(post) && post.seoKeywords?.length
+      ? post.seoKeywords.map((k) => withFormatYear(k))
+      : post.seoKeywords;
 
   let ogImage: string | undefined;
   if (post.featuredImage?.url) {
@@ -100,7 +130,7 @@ export function generatePostMetadata(post: Post): Metadata {
   return {
     title,
     description,
-    keywords: post.seoKeywords,
+    keywords,
     alternates: {
       canonical: canonicalUrl,
     },
@@ -114,7 +144,15 @@ export function generatePostMetadata(post: Post): Metadata {
       publishedTime: post.publishedAt,
       modifiedTime: post._updatedAt,
       authors: post.author ? [post.author.name] : undefined,
-      images: [{ url: ogImageFinal, width: 1200, height: 630, alt: title }],
+      images: [
+        {
+          url: ogImageFinal,
+          width: post.featuredImage?.width || 1200,
+          height: post.featuredImage?.height || 630,
+          alt: post.featuredImage?.alt || title,
+          type: 'image/jpeg',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
@@ -132,7 +170,8 @@ export function generateCategoryMetadata(category: Category): Metadata {
   const base = getSiteUrl();
   const slug = category.slug?.current;
   const canonicalUrl = slug ? `${base}/categoria/${slug}` : base;
-  const title = category.seoTitle || `${category.title} | Contabilizalo.com`;
+  const displayTitle = categoryNavLabel(category);
+  const title = category.seoTitle || displayTitle;
   let raw = category.seoDescription?.trim() ?? '';
   if (!raw && category.description?.trim()) {
     try {
@@ -190,18 +229,29 @@ export function generateArticleJsonLd(post: Post): object {
     ? {
         '@type': 'ImageObject',
         url: absolutizeAssetUrl(post.featuredImage.url) ?? post.featuredImage.url,
+        contentUrl:
+          absolutizeAssetUrl(post.featuredImage.url) ?? post.featuredImage.url,
         description: post.featuredImage.alt || post.title,
+        width: post.featuredImage.width || 1200,
+        height: post.featuredImage.height || 630,
+        encodingFormat: 'image/jpeg',
       }
     : {
         '@type': 'ImageObject',
         url: fallbackImageUrl,
+        contentUrl: fallbackImageUrl,
         description: post.title,
+        width: 1200,
+        height: 630,
+        encodingFormat: 'image/jpeg',
       };
+
+  const headline = resolvePostMetaTitle(post);
 
   const article: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: post.title,
+    headline,
     description,
     url: pageUrl,
     datePublished: post.publishedAt,
@@ -232,7 +282,11 @@ export function generateArticleJsonLd(post: Post): object {
     article.articleSection = post.category.title;
   }
 
-  const kw = post.seoKeywords?.filter(Boolean).join(', ');
+  const kwList =
+    usesFormatYearSeo(post) && post.seoKeywords?.length
+      ? post.seoKeywords.map((k) => withFormatYear(k))
+      : post.seoKeywords;
+  const kw = kwList?.filter(Boolean).join(', ');
   if (kw) {
     article.keywords = kw;
   }
@@ -255,7 +309,7 @@ export function generateBreadcrumbJsonLd(post: Post): object {
   }
 
   items.push({
-    name: post.title,
+    name: resolvePostMetaTitle(post),
     item: `${base}/${post.slug?.current ?? ''}`,
   });
 
@@ -333,7 +387,7 @@ export function generateCategoryBreadcrumbJsonLd(category: Category): object {
       {
         '@type': 'ListItem',
         position: 2,
-        name: category.title,
+        name: categoryNavLabel(category),
         item: catUrl,
       },
     ],

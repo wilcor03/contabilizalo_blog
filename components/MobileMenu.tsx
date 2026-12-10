@@ -2,22 +2,26 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import type { Category } from '@/lib/sanity';
+import { CONSULTAS_NAV_LINKS } from '@/lib/consultasNav';
+import { HERRAMIENTAS_NAV_LINKS } from '@/lib/herramientas/catalog';
+import { categoryNavLabel, splitCategoriesForNav, type NavCategory } from '@/lib/navLabels';
 
 interface MobileMenuProps {
-  categories: Category[];
+  categories: NavCategory[];
 }
 
 const OVERLAY_Z = 100;
 const PANEL_Z = 110;
 
 /**
- * Menú móvil: categorías y acceso rápido al inicio.
- * Overlay + panel en `document.body` (portal) para no quedar atrapados por `backdrop-filter` del header.
+ * Menú móvil: grupos Excel / Contabilidad, Consultas, Descargas y Más.
  */
-export default function MobileMenu({ categories }: MobileMenuProps) {
+export default function MobileMenu({ categories = [] }: MobileMenuProps) {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const split = splitCategoriesForNav(Array.isArray(categories) ? categories : []);
+  const groups = Array.isArray(split?.groups) ? split.groups : [];
+  const more = Array.isArray(split?.more) ? split.more : [];
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -59,7 +63,9 @@ export default function MobileMenu({ categories }: MobileMenuProps) {
             aria-label="Menú de navegación"
           >
             <div className="mobile-menu__panel-head">
-              <span className="text-sm font-semibold tracking-tight text-slate-800">Explorar</span>
+              <span className="font-display text-sm font-bold tracking-tight text-slate-800">
+                Explorar
+              </span>
               <button
                 type="button"
                 className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
@@ -73,22 +79,111 @@ export default function MobileMenu({ categories }: MobileMenuProps) {
               <a href="/" className="mobile-menu__link mobile-menu__link--home" onClick={close}>
                 Inicio
               </a>
-              <p className="mb-2 mt-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                Categorías
-              </p>
-              <ul className="space-y-1">
-                {categories.map((cat) => (
-                  <li key={cat._id}>
-                    <a
-                      href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
-                      className="mobile-menu__link"
-                      onClick={close}
-                    >
-                      {cat.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <a
+                href="/admix"
+                className="mobile-menu__link mobile-menu__link--home"
+                onClick={close}
+                title="ADMIX — plantilla Excel de inventarios FREE y PRO"
+              >
+                ADMIX
+              </a>
+              <a
+                href="/descargas"
+                className="mobile-menu__link mobile-menu__link--home"
+                onClick={close}
+              >
+                Descargas
+              </a>
+
+              <div className="mt-3">
+                <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
+                  Consultas
+                </p>
+                <ul className="space-y-1">
+                  {CONSULTAS_NAV_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className="mobile-menu__link"
+                        onClick={close}
+                        title={link.title}
+                      >
+                        {link.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-3">
+                <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
+                  Herramientas
+                </p>
+                <ul className="space-y-1">
+                  {HERRAMIENTAS_NAV_LINKS.map((link) => (
+                    <li key={link.href}>
+                      <a
+                        href={link.href}
+                        className="mobile-menu__link"
+                        onClick={close}
+                        title={link.title}
+                      >
+                        {link.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {groups.map((group) => (
+                <div key={group.id} className="mt-3">
+                  <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
+                    {group.label}
+                  </p>
+                  <ul className="space-y-1">
+                    {(group.items ?? []).map((cat) => {
+                      const label = categoryNavLabel(cat);
+                      return (
+                        <li key={cat._id}>
+                          <a
+                            href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
+                            className="mobile-menu__link"
+                            onClick={close}
+                            title={label}
+                          >
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ))}
+
+              {more.length > 0 ? (
+                <div className="mt-3">
+                  <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
+                    Más
+                  </p>
+                  <ul className="space-y-1">
+                    {more.map((cat) => {
+                      const label = categoryNavLabel(cat);
+                      return (
+                        <li key={cat._id}>
+                          <a
+                            href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
+                            className="mobile-menu__link"
+                            onClick={close}
+                            title={label}
+                          >
+                            {label}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              ) : null}
             </nav>
           </div>
         </>,

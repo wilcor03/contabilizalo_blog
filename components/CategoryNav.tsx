@@ -1,4 +1,5 @@
 import type { Category } from '@/lib/sanity';
+import { categoryNavLabel } from '@/lib/navLabels';
 
 interface CategoryNavProps {
   categories: Category[];
@@ -28,19 +29,33 @@ export default function CategoryNav({ categories, activeSlug }: CategoryNavProps
           >
             Todos
           </a>
-          {categories?.map((cat) => (
-            <a
-              key={cat._id}
-              href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
-              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors
-              ${activeSlug === cat.slug?.current
-                ? 'bg-brand-600 text-white'
-                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              {cat.title}
-            </a>
-          ))}
+          <a
+            href="/descargas"
+            className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors
+            ${activeSlug === 'descargas'
+              ? 'bg-brand-600 text-white'
+              : 'bg-emerald-50 text-emerald-900 ring-1 ring-emerald-100 hover:bg-emerald-100'
+            }`}
+          >
+            Descargas
+          </a>
+          {categories?.map((cat) => {
+            const label = categoryNavLabel(cat);
+            return (
+              <a
+                key={cat._id}
+                href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
+                title={label}
+                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors
+                ${activeSlug === cat.slug?.current
+                  ? 'bg-brand-600 text-white'
+                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {label}
+              </a>
+            );
+          })}
         </div>
       </div>
     </nav>

@@ -140,7 +140,11 @@ const AD_BANNER_WRAPPER_CLASS = 'ad-slot my-8 w-full min-w-0';
 /** Display responsive en flujo de lectura (home, categoría, entre bloques). */
 export function AdSenseBanner({ adSlot }: { adSlot: string }) {
   return (
-    <div className={AD_BANNER_WRAPPER_CLASS} aria-label="Publicidad">
+    <div
+      className={AD_BANNER_WRAPPER_CLASS}
+      aria-label="Publicidad"
+      style={{ minHeight: 250 }}
+    >
       <AdSense adSlot={adSlot} layout="display" className="w-full max-w-3xl mx-auto" />
     </div>
   );
@@ -152,6 +156,7 @@ export function AdSenseInArticle({ adSlot }: { adSlot: string }) {
     <div
       className="ad-slot--inline my-8 w-full min-w-0 max-w-3xl mx-auto"
       aria-label="Publicidad"
+      style={{ minHeight: 250 }}
     >
       <AdSense adSlot={adSlot} layout="in-article" className="w-full" />
     </div>
@@ -161,7 +166,11 @@ export function AdSenseInArticle({ adSlot }: { adSlot: string }) {
 /** Multiplex: fin de lectura / grid nativo (AdSense). */
 export function AdSenseMultiplex({ adSlot }: { adSlot: string }) {
   return (
-    <div className={AD_BANNER_WRAPPER_CLASS} aria-label="Publicidad">
+    <div
+      className={AD_BANNER_WRAPPER_CLASS}
+      aria-label="Publicidad"
+      style={{ minHeight: 250 }}
+    >
       <AdSense adSlot={adSlot} layout="multiplex" className="w-full max-w-3xl mx-auto" />
     </div>
   );
@@ -170,7 +179,11 @@ export function AdSenseMultiplex({ adSlot }: { adSlot: string }) {
 /** Sidebar desktop: display responsive en columna ~300px; sticky vía el padre en la página. */
 export function AdSenseSidebar({ adSlot }: { adSlot: string }) {
   return (
-    <div className="ad-slot ad-slot--sidebar my-6 w-full min-w-0" aria-label="Publicidad">
+    <div
+      className="ad-slot ad-slot--sidebar my-6 w-full min-w-0"
+      aria-label="Publicidad"
+      style={{ minHeight: 250 }}
+    >
       <AdSense adSlot={adSlot} layout="sidebar" className="w-full" />
     </div>
   );

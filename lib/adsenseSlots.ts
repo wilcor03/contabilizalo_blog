@@ -28,4 +28,7 @@ export const adsenseSlots = {
   articleBottom: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_BOTTOM),
   articleEnd: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE_END),
   sidebar: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR),
+  downloadsTop: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_DOWNLOADS_TOP),
+  downloadsMid: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_DOWNLOADS_MID),
+  downloadsGate: () => slotOrUndefined(process.env.NEXT_PUBLIC_ADSENSE_SLOT_DOWNLOADS_GATE),
 } as const;

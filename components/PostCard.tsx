@@ -1,4 +1,5 @@
 import type { Post } from '@/lib/sanity';
+import { categoryNavLabel } from '@/lib/navLabels';
 import OptimizedImage from './OptimizedImage';
 
 interface PostCardProps {
@@ -35,6 +36,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
             image={post.featuredImage}
             alt={post.featuredImage.alt || post.title}
             fill
+            quality={65}
             objectFit="cover"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-[center_30%] transition-opacity duration-300 hover:opacity-95"
@@ -45,12 +47,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
         {post.category && (
           <a
             href={`/categoria/${post.category.slug.current}`}
-            className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-600 hover:text-brand-700"
+            className="eyebrow mb-3 hover:border-brand-300 hover:bg-sky-100"
           >
-            {post.category.title}
+            {categoryNavLabel(post.category)}
           </a>
         )}
-        <h2 className="mb-2 text-lg font-bold leading-snug text-gray-900">
+        <h2 className="mb-2 font-display text-lg font-bold leading-snug tracking-tight text-slate-900">
           <a href={`/${post.slug.current}`} className="transition-colors hover:text-brand-700">
             {post.title}
           </a>

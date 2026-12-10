@@ -46,6 +46,8 @@ main_project/
 │   └── output/             # NDJSON + manifests generados por el ETL
 ├── doc/                    # Esta carpeta — documentación del proyecto
 │   ├── README.md           # Este archivo
+│   ├── formatos/           # Bitácora de plantillas /descargas (para agentes)
+│   ├── herramientas/       # Backlog apps SEO (/herramientas) — ver BACKLOG.md
 │   ├── data-model.md       # Modelo de datos origen vs destino
 │   ├── migration-guide.md  # Guía paso a paso de la migración ETL
 │   ├── architecture.md   # Diagrama del sistema completo
@@ -84,6 +86,7 @@ SANITY_API_TOKEN=tu_token_secreto
 
 ## Documentación adicional
 
+- [**Formatos descargables (bitácora para agentes)**](./formatos/README.md) — changelog, fichas factura/nómina, pendientes v3
 - [**Infraestructura y deploy (Sanity, Vercel, Cloudflare, R2)**](./infra-sanity-vercel-cloudflare.md) — mapa del stack, variables, DNS y cómo redesplegar
 - [Deploy a producción](./deploy-produccion.md) — checklist Vercel + Cloudflare DNS
 - [Modelo de datos](./data-model.md) — comparativa legado MySQL ↔ Sanity

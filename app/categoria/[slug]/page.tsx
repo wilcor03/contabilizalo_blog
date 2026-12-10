@@ -4,9 +4,12 @@ import { getCategoryBySlug, getPostsByCategory, getAllCategories } from '@/lib/s
 import { generateCategoryBreadcrumbJsonLd, generateCategoryMetadata } from '@/lib/seo';
 import CategoryNav from '@/components/CategoryNav';
 import CategoryDescription from '@/components/CategoryDescription';
+import ExcelCategoryHub from '@/components/ExcelCategoryHub';
+import AdmixCategoryPromo from '@/components/AdmixCategoryPromo';
 import PostCard from '@/components/PostCard';
 import { AdSenseBanner, AdSenseMultiplex } from '@/components/AdSense';
 import { adsenseSlots } from '@/lib/adsenseSlots';
+import { categoryNavLabel, EXCEL_BASICO_SLUG, INVENTARIOS_EXCEL_SLUG } from '@/lib/navLabels';
 
 interface CategoryPageProps {
   params: { slug: string };
@@ -44,7 +47,10 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
   const slotCategoryTop = adsenseSlots.categoryTop();
   const slotCategoryEnd = adsenseSlots.categoryEnd();
 
+  const displayTitle = categoryNavLabel(category);
   const categoryBreadcrumbLd = JSON.stringify(generateCategoryBreadcrumbJsonLd(category));
+  const showExcelHub = params.slug === EXCEL_BASICO_SLUG && page === 1;
+  const showAdmixPromo = params.slug === INVENTARIOS_EXCEL_SLUG && page === 1;
 
   return (
     <>
@@ -58,13 +64,14 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
             </a>
           </li>
           <li aria-hidden="true">/</li>
-          <li className="truncate text-gray-600">{category.title}</li>
+          <li className="truncate text-gray-600">{displayTitle}</li>
         </ol>
       </nav>
 
       {/* Header de categoría */}
       <header className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-3">{category.title}</h1>
+        <p className="eyebrow mb-4">Categoría</p>
+        <h1 className="page-title mb-4">{displayTitle}</h1>
         {category.description && (
           <CategoryDescription html={category.description} />
         )}
@@ -74,6 +81,9 @@ export default async function CategoryPage({ params, searchParams }: CategoryPag
       <div className="mb-8">
         <CategoryNav categories={allCategories} activeSlug={params.slug} />
       </div>
+
+      {showExcelHub ? <ExcelCategoryHub /> : null}
+      {showAdmixPromo ? <AdmixCategoryPromo /> : null}
 
       {slotCategoryTop ? <AdSenseBanner adSlot={slotCategoryTop} /> : null}
 

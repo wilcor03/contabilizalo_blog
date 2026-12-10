@@ -15,12 +15,22 @@ import OptimizedImage from '@/components/OptimizedImage';
 import PostBody from '@/components/PostBody';
 import ArticleNav from '@/components/ArticleNav';
 import CategoryArticleList from '@/components/CategoryArticleList';
+import DownloadsCategoryRail from '@/components/DownloadsCategoryRail';
+import AdmixArticleCta from '@/components/AdmixArticleCta';
 import { AdSenseBanner, AdSenseMultiplex, AdSenseSidebar } from '@/components/AdSense';
 import { adsenseSlots } from '@/lib/adsenseSlots';
+import { DESCARGAS_CATEGORY_SLUG } from '@/lib/downloadCategory';
+import { findCatalogEntryByPostSlug } from '@/lib/downloadsCatalog';
+import { withFormatYear } from '@/lib/formatYear';
+import { INVENTARIOS_EXCEL_SLUG } from '@/lib/navLabels';
+import { ADMIX_LEGACY_DOWNLOAD_SLUG } from '@/lib/admixGuide';
 
 interface PostPageProps {
   params: { slug: string };
 }
+
+/** Renueva HTML al menos cada día (año SEO de descargas sin redeploy manual). */
+export const revalidate = 86400;
 
 // Pre-renderizar todos los slugs en build time (SSG completo)
 export async function generateStaticParams() {
@@ -56,8 +66,18 @@ export default async function PostPage({ params }: PostPageProps) {
   const slotArticleEnd = adsenseSlots.articleEnd();
   const slotSidebar = adsenseSlots.sidebar();
 
+  const isDownloadsHub = categorySlug === DESCARGAS_CATEGORY_SLUG;
+  const isInventariosCourse = categorySlug === INVENTARIOS_EXCEL_SLUG;
+  const showAdmixCta =
+    isInventariosCourse && params.slug !== ADMIX_LEGACY_DOWNLOAD_SLUG;
+  const displayTitle =
+    isDownloadsHub || Boolean(findCatalogEntryByPostSlug(params.slug))
+      ? withFormatYear(post.title)
+      : post.title;
   const showCourseRail =
-    Boolean(post.category && coursePosts.length > 0) || Boolean(slotSidebar);
+    isDownloadsHub ||
+    Boolean(post.category && coursePosts.length > 0) ||
+    Boolean(slotSidebar);
 
   return (
     <>
@@ -103,7 +123,7 @@ export default async function PostPage({ params }: PostPageProps) {
                 </>
               )}
               <li aria-hidden="true">/</li>
-              <li className="text-gray-600 truncate max-w-xs">{post.title}</li>
+              <li className="text-gray-600 truncate max-w-xs">{displayTitle}</li>
             </ol>
           </nav>
 
@@ -112,34 +132,36 @@ export default async function PostPage({ params }: PostPageProps) {
             {post.category && (
               <a
                 href={`/categoria/${post.category.slug.current}`}
-                className="inline-block text-xs font-bold text-brand-600 uppercase tracking-widest mb-3
-                           hover:text-brand-700"
+                className="eyebrow mb-4 transition hover:border-brand-300 hover:bg-sky-100 hover:text-brand-800"
               >
                 {post.category.title}
               </a>
             )}
-            <h1 className="text-3xl md:text-4xl font-bold text-gray-900 leading-tight">
-              {post.title}
-            </h1>
+            <h1 className="page-title">{displayTitle}</h1>
           </header>
 
-          {/* Imagen destacada */}
+          {isDownloadsHub ? <DownloadsCategoryRail currentSlug={params.slug} collapsible /> : null}
+
+          {/* Imagen destacada (LCP): priority + sizes acotados; next sirve AVIF/WebP */}
           {post.featuredImage && (
-            <div className="mb-8 overflow-hidden rounded-xl bg-gray-50 ring-1 ring-gray-100">
+            <div className="mb-8 aspect-[1200/630] overflow-hidden rounded-2xl bg-slate-100 shadow-sm ring-1 ring-slate-200/80">
               <OptimizedImage
                 image={post.featuredImage}
-                alt={post.featuredImage.alt || post.title}
-                width={800}
-                height={450}
+                alt={post.featuredImage.alt || displayTitle}
+                width={post.featuredImage.width || 1200}
+                height={post.featuredImage.height || 630}
                 priority
-                objectFit="contain"
-                className="w-full"
-                sizes="(max-width: 768px) 100vw, 800px"
+                quality={75}
+                objectFit="cover"
+                className="h-full w-full"
+                sizes="(max-width: 768px) 100vw, min(800px, 92vw)"
               />
             </div>
           )}
 
           {slotArticleTop ? <AdSenseBanner adSlot={slotArticleTop} /> : null}
+
+          {showAdmixCta ? <AdmixArticleCta withDownload /> : null}
 
           {/* Cuerpo del artículo */}
           {post.bodyHtml ? (
@@ -147,10 +169,13 @@ export default async function PostPage({ params }: PostPageProps) {
               html={post.bodyHtml}
               videos={post.videos}
               downloadableFiles={post.downloadableFiles}
+              postSlug={params.slug}
             />
           ) : (
             <p className="text-gray-400 italic">Contenido no disponible.</p>
           )}
+
+          {showAdmixCta ? <AdmixArticleCta /> : null}
 
           {slotArticleBottom ? <AdSenseBanner adSlot={slotArticleBottom} /> : null}
 
@@ -163,7 +188,7 @@ export default async function PostPage({ params }: PostPageProps) {
           {/* Posts relacionados */}
           {post.relatedPosts && post.relatedPosts.length > 0 && (
             <section className="mt-12 pt-8 border-t border-gray-200">
-              <h2 className="text-xl font-bold text-gray-800 mb-5">Artículos relacionados</h2>
+              <h2 className="section-title--ruled mb-5">Artículos relacionados</h2>
               <ul className="space-y-3">
                 {post.relatedPosts.map((related) => (
                   <li key={related._id}>
@@ -185,10 +210,14 @@ export default async function PostPage({ params }: PostPageProps) {
           {showCourseRail ? (
             <aside
               className="hidden w-[280px] shrink-0 lg:block"
-              aria-label="Temario de la categoría y publicidad"
+              aria-label={
+                isDownloadsHub ? 'Formatos disponibles y publicidad' : 'Temario de la categoría y publicidad'
+              }
             >
               <div className="sticky top-24 space-y-6">
-                {post.category && coursePosts.length > 0 ? (
+                {isDownloadsHub ? (
+                  <DownloadsCategoryRail currentSlug={params.slug} />
+                ) : post.category && coursePosts.length > 0 ? (
                   <CategoryArticleList
                     categoryTitle={post.category.title}
                     categoryHref={`/categoria/${post.category.slug.current}`}

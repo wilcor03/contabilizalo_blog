@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
+import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
@@ -8,9 +9,22 @@ import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { htmlToPlainText } from '@/lib/sanitizeHtml';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { SITE_DEFAULT_DESCRIPTION } from '@/lib/siteDefaultDescription';
+import { categoryNavLabel } from '@/lib/navLabels';
+
+/**
+ * Display vía next/font. Body (Source Sans 3) por <link>: evita fallos del
+ * loader de Google Fonts en build (TypeError null en next/font google).
+ * Body usa display=optional para reducir CLS CrUX en móvil.
+ */
+const fontDisplay = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  display: 'optional',
+  variable: '--font-display',
+  weight: ['500', '600', '700', '800'],
+  adjustFontFallback: true,
+});
 
 const siteUrl = getSiteUrl();
-const HEADER_NAV_VISIBLE = 5;
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
 const gaMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim();
 
@@ -74,12 +88,18 @@ export default async function RootLayout({
 }) {
   const categories = await getAllCategories();
   const navCategories = [...categories].sort((a, b) =>
-    (a.title ?? '').localeCompare(b.title ?? '', 'es')
+    categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es')
   );
 
   return (
-    <html lang="es">
+    <html lang="es" className={`${fontDisplay.variable}`}>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=optional"
+          rel="stylesheet"
+        />
         <link rel="preconnect" href="https://cdn.sanity.io" crossOrigin="anonymous" />
         {adsenseClient || gaMeasurementId ? (
           <>
@@ -99,7 +119,7 @@ export default async function RootLayout({
           </>
         ) : null}
       </head>
-      <body>
+      <body className="font-sans antialiased">
         {adsenseClient ? (
           <Script
             id="adsense-adsbygoogle"
@@ -110,7 +130,7 @@ export default async function RootLayout({
         ) : null}
         <GoogleAnalytics />
         <SiteHeader categories={navCategories} />
-        <main className="min-h-[50vh] bg-slate-50/70">{children}</main>
+        <main className="page-shell min-h-[50vh]">{children}</main>
         <SiteFooter categories={navCategories} />
       </body>
     </html>
@@ -118,22 +138,21 @@ export default async function RootLayout({
 }
 
 function SiteHeader({ categories }: { categories: Category[] }) {
-  const visible = categories.slice(0, HEADER_NAV_VISIBLE);
-  const rest = categories.slice(HEADER_NAV_VISIBLE);
-
   return (
     <header className="site-header">
       <div className="site-header__shell">
         <a href="/" className="site-header__logo" aria-label="ConTabilizalo.com — Inicio">
-          <span className="site-header__logo-mark">ConTabilizalo</span>
-          <span className="site-header__logo-tld">.com</span>
+          <span className="site-header__logo-badge" aria-hidden>
+            C
+          </span>
+          <span className="site-header__logo-text">
+            <span className="site-header__logo-mark">ConTabilizalo</span>
+            <span className="site-header__logo-tld">.com</span>
+          </span>
         </a>
-        <span className="site-header__divider hidden shrink-0 text-slate-300 md:inline" aria-hidden>
-          |
-        </span>
         <div className="site-header__nav-wrap">
           <MobileMenu categories={categories} />
-          <SiteHeaderNavDesktop visible={visible} rest={rest} />
+          <SiteHeaderNavDesktop categories={categories} />
         </div>
       </div>
     </header>
@@ -151,8 +170,9 @@ function SiteFooter({ categories }: { categories: Category[] }) {
               Contabilizalo.com
             </h3>
             <p className="text-sm leading-relaxed text-gray-400">
-              Blog educativo de contabilidad, tributaria, NIIF y Excel para profesionales
-              de Colombia y Latinoamérica.
+              Blog educativo de contabilidad, tributaria, NIIF y Excel para Colombia y Latinoamérica.
+              Creador de <a href="/admix" className="text-sky-300 transition-colors hover:text-white">ADMIX</a>,
+              plantilla de inventarios en Excel.
             </p>
           </div>
           <div>
@@ -163,14 +183,15 @@ function SiteFooter({ categories }: { categories: Category[] }) {
                   cat.description?.trim() ?
                     htmlToPlainText(cat.description).slice(0, 200)
                   : undefined;
+                const label = categoryNavLabel(cat);
                 return (
                   <li key={cat._id}>
                     <a
                       href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
                       className="text-gray-400 transition-colors hover:text-white"
-                      title={tip}
+                      title={tip || label}
                     >
-                      {cat.title}
+                      {label}
                     </a>
                   </li>
                 );
@@ -180,6 +201,39 @@ function SiteFooter({ categories }: { categories: Category[] }) {
           <div>
             <h3 className="mb-3 text-base font-semibold tracking-tight text-white">Enlaces</h3>
             <ul className="space-y-1.5 text-sm">
+              <li>
+                <a
+                  href="/admix"
+                  className="font-medium text-sky-300 transition-colors hover:text-white"
+                  title="Plantilla Excel ADMIX — FREE y PRO"
+                >
+                  ADMIX FREE / PRO
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/herramientas"
+                  className="text-gray-400 transition-colors hover:text-white"
+                >
+                  Herramientas
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/consultas"
+                  className="text-gray-400 transition-colors hover:text-white"
+                >
+                  Consultas
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/descargas"
+                  className="text-gray-400 transition-colors hover:text-white"
+                >
+                  Descargas / Plantillas Excel
+                </a>
+              </li>
               <li>
                 <a
                   href="/conta/quienes-somos"

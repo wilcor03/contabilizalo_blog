@@ -21,6 +21,9 @@ out/
 .env.test.local
 .env.production.local
 
+# Leads ADMIX PRO (API local / VPS)
+/data/leads/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
@@ -37,3 +40,13 @@ scripts/venv/
 
 # Binarios migrados (grandes); regenerar con scripts/copy_storage_assets.py
 public/media/
+
+# Trabajo local / agentes / scratch
+tmp/
+.cursor/
+scripts/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Artefactos de probe ADMIX
+scripts/admix-assets/_probe/

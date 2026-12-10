@@ -26,6 +26,7 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
             alt={post.featuredImage.alt || post.title}
             fill
             priority
+            quality={75}
             objectFit="cover"
             className="object-[center_30%] transition-opacity duration-300 group-hover:opacity-95"
             sizes="(max-width: 1024px) 100vw, 58vw"
@@ -38,14 +39,14 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
         {post.category && (
           <a
             href={`/categoria/${post.category.slug.current}`}
-            className="mb-3 inline-block text-xs font-semibold uppercase tracking-wide text-brand-600 hover:text-brand-700"
+            className="eyebrow mb-4 hover:border-brand-300 hover:bg-sky-100"
           >
             {post.category.title}
           </a>
         )}
         <h2
           id="featured-post-heading"
-          className="text-2xl font-bold leading-tight text-gray-900 sm:text-3xl lg:text-4xl"
+          className="font-display text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl lg:text-4xl"
         >
           <a href={href} className="hover:text-brand-700 transition-colors">
             {post.title}

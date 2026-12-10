@@ -4,3 +4,5 @@ beautifulsoup4==4.12.3
 bleach==6.1.0
 requests==2.32.3
 tqdm==4.66.4
+ms-ovba-crypto==2.0.1
+pywin32>=306; sys_platform == "win32"

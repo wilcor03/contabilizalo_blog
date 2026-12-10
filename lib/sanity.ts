@@ -67,6 +67,9 @@ export interface SanityImageField {
   asset?: { _ref: string; _type: 'reference' };
   alt?: string;
   url?: string; // para imágenes migradas con URL directa
+  /** Dimensiones intrínsecas (portadas OG 1200×630, etc.) — ayudan CLS/SEO. */
+  width?: number;
+  height?: number;
 }
 
 export interface VideoEmbed {
@@ -269,6 +272,109 @@ export async function getAdjacentPostsInCategory(
     prev: idx > 0 ? list[idx - 1]! : null,
     next: idx < list.length - 1 ? list[idx + 1]! : null,
   };
+}
+
+/** Archivo descargable enriquecido con el post de origen (página /descargas). */
+export interface DownloadResource {
+  key: string;
+  title: string;
+  fileUrl: string;
+  fileType: DownloadableFile['fileType'];
+  postTitle: string;
+  postSlug: string;
+  categoryTitle?: string;
+  categorySlug?: string;
+}
+
+/** Video de guía (p. ej. plantilla ADMIX). */
+export interface GuideVideo {
+  title: string;
+  postSlug: string;
+  postTitle: string;
+  youtubeUrl: string;
+}
+
+/** Lista todos los archivos descargables publicados (para /descargas). */
+export async function getAllDownloadResources(): Promise<DownloadResource[]> {
+  if (useLocalBlogData()) {
+    const { getAllDownloadResourcesLocal } = await import('./local-blog-data');
+    return getAllDownloadResourcesLocal();
+  }
+  const rows = await sanityFetch(
+    [] as {
+      _id: string;
+      title: string;
+      slug?: string;
+      categoryTitle?: string;
+      categorySlug?: string;
+      downloadableFiles?: DownloadableFile[];
+    }[],
+    `*[_type == "post" && status == "publish" && count(downloadableFiles) > 0]{
+      _id,
+      title,
+      "slug": slug.current,
+      "categoryTitle": category->title,
+      "categorySlug": category->slug.current,
+      downloadableFiles
+    }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+
+  const out: DownloadResource[] = [];
+  for (const post of rows) {
+    if (!post.slug || !post.downloadableFiles?.length) continue;
+    for (const file of post.downloadableFiles) {
+      if (!file?.fileUrl) continue;
+      out.push({
+        key: `${post._id}-${file._key}`,
+        title: file.title || post.title,
+        fileUrl: file.fileUrl,
+        fileType: file.fileType || 'excel',
+        postTitle: post.title,
+        postSlug: post.slug,
+        categoryTitle: post.categoryTitle,
+        categorySlug: post.categorySlug,
+      });
+    }
+  }
+  return out;
+}
+
+/** Videos de la categoría de inventarios (guía ADMIX / cómo utilizar). */
+export async function getInventoryGuideVideos(): Promise<GuideVideo[]> {
+  if (useLocalBlogData()) {
+    const { getInventoryGuideVideosLocal } = await import('./local-blog-data');
+    return getInventoryGuideVideosLocal();
+  }
+  const rows = await sanityFetch(
+    [] as {
+      title: string;
+      slug?: string;
+      videos?: { title?: string; youtubeUrl?: string }[];
+    }[],
+    `*[_type == "post" && status == "publish" && category->slug.current == "curso-control-inventarios-en-excel"] | order(publishedAt asc) {
+      title,
+      "slug": slug.current,
+      videos
+    }`,
+    {},
+    { next: { revalidate: 3600 } }
+  );
+  const out: GuideVideo[] = [];
+  for (const post of rows) {
+    if (!post.slug) continue;
+    for (const v of post.videos ?? []) {
+      if (!v?.title || !v.youtubeUrl) continue;
+      out.push({
+        title: v.title,
+        postSlug: post.slug,
+        postTitle: post.title,
+        youtubeUrl: v.youtubeUrl,
+      });
+    }
+  }
+  return out;
 }
 
 /** Obtiene todos los posts para el sitemap. */

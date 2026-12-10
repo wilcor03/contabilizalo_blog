@@ -3,24 +3,46 @@ import 'server-only';
 import fs from 'fs/promises';
 import path from 'path';
 
-import type { Category, Post, PostNavLite } from './sanity';
+import type { Category, DownloadResource, GuideVideo, Post, PostNavLite } from './sanity';
+import { INVENTARIOS_EXCEL_SLUG } from './navLabels';
 
 const DATA_DIR = path.join(process.cwd(), 'public', 'data');
 
 let postsCache: Post[] | null = null;
 let categoriesCache: Category[] | null = null;
+let postsMtimeMs = 0;
+let categoriesMtimeMs = 0;
 
 async function readPosts(): Promise<Post[]> {
-  if (postsCache) return postsCache;
   const file = path.join(DATA_DIR, 'posts.json');
+  // En dev, recargar si cambió posts.json (artículos nuevos sin reiniciar).
+  if (process.env.NODE_ENV !== 'production') {
+    const { mtimeMs } = await fs.stat(file);
+    if (!postsCache || mtimeMs !== postsMtimeMs) {
+      const raw = await fs.readFile(file, 'utf-8');
+      postsCache = JSON.parse(raw) as Post[];
+      postsMtimeMs = mtimeMs;
+    }
+    return postsCache!;
+  }
+  if (postsCache) return postsCache;
   const raw = await fs.readFile(file, 'utf-8');
   postsCache = JSON.parse(raw) as Post[];
   return postsCache;
 }
 
 async function readCategories(): Promise<Category[]> {
-  if (categoriesCache) return categoriesCache;
   const file = path.join(DATA_DIR, 'categories.json');
+  if (process.env.NODE_ENV !== 'production') {
+    const { mtimeMs } = await fs.stat(file);
+    if (!categoriesCache || mtimeMs !== categoriesMtimeMs) {
+      const raw = await fs.readFile(file, 'utf-8');
+      categoriesCache = JSON.parse(raw) as Category[];
+      categoriesMtimeMs = mtimeMs;
+    }
+    return categoriesCache!;
+  }
+  if (categoriesCache) return categoriesCache;
   const raw = await fs.readFile(file, 'utf-8');
   categoriesCache = JSON.parse(raw) as Category[];
   return categoriesCache;
@@ -109,6 +131,54 @@ export async function getAllPostsForSitemapLocal(): Promise<
       slug: p.slug.current,
       updatedAt: p._updatedAt ?? p.publishedAt ?? new Date().toISOString(),
     }));
+}
+
+export async function getInventoryGuideVideosLocal(): Promise<GuideVideo[]> {
+  const posts = await readPosts();
+  const inv = posts
+    .filter(
+      (p) =>
+        p.status === 'publish' && p.category?.slug?.current === INVENTARIOS_EXCEL_SLUG
+    )
+    .sort((a, b) => parseDate(a.publishedAt) - parseDate(b.publishedAt));
+
+  const out: GuideVideo[] = [];
+  for (const post of inv) {
+    if (!post.slug?.current) continue;
+    for (const v of post.videos ?? []) {
+      if (!v?.title || !v.youtubeUrl) continue;
+      out.push({
+        title: v.title,
+        postSlug: post.slug.current,
+        postTitle: post.title,
+        youtubeUrl: v.youtubeUrl,
+      });
+    }
+  }
+  return out;
+}
+
+export async function getAllDownloadResourcesLocal(): Promise<DownloadResource[]> {
+  const posts = await readPosts();
+  const out: DownloadResource[] = [];
+  for (const post of posts) {
+    if (post.status !== 'publish' || !post.slug?.current) continue;
+    if (!post.downloadableFiles?.length) continue;
+    for (const file of post.downloadableFiles) {
+      if (!file?.fileUrl) continue;
+      out.push({
+        key: `${post._id}-${file._key}`,
+        title: file.title || post.title,
+        fileUrl: file.fileUrl,
+        fileType: file.fileType || 'excel',
+        postTitle: post.title,
+        postSlug: post.slug.current,
+        categoryTitle: post.category?.title,
+        categorySlug: post.category?.slug?.current,
+      });
+    }
+  }
+  return out;
 }
 
 /** Páginas de listado de categoría con `?page=n` (n ≥ 2) para el sitemap. */

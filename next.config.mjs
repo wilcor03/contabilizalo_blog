@@ -37,10 +37,12 @@ const nextConfig = {
         hostname: 'media.contabilizalo.com',
       },
     ],
+    // El navegador recibe AVIF/WebP; el JPG fuente (1200×630) queda para OG/crawlers.
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    // Sin 1920: portadas y cards no se muestran a ese tamaño → menos variantes en el optimizador.
+    deviceSizes: [640, 750, 828, 1080, 1200],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 86400,
+    minimumCacheTTL: 60 * 60 * 24 * 30, // 30 días
   },
 
   async headers() {
@@ -63,6 +65,16 @@ const nextConfig = {
           {
             key: 'Cache-Control',
             value: 'public, max-age=31536000, immutable',
+          },
+        ],
+      },
+      {
+        // Portadas SEO: inmutables por hash en el nombre → cache largo
+        source: '/media/images/covers/(.*)',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=2592000, stale-while-revalidate=86400',
           },
         ],
       },
@@ -94,6 +106,17 @@ const nextConfig = {
       {
         source: '/:slug/c',
         destination: '/categoria/:slug',
+        permanent: true,
+      },
+      // URLs antiguas en descripciones de YouTube / Excel → landing ADMIX
+      {
+        source: '/descarga-gratis-plantilla-excel-avanzada-control-inventario',
+        destination: '/admix',
+        permanent: true,
+      },
+      {
+        source: '/apps/plantilla-excel-inventarios-pro',
+        destination: '/admix',
         permanent: true,
       },
     ];

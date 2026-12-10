@@ -1,5 +1,6 @@
 import type { Category } from '@/lib/sanity';
 import { htmlToPlainText } from '@/lib/sanitizeHtml';
+import { categoryNavLabel } from '@/lib/navLabels';
 
 interface HomeCategorySummaryProps {
   categories: Category[];
@@ -19,7 +20,7 @@ function excerptFor(cat: Category): string {
  */
 export default function HomeCategorySummary({ categories }: HomeCategorySummaryProps) {
   const sorted = [...categories].sort((a, b) =>
-    (a.title ?? '').localeCompare(b.title ?? '', 'es')
+    categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es')
   );
 
   if (sorted.length === 0) return null;
@@ -39,14 +40,15 @@ export default function HomeCategorySummary({ categories }: HomeCategorySummaryP
         {sorted.map((cat) => {
           const href = cat.slug?.current ? `/categoria/${cat.slug.current}` : '#';
           const excerpt = excerptFor(cat);
+          const label = categoryNavLabel(cat);
           return (
             <article
               key={cat._id}
               className="flex flex-col rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
             >
               <h3 className="text-base font-semibold leading-snug text-slate-900">
-                <a href={href} className="hover:text-brand-700">
-                  {cat.title}
+                <a href={href} className="hover:text-brand-700" title={label}>
+                  {label}
                 </a>
               </h3>
               <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">

@@ -40,7 +40,8 @@ En la consola de AdSense, crea **unidades distintas** para cada tipo si quieres 
 ## Rendimiento y SEO (orientación)
 
 - **SEO**: Google no “penaliza” por tener AdSense por sí solo; lo que importa es **no sustituir** el contenido principal con anuncios, **no engañar** al usuario (anuncios como si fueran menús o descargas) y mantener buenos **Core Web Vitals** (LCP del contenido real, CLS bajo, página usable).
-- **Este proyecto**: script principal con `afterInteractive` (después de hidratar), una sola carga de `adsbygoogle.js`, reserva de altura en `.ad-slot` para **CLS**, y `preconnect` / `dns-prefetch` a dominios de anuncios cuando hay cliente configurado.
+- **Este proyecto**: script principal con `afterInteractive` (después de hidratar), una sola carga de `adsbygoogle.js`, reserva de **`min-height: 250px`** en `.ad-slot` / wrappers (también en móvil; CrUX GSC marcaba CLS > 0,1), `contain: layout`, y `preconnect` / `dns-prefetch` a dominios de anuncios cuando hay cliente configurado.
+- **Auto Ads** anclados / vignette: si GSC sigue en «necesitan mejora», revisa en AdSense desactivar formatos que insertan UI fuera de los slots reservados.
 - **Auto Ads** (vignette, anclado): pueden subir ingresos pero también **INP** o molestia percibida; ajústalos en la consola de AdSense si ves regresión en PageSpeed.
 - **Más optimización** (opcional, no implementado por defecto): cargar anuncios solo cuando el bloque entra en vista (**Intersection Observer**) retrasa algo el primer render del anuncio pero puede mejorar LCP/INP; se puede valorar si PageSpeed lo pide.
 

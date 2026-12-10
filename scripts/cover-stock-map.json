@@ -1,0 +1,430 @@
+{
+  "_meta": {
+    "license": "Unsplash License / Pixabay Content License — uso gratuito comercial; crédito recomendado",
+    "note": "Cada entrada fija una foto landscape. query se usa con --pixabay / --unsplash para rebuscar."
+  },
+  "topics": {
+    "factura": {
+      "query": "invoice paperwork desk calculator",
+      "photos": [
+        {
+          "id": "unsplash-1450101499",
+          "url": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Scott Graham",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/OQMZwNd3ThU"
+        },
+        {
+          "id": "unsplash-1556742031",
+          "url": "https://images.unsplash.com/photo-1556742031-c6961e8560b0?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Blake Wisz",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/IqJTsHDWGzg"
+        }
+      ]
+    },
+    "nomina": {
+      "query": "payroll salary office documents",
+      "photos": [
+        {
+          "id": "unsplash-1454165804",
+          "url": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Scott Graham",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/5fNmWej4tAA"
+        },
+        {
+          "id": "unsplash-1551836022",
+          "url": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Amy Hirschi",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/JIu2jZrxIuM"
+        }
+      ]
+    },
+    "caja": {
+      "query": "cash register money receipt retail",
+      "photos": [
+        {
+          "id": "unsplash-1556742049",
+          "url": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Blake Wisz",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/q3o_8FFcoVk"
+        },
+        {
+          "id": "unsplash-1579621970",
+          "url": "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Fabian Blank",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/pElSkGRE2Nk"
+        }
+      ]
+    },
+    "pago": {
+      "query": "payment wallet credit card business",
+      "photos": [
+        {
+          "id": "unsplash-1556742111",
+          "url": "https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Blake Wisz",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/T5pL6ciEn-I"
+        },
+        {
+          "id": "unsplash-1563013544",
+          "url": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "rupixen.com",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/Q59HmzK38eQ"
+        }
+      ]
+    },
+    "cotizacion": {
+      "query": "business proposal handshake meeting desk",
+      "photos": [
+        {
+          "id": "unsplash-1556761175",
+          "url": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Austin Distel",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/wawEfYdpkWs"
+        },
+        {
+          "id": "unsplash-1600880292",
+          "url": "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "LinkedIn Sales Solutions",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/pAtA8xe_iVM"
+        }
+      ]
+    },
+    "banco": {
+      "query": "bank finance spreadsheet laptop charts",
+      "photos": [
+        {
+          "id": "unsplash-1460925895",
+          "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Carlos Muza",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/hpjSkU2UYSU"
+        },
+        {
+          "id": "unsplash-1551288049",
+          "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Luke Chesser",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/JKUTrJ4vK00"
+        }
+      ]
+    },
+    "cuentas": {
+      "query": "accounts payable ledger notebook pen",
+      "photos": [
+        {
+          "id": "unsplash-1554224155c",
+          "url": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Kelly Sikkema",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/SBxdMoOZ4H0"
+        },
+        {
+          "id": "unsplash-1556745757",
+          "url": "https://images.unsplash.com/photo-1556745757-8d76bdb6984b?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Blake Wisz",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/t20pc32Vquw"
+        }
+      ]
+    },
+    "laboral": {
+      "query": "employment contract signature office",
+      "photos": [
+        {
+          "id": "unsplash-1586281380",
+          "url": "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Markus Winkler",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/7iSePQr_bHg"
+        },
+        {
+          "id": "unsplash-1507679799",
+          "url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Ben White",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/4K2lIP0zc_M"
+        }
+      ]
+    },
+    "vacaciones": {
+      "query": "calendar planner vacation leave desk",
+      "photos": [
+        {
+          "id": "unsplash-1506784365847",
+          "url": "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Eric Rothermel",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/9SjdReYm3oA"
+        },
+        {
+          "id": "unsplash-1506784983",
+          "url": "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Emma Frances Logan",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/utSnbhQJg8s"
+        }
+      ]
+    },
+    "impuestos": {
+      "query": "tax documents calculator forms office",
+      "photos": [
+        {
+          "id": "unsplash-1554224155b",
+          "url": "https://images.unsplash.com/photo-1554224154-22dec7ec8818?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Kelly Sikkema",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/SBxdMoOZ4H0"
+        },
+        {
+          "id": "unsplash-1586486855514",
+          "url": "https://images.unsplash.com/photo-1586486855514-8c633cc6fd38?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Nataliya Melnychuk",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/5ngCCyP2YJw"
+        }
+      ]
+    },
+    "inventario": {
+      "query": "warehouse inventory boxes clipboard",
+      "photos": [
+        {
+          "id": "unsplash-1553413077",
+          "url": "https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "CHUTTERSNAP",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/fYF83waV46U"
+        },
+        {
+          "id": "unsplash-1586528116311",
+          "url": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "CHUTTERSNAP",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/T_PJGxEi-Pw"
+        }
+      ]
+    },
+    "contabilidad": {
+      "query": "accounting ledger books charts office",
+      "photos": [
+        {
+          "id": "unsplash-1553729459",
+          "url": "https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Fabian Blank",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/t9MQ0OQ_s9o"
+        },
+        {
+          "id": "unsplash-1611974789",
+          "url": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Nick Chong",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/N_LUwN_g_cA"
+        }
+      ]
+    },
+    "excel": {
+      "query": "laptop excel spreadsheet office desk",
+      "photos": [
+        {
+          "id": "unsplash-1497215728",
+          "url": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Ajale",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/8mqOw4DBBSg"
+        },
+        {
+          "id": "unsplash-1516321318",
+          "url": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Compare Fibre",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/MYbhN8KaaEc"
+        },
+        {
+          "id": "unsplash-1519389950",
+          "url": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Marvin Meyer",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/SYTO3xs06fU"
+        }
+      ]
+    },
+    "empresa": {
+      "query": "business registration office building colombia",
+      "photos": [
+        {
+          "id": "unsplash-1486406146",
+          "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Sean Pollock",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/PhYq704ffdA"
+        },
+        {
+          "id": "unsplash-1497366216",
+          "url": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Nastuh Abootalebi",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/yWwob8kwOCk"
+        }
+      ]
+    },
+    "niif": {
+      "query": "financial reporting charts standards office",
+      "photos": [
+        {
+          "id": "unsplash-1551288049",
+          "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Luke Chesser",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/JKUTrJ4vK00"
+        },
+        {
+          "id": "unsplash-1591696205",
+          "url": "https://images.unsplash.com/photo-1591696205602-2f950c417cb9?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Isaac Smith",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/6C6oFa_pH8"
+        }
+      ]
+    },
+    "wordpress": {
+      "query": "web design laptop coding website",
+      "photos": [
+        {
+          "id": "unsplash-1498050108",
+          "url": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Christopher Gower",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/m_HRfLhgABo"
+        },
+        {
+          "id": "unsplash-1486312338",
+          "url": "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Glenn Carstens-Peters",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/npxXWgQ33ZQ"
+        }
+      ]
+    },
+    "emprendimiento": {
+      "query": "startup entrepreneur small business meeting",
+      "photos": [
+        {
+          "id": "unsplash-1559136555",
+          "url": "https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "You X Ventures",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/OXhOdO0f8_Q"
+        },
+        {
+          "id": "unsplash-1556761175b",
+          "url": "https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Austin Distel",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/mpN7xjKQ_Ns"
+        }
+      ]
+    },
+    "aprendizaje": {
+      "query": "online learning video course notebook desk",
+      "photos": [
+        {
+          "id": "unsplash-1434030216",
+          "url": "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Green Chameleon",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/s9CC2SKySJM"
+        },
+        {
+          "id": "unsplash-1611162616",
+          "url": "https://images.unsplash.com/photo-1611162616475-46b635cb6868?auto=format&fit=crop&w=1600&h=900&q=80",
+          "photographer": "Solen Feyissa",
+          "source": "unsplash",
+          "page": "https://unsplash.com/photos/B3jH_gK0eY"
+        }
+      ]
+    }
+  },
+  "topicLabels": {
+    "factura": "FACTURACIÓN",
+    "nomina": "NÓMINA",
+    "caja": "CAJA",
+    "pago": "PAGOS",
+    "cotizacion": "COTIZACIÓN",
+    "banco": "BANCOS",
+    "cuentas": "CXC / CXP",
+    "laboral": "LABORAL",
+    "vacaciones": "VACACIONES",
+    "impuestos": "IMPUESTOS",
+    "inventario": "INVENTARIOS",
+    "contabilidad": "CONTABILIDAD",
+    "excel": "EXCEL",
+    "empresa": "EMPRESA",
+    "niif": "NIIF",
+    "wordpress": "WORDPRESS",
+    "emprendimiento": "EMPRENDIMIENTO",
+    "aprendizaje": "CURSOS"
+  },
+  "categoryTopics": {
+    "contabilidad-basica": "contabilidad",
+    "curso-contabilidad-avanzada-gratis-colombia": "contabilidad",
+    "publicaciones-contabilizalo": "contabilidad",
+    "niif-para-pymes": "niif",
+    "curso-de-excel-avanzado-gratis": "excel",
+    "curso-de-excel-gratis": "excel",
+    "excel-macros-relax-online": "excel",
+    "envivo-excel-masters-pro-01": "excel",
+    "curso-nomina-y-laboral-gratis-en-video-online": "nomina",
+    "curso-control-inventarios-en-excel": "inventario",
+    "emprendimiento": "emprendimiento",
+    "curso-wordpress-desde-cero": "wordpress",
+    "descargas": "contabilidad"
+  },
+  "slugTopics": {
+    "formato-factura-de-venta-excel-gratis-colombia-v2": "factura",
+    "formato-documento-equivalente-factura-excel": "factura",
+    "formato-nota-credito-debito-excel-gratis": "factura",
+    "formato-nomina-excel-gratis-colombia": "nomina",
+    "formato-recibo-de-caja-excel-gratis": "caja",
+    "formato-recibo-caja-menor-excel-gratis": "caja",
+    "formato-arqueo-caja-menor-excel-gratis": "caja",
+    "formato-arqueo-reembolso-caja-menor-excel": "caja",
+    "formato-comprobante-de-egreso-excel-gratis": "pago",
+    "formato-cotizacion-excel-gratis": "cotizacion",
+    "formato-conciliacion-bancaria-excel-gratis": "banco",
+    "plantilla-conciliacion-bancaria-ejemplo-excel": "banco",
+    "formato-conciliacion-bancaria-diligenciado-excel": "banco",
+    "plantilla-cuentas-por-pagar-y-cobrar-excel": "cuentas",
+    "plantilla-liquidacion-contrato-trabajo-excel": "laboral",
+    "formato-certificacion-laboral-independiente-excel": "laboral",
+    "plantilla-calculo-vacaciones-excel-gratis": "vacaciones",
+    "formato-certificado-retencion-en-la-fuente-excel": "impuestos",
+    "formato-carta-retencion-empleados-excel": "impuestos",
+    "formato-kardex-inventarios-excel-gratis": "inventario",
+    "plantilla-admix-inventarios-excel-gratis": "inventario",
+    "plan-unico-de-cuentas-puc-excel-gratis": "contabilidad",
+    "macro-excel-renombrar-archivos-imagenes": "excel",
+    "macro-excel-guardar-pdfs-en-lote": "excel",
+    "macro-excel-mayusculas-minusculas": "excel",
+    "macro-excel-extraer-numeros-de-texto": "excel",
+    "macro-excel-separar-hojas-en-archivos": "excel",
+    "macro-excel-menu-personalizado-vba": "excel",
+    "excel-extraer-numeros-sin-macros": "excel",
+    "codigo-macro-mayusculas-minusculas-excel": "excel",
+    "codigo-macro-hojas-a-archivos-excel": "excel",
+    "excel-generar-palabras-aleatorias-sin-macros": "excel",
+    "formulario-rues-editable-pdf": "empresa",
+    "anexo-rues-establecimiento-comercio-editable": "empresa",
+    "anexo-otras-entidades-rues-editable": "empresa",
+    "tabla-retencion-en-la-fuente-excel": "impuestos"
+  }
+}

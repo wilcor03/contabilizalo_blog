@@ -8,28 +8,65 @@
   }
 
   body {
-    @apply text-gray-800 bg-white antialiased;
+    @apply bg-white font-sans text-slate-800 antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold leading-tight;
+    @apply font-display font-bold tracking-tight text-slate-900;
   }
 }
 
 @layer components {
+  .page-shell {
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(14, 165, 233, 0.12), transparent 55%),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgba(3, 105, 161, 0.06), transparent 45%),
+      linear-gradient(180deg, #f8fafc 0%, #f1f5f9 48%, #f8fafc 100%);
+  }
+
   .container-blog {
     @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .btn-primary {
-    @apply inline-flex items-center px-4 py-2 bg-brand-600 text-white
-           rounded-md font-medium hover:bg-brand-700 transition-colors
+    @apply inline-flex items-center rounded-lg bg-brand-600 px-4 py-2.5 font-display text-sm font-semibold
+           text-white shadow-sm shadow-brand-600/20 transition
+           hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-md
            focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
   }
 
   .card {
-    @apply bg-white rounded-lg shadow-sm border border-gray-100
-           hover:shadow-md transition-shadow overflow-hidden;
+    @apply overflow-hidden rounded-xl border border-slate-200/80 bg-white/90 shadow-sm
+           ring-1 ring-slate-100/80 backdrop-blur-[2px] transition
+           hover:-translate-y-0.5 hover:border-sky-200/80 hover:shadow-md;
+  }
+
+  /* —— Tipografía de página —— */
+  .eyebrow {
+    @apply inline-flex items-center rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1
+           font-display text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700;
+  }
+
+  .page-title {
+    @apply font-display text-3xl font-extrabold leading-[1.15] tracking-tight text-slate-900
+           sm:text-4xl lg:text-[2.65rem];
+  }
+
+  .page-lead {
+    @apply mt-3 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg sm:leading-relaxed;
+  }
+
+  .section-title {
+    @apply font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+  }
+
+  .section-title--ruled {
+    @apply relative pb-3 font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl;
+  }
+
+  .section-title--ruled::after {
+    content: '';
+    @apply absolute bottom-0 left-0 h-1 w-14 rounded-full bg-gradient-to-r from-brand-600 to-sky-400;
   }
 
   /* Home: hero centrado y títulos de sección alineados */
@@ -38,72 +75,123 @@
   }
 
   .home-hero__lead {
-    @apply text-slate-600;
+    @apply page-lead mx-auto text-center;
   }
 
   .home-section-title {
-    @apply mb-8 text-center text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl;
+    @apply mb-8 text-center font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl;
   }
 
-  /* Estilos del cuerpo de un artículo (sin plugin typography: clases equivalentes) */
+  .home-section-title::after {
+    content: '';
+    @apply mx-auto mt-3 block h-1 w-16 rounded-full bg-gradient-to-r from-brand-600 to-sky-400;
+  }
+
+  /* Estilos del cuerpo de un artículo */
   .post-body {
-    @apply max-w-none text-base leading-relaxed text-gray-800;
+    @apply max-w-none font-sans text-[1.05rem] leading-[1.75] text-slate-700;
+  }
+
+  .post-body > p:first-of-type {
+    @apply text-lg font-medium leading-relaxed text-slate-800 sm:text-xl sm:leading-relaxed;
   }
 
   .post-body p {
-    @apply my-4;
+    @apply my-5;
   }
 
   .post-body h1 {
-    @apply text-3xl font-bold mt-8 mb-4;
+    @apply mt-10 mb-4 font-display text-3xl font-extrabold tracking-tight text-slate-900;
   }
 
   .post-body h2 {
-    @apply text-2xl font-bold mt-8 mb-3;
+    @apply relative mt-12 mb-4 border-b border-slate-200/90 pb-3 font-display text-2xl
+           font-bold tracking-tight text-slate-900;
+  }
+
+  .post-body h2::before {
+    content: '';
+    @apply absolute -left-3 top-1.5 hidden h-[1.15em] w-1 rounded-full bg-brand-500 sm:block;
   }
 
   .post-body h3 {
-    @apply text-xl font-bold mt-6 mb-2;
+    @apply mt-8 mb-3 font-display text-lg font-bold tracking-tight text-slate-900 sm:text-xl;
   }
 
   .post-body ul {
-    @apply my-4 ml-6 list-disc;
+    @apply my-5 ml-1 list-none space-y-2.5;
   }
 
   .post-body ol {
-    @apply my-4 ml-6 list-decimal;
+    @apply my-5 ml-0 list-none space-y-2.5;
+    counter-reset: item;
+  }
+
+  .post-body ul > li {
+    @apply relative my-0 pl-6 text-slate-700;
+  }
+
+  .post-body ul > li::before {
+    content: '';
+    @apply absolute left-0 top-[0.7em] h-2 w-2 -translate-y-1/2 rounded-full bg-brand-500/90;
+  }
+
+  .post-body ol > li {
+    @apply relative my-0 pl-9 text-slate-700;
+    counter-increment: item;
+  }
+
+  .post-body ol > li::before {
+    content: counter(item);
+    @apply absolute left-0 top-0 flex h-6 w-6 items-center justify-center rounded-full
+           bg-sky-100 font-display text-xs font-bold text-brand-800;
   }
 
   .post-body li {
     @apply my-1;
   }
 
+  .post-body strong {
+    @apply font-semibold text-slate-900;
+  }
+
   .post-body img {
-    @apply rounded-lg mx-auto;
+    @apply mx-auto h-auto max-w-full rounded-xl shadow-sm ring-1 ring-slate-200/80;
+  }
+
+  /* Sin width/height en el HTML: reserva ratio para no empujar el texto (CLS móvil). */
+  .post-body img:not([width]):not([height]) {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    object-fit: contain;
+    background-color: #f1f5f9;
   }
 
   .post-body a {
-    @apply text-brand-600 hover:text-brand-700;
+    @apply font-semibold text-brand-700 underline decoration-sky-300/80 underline-offset-2
+           transition-colors hover:text-brand-800 hover:decoration-brand-500;
   }
 
   .post-body pre {
-    @apply bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm;
+    @apply overflow-x-auto rounded-xl bg-slate-900 p-4 text-sm text-slate-100 shadow-inner;
   }
 
   .post-body blockquote {
-    @apply border-l-4 border-brand-500 pl-4 italic text-gray-600;
+    @apply my-6 rounded-r-xl border-l-4 border-brand-500 bg-sky-50/70 py-3 pl-5 pr-4
+           font-medium italic text-slate-700;
   }
 
   .post-body table {
-    @apply w-full border-collapse text-sm;
+    @apply w-full border-collapse overflow-hidden rounded-lg text-sm shadow-sm ring-1 ring-slate-200;
   }
 
   .post-body th {
-    @apply bg-gray-100 font-semibold text-left p-2 border border-gray-200;
+    @apply border border-slate-200 bg-slate-100/90 p-2.5 text-left font-display text-xs
+           font-bold uppercase tracking-wide text-slate-700;
   }
 
   .post-body td {
-    @apply p-2 border border-gray-200;
+    @apply border border-slate-200 bg-white p-2.5 text-slate-700;
   }
 
   /* Oculta scrollbar en carruseles horizontales (categorías) */
@@ -116,19 +204,275 @@
     display: none;
   }
 
-  /* Reserva altura para AdSense y reduce CLS (display / multiplex en sm+) */
+  /*
+   * Reserva altura para AdSense (CLS móvil CrUX).
+   * GSC: ~83 URLs «necesitan mejora» por CLS > 0,1 — el salto 90px → anuncio ~250–280px
+   * era el patrón típico. Mejor espacio vacío estable que layout shift.
+   */
   .ad-slot {
-    @apply min-h-[90px] w-full flex items-center justify-center sm:min-h-[250px];
+    @apply flex w-full min-h-[250px] items-center justify-center overflow-hidden;
+    contain: layout;
   }
 
-  /* In-article: altura típica menor; centrado en el flujo del texto */
   .ad-slot--inline {
-    @apply min-h-[90px] w-full flex items-center justify-center text-center sm:min-h-[90px];
+    @apply flex w-full min-h-[250px] items-center justify-center overflow-hidden text-center;
+    contain: layout;
   }
 
-  /* Columna lateral (~300px): display responsive de AdSense */
   .ad-slot--sidebar {
-    @apply max-w-[300px] shrink-0;
+    @apply max-w-[300px] min-h-[250px] shrink-0 overflow-hidden;
+    contain: layout;
+  }
+
+  /* —— Destacado ADMIX (/descargas) —— */
+  .admix-featured {
+    @apply relative overflow-hidden rounded-2xl text-white shadow-lg;
+    background:
+      radial-gradient(ellipse 90% 70% at 0% 0%, rgba(56, 189, 248, 0.28), transparent 55%),
+      radial-gradient(ellipse 70% 60% at 100% 10%, rgba(16, 185, 129, 0.22), transparent 50%),
+      radial-gradient(ellipse 50% 40% at 70% 100%, rgba(14, 165, 233, 0.18), transparent 45%),
+      linear-gradient(135deg, #0b2740 0%, #0c4a6e 42%, #0f172a 100%);
+    box-shadow:
+      0 1px 0 rgba(125, 211, 252, 0.2) inset,
+      0 18px 40px -24px rgba(15, 39, 68, 0.55);
+  }
+
+  .admix-featured__glow {
+    @apply pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-40 blur-3xl;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.55), transparent 70%);
+    animation: admix-glow 8s ease-in-out infinite alternate;
+  }
+
+  .admix-featured__grid {
+    @apply pointer-events-none absolute inset-0 opacity-[0.14];
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(120deg, rgba(0, 0, 0, 0.55), transparent 70%);
+  }
+
+  .admix-featured__inner {
+    @apply relative z-[1] flex flex-col gap-7 p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:gap-10;
+  }
+
+  .admix-featured__copy {
+    @apply min-w-0 max-w-2xl;
+  }
+
+  .admix-featured__eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200;
+  }
+
+  .admix-featured__dot {
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.25)];
+  }
+
+  .admix-featured__title {
+    @apply mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.05rem];
+  }
+
+  .admix-featured__lead {
+    @apply mt-3 max-w-xl font-sans text-sm leading-relaxed text-sky-100/90 sm:text-base sm:leading-relaxed;
+  }
+
+  .admix-featured__chips {
+    @apply mt-4 flex list-none flex-wrap gap-2 p-0;
+  }
+
+  .admix-featured__chips > li {
+    @apply rounded-full border border-white/15 bg-white/10 px-3 py-1 font-display text-[11px]
+           font-semibold uppercase tracking-wide text-sky-50 backdrop-blur-sm;
+  }
+
+  .admix-featured__actions {
+    @apply mt-6 flex flex-wrap items-center gap-3;
+  }
+
+  .admix-featured__cta {
+    @apply inline-flex items-center justify-center rounded-xl bg-white px-4 py-2.5
+           font-display text-sm font-bold text-slate-900 shadow-md shadow-sky-950/20
+           transition hover:-translate-y-0.5 hover:bg-sky-50 hover:shadow-lg;
+  }
+
+  .admix-featured__link {
+    @apply font-display text-sm font-semibold text-sky-100 underline-offset-4
+           transition hover:text-white hover:underline;
+  }
+
+  .admix-featured__panel {
+    @apply relative hidden w-full max-w-[15.5rem] shrink-0 overflow-hidden rounded-2xl
+           border border-white/20 bg-white/10 px-6 py-6 text-center shadow-inner backdrop-blur-md lg:block;
+  }
+
+  .admix-featured__panel::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-6 top-0 h-px;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.7), transparent);
+  }
+
+  .admix-featured__brand {
+    @apply font-display text-4xl font-black tracking-tight text-white;
+    text-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
+  }
+
+  .admix-featured__panel-kicker {
+    @apply mt-1 font-display text-[11px] font-bold uppercase tracking-[0.18em] text-sky-200/90;
+  }
+
+  .admix-featured__stats {
+    @apply mt-5 grid grid-cols-2 gap-3 border-t border-white/15 pt-4;
+  }
+
+  .admix-featured__stat-value {
+    @apply block font-display text-lg font-extrabold tracking-tight text-white;
+  }
+
+  .admix-featured__stat-label {
+    @apply mt-0.5 block text-[11px] font-medium uppercase tracking-wide text-sky-200/80;
+  }
+
+  /* —— Landing /admix —— */
+  .admix-landing__hero {
+    @apply relative overflow-hidden text-white;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 0%, rgba(56, 189, 248, 0.32), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 90% 20%, rgba(16, 185, 129, 0.18), transparent 50%),
+      linear-gradient(145deg, #0c4a6e 0%, #0f172a 48%, #042f2e 100%);
+  }
+
+  .admix-landing__hero-glow {
+    @apply pointer-events-none absolute -right-20 top-0 h-72 w-72 rounded-full opacity-40 blur-3xl;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.5), transparent 70%);
+  }
+
+  .admix-landing__hero-grid {
+    @apply pointer-events-none absolute inset-0 opacity-[0.12];
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .admix-landing__eyebrow {
+    @apply inline-flex items-center gap-2 font-display text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200;
+  }
+
+  .admix-landing__dot {
+    @apply h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_0_4px_rgba(52,211,153,0.25)];
+  }
+
+  .admix-landing__brand {
+    @apply mt-4 font-display text-5xl font-black tracking-tight text-white sm:text-6xl lg:text-7xl;
+    text-shadow: 0 12px 40px rgba(14, 165, 233, 0.35);
+  }
+
+  .admix-landing__tagline {
+    @apply mt-4 max-w-2xl font-display text-lg font-semibold leading-snug text-sky-50 sm:text-xl;
+  }
+
+  .admix-landing__lead {
+    @apply mt-3 max-w-xl font-sans text-sm leading-relaxed text-sky-100/85 sm:text-base;
+  }
+
+  .admix-landing__hero-actions {
+    @apply mt-8 flex flex-wrap items-center gap-3;
+  }
+
+  .admix-landing__cta-primary {
+    @apply inline-flex items-center justify-center rounded-xl bg-white px-5 py-3
+           font-display text-sm font-bold text-slate-900 shadow-md shadow-sky-950/25
+           transition hover:-translate-y-0.5 hover:bg-sky-50 hover:shadow-lg;
+  }
+
+  .admix-landing__cta-ghost {
+    @apply font-display text-sm font-semibold text-sky-100 underline-offset-4
+           transition hover:text-white hover:underline;
+  }
+
+  .admix-landing__feature-grid {
+    @apply grid list-none gap-3 p-0 sm:grid-cols-2;
+  }
+
+  .admix-landing__feature {
+    @apply flex gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700 shadow-sm;
+  }
+
+  .admix-landing__check {
+    @apply mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-[11px] font-bold text-emerald-800;
+  }
+
+  .admix-landing__plans {
+    @apply grid gap-6 lg:grid-cols-2;
+  }
+
+  .admix-landing__plan {
+    @apply flex h-full flex-col rounded-2xl border bg-white p-6 shadow-sm sm:p-7;
+  }
+
+  .admix-landing__plan--free {
+    @apply border-sky-200 ring-1 ring-sky-100;
+  }
+
+  .admix-landing__plan--pro {
+    @apply border-slate-200 bg-slate-900 text-white;
+  }
+
+  .admix-landing__plan-badge {
+    @apply inline-flex rounded-full bg-emerald-100 px-2.5 py-0.5 font-display text-[10px] font-bold uppercase tracking-wider text-emerald-800;
+  }
+
+  .admix-landing__plan-badge--soon {
+    @apply bg-amber-400/20 text-amber-200;
+  }
+
+  .admix-landing__plan-title {
+    @apply mt-3 font-display text-2xl font-extrabold tracking-tight;
+  }
+
+  .admix-landing__plan-price {
+    @apply mt-2 font-display text-3xl font-black tracking-tight text-brand-700;
+  }
+
+  .admix-landing__plan-price span {
+    @apply ml-1 text-sm font-semibold text-slate-500;
+  }
+
+  .admix-landing__plan-price--muted {
+    @apply text-sky-200;
+  }
+
+  .admix-landing__plan-price--muted span {
+    @apply text-sky-300/80;
+  }
+
+  .admix-landing__plan-desc {
+    @apply mt-3 text-sm leading-relaxed text-slate-600;
+  }
+
+  .admix-landing__plan--pro .admix-landing__plan-desc {
+    @apply text-sky-100/80;
+  }
+
+  .admix-landing__plan-list {
+    @apply mt-5 flex-1 list-disc space-y-2 pl-5 text-sm text-slate-700;
+  }
+
+  .admix-landing__plan--pro .admix-landing__plan-list {
+    @apply text-sky-50/90;
+  }
+
+  .admix-landing__plan-cta {
+    @apply mt-6 inline-flex w-full items-center justify-center rounded-xl bg-brand-600 px-4 py-3
+           font-display text-sm font-bold text-white transition hover:bg-brand-700;
+  }
+
+  .admix-landing__plan-cta--disabled {
+    @apply cursor-not-allowed border border-white/15 bg-white/10 text-sky-100/70 hover:bg-white/10;
+  }
+
+  .admix-landing__plan-cta--pro-wait {
+    @apply border border-amber-300/40 bg-amber-400 text-slate-900 hover:bg-amber-300;
   }
 
   /* Hero del home: imagen + texto en desktop */
@@ -149,59 +493,127 @@
 
   /* —— Cabecera / menú desktop —— */
   .site-header {
-    @apply sticky top-0 z-50 border-b border-slate-200 bg-white pt-4 pb-3 shadow-sm backdrop-blur-md md:pt-5 md:pb-4;
+    /* Sin backdrop-filter: en Chromium recorta los desplegables absolute hijos. */
+    @apply sticky top-0 z-50 overflow-visible border-b border-sky-100/80 font-display shadow-sm md:shadow-md;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.98) 100%);
+    box-shadow:
+      0 1px 0 rgba(14, 165, 233, 0.12),
+      0 8px 24px -16px rgba(15, 39, 68, 0.18);
+  }
+
+  .site-header::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 bottom-0 h-[2px];
+    background: linear-gradient(90deg, transparent 0%, #0284c7 22%, #38bdf8 50%, #0284c7 78%, transparent 100%);
+    opacity: 0.85;
   }
 
   .site-header__shell {
-    @apply container-blog flex min-h-[3.5rem] items-center justify-between gap-2 md:min-h-[4rem] md:gap-4;
+    @apply container-blog relative flex min-h-[4rem] items-center justify-between gap-3 overflow-visible py-3 md:min-h-[4.5rem] md:gap-5 md:py-3.5;
   }
 
   .site-header__logo {
-    @apply flex shrink-0 items-baseline gap-0.5 self-center rounded-lg px-1 py-1 leading-none transition-colors hover:bg-sky-50 md:gap-1;
+    @apply flex shrink-0 items-center gap-2.5 self-center rounded-2xl px-1.5 py-1.5 leading-none
+           transition hover:bg-sky-50/80 md:gap-3;
+  }
+
+  .site-header__logo-badge {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-600 to-sky-500
+           font-display text-sm font-extrabold text-white shadow-md shadow-brand-600/25
+           ring-2 ring-white md:h-10 md:w-10 md:text-base;
+  }
+
+  .site-header__logo-text {
+    @apply flex items-baseline gap-0.5;
   }
 
   .site-header__logo-mark {
-    @apply text-lg font-bold tracking-tight text-brand-700 md:text-xl lg:text-2xl;
+    @apply font-display text-lg font-extrabold tracking-tight text-slate-900 md:text-xl lg:text-2xl;
   }
 
   .site-header__logo-tld {
-    @apply text-sm font-light text-slate-400 md:text-base lg:text-lg;
+    @apply font-display text-sm font-semibold text-brand-600 md:text-base lg:text-lg;
   }
 
   .site-header__nav-wrap {
-    @apply flex min-w-0 flex-1 items-center justify-end gap-2.5 md:gap-3 md:pl-2;
+    @apply flex min-w-0 flex-1 items-center justify-end gap-2.5 overflow-visible md:gap-3 md:pl-2;
   }
 
-  /* Fila: [píldoras con scroll] + [Más fijo] — evita que “Más” caiga a segunda línea */
+  /* Menú agrupado: sin overflow que recorte los paneles absolutos */
   .site-header__nav-desktop {
-    @apply hidden min-w-0 flex-1 flex-nowrap items-center gap-2 md:flex md:gap-3;
+    @apply hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-2 overflow-visible md:flex md:gap-3;
   }
 
+  .site-header__nav-row {
+    /* Sin backdrop-blur: evita recortar .nav-dropdown__panel (absolute). */
+    @apply flex min-w-0 max-w-full flex-nowrap items-center gap-0.5 overflow-visible
+           rounded-2xl border border-slate-200/80 bg-white p-1 shadow-sm ring-1 ring-slate-100/80
+           md:gap-1;
+  }
+
+  /* Legacy: por si queda alguna referencia; sin clip vertical */
   .site-header__nav-scroll {
-    @apply -mx-1 flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-x-auto overflow-y-hidden px-1 py-0.5 scrollbar-hide md:gap-2;
+    @apply -mx-1 flex min-w-0 flex-1 flex-nowrap items-center gap-1 overflow-x-auto overflow-y-visible px-1 py-0.5 scrollbar-hide md:gap-2;
   }
 
   .site-header__nav-link {
-    @apply shrink-0 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-slate-700
-           transition-colors hover:bg-sky-50 hover:text-brand-700;
+    @apply shrink-0 whitespace-nowrap rounded-xl px-3 py-2 font-display text-[0.9rem] font-semibold
+           tracking-tight text-slate-600 transition
+           hover:bg-sky-50 hover:text-brand-800;
   }
 
   .site-header__nav-link--active {
-    @apply bg-brand-50 text-brand-900 ring-1 ring-sky-200/80;
+    @apply bg-gradient-to-b from-sky-50 to-brand-50 font-bold text-brand-900
+           shadow-sm ring-1 ring-sky-200/90;
+  }
+
+  .site-header__product {
+    @apply shrink-0 whitespace-nowrap rounded-xl border border-brand-200 bg-white
+           px-3.5 py-2 font-display text-[0.9rem] font-bold tracking-tight text-brand-800
+           shadow-sm transition
+           hover:-translate-y-0.5 hover:bg-sky-50 hover:text-brand-900;
+  }
+
+  .site-header__product:hover {
+    border-color: theme('colors.brand.400');
+  }
+
+  .site-header__product--active {
+    @apply border-brand-500 bg-sky-50 ring-2 ring-sky-200 ring-offset-1;
+  }
+
+  .site-header__cta {
+    @apply shrink-0 whitespace-nowrap rounded-xl bg-gradient-to-b from-brand-600 to-brand-700
+           px-3.5 py-2 font-display text-[0.9rem] font-bold tracking-tight text-white
+           shadow-sm shadow-brand-600/25 transition
+           hover:-translate-y-0.5 hover:from-brand-500 hover:to-brand-700 hover:shadow-md;
+  }
+
+  .site-header__cta--active {
+    @apply ring-2 ring-sky-300 ring-offset-1;
   }
 
   .site-header__more {
-    @apply flex shrink-0 list-none cursor-pointer select-none items-center gap-0.5 rounded-md border border-transparent
-           px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:border-slate-200 hover:bg-slate-50
-           hover:text-brand-700;
+    @apply flex shrink-0 list-none cursor-pointer select-none items-center gap-1.5 rounded-xl border border-transparent
+           px-3 py-2 font-display text-[0.9rem] font-semibold tracking-tight text-slate-600
+           transition hover:bg-sky-50 hover:text-brand-800;
   }
 
   .site-header__more::after {
-    content: '▾';
-    @apply text-xs text-slate-500;
+    content: '';
+    @apply ml-0.5 inline-block h-1.5 w-1.5 shrink-0 rotate-45 border-b-2 border-r-2 border-current opacity-70 transition-transform duration-200;
+    margin-top: -3px;
   }
 
-  /* Dropdown “Más” en header (details/summary) */
+  .nav-dropdown--open > .site-header__more::after,
+  .site-header__more[aria-expanded='true']::after {
+    transform: rotate(225deg);
+    margin-top: 2px;
+    opacity: 1;
+  }
+
+  /* Dropdown header (Excel / Contabilidad / Más) */
   .nav-dropdown {
     @apply relative shrink-0;
   }
@@ -211,7 +623,7 @@
   }
 
   .nav-dropdown[open] > summary.site-header__more {
-    @apply border-slate-200 bg-slate-50 text-brand-900;
+    @apply bg-sky-50 text-brand-900 ring-1 ring-sky-200/80;
   }
 
   .nav-dropdown > summary::-webkit-details-marker {
@@ -219,12 +631,59 @@
   }
 
   .nav-dropdown__panel {
-    @apply absolute right-0 top-full z-50 mt-2 min-w-[14rem] max-w-[min(100vw-2rem,20rem)] max-h-[min(70vh,28rem)] overflow-y-auto
-           rounded-2xl border border-slate-200 bg-white py-2 shadow-xl ring-1 ring-slate-200;
+    @apply absolute left-0 top-[calc(100%-2px)] z-[60] max-h-[min(70vh,28rem)] w-[min(100vw-2rem,20rem)]
+           overflow-y-auto rounded-2xl border border-slate-200
+           bg-white py-2 pt-3 shadow-2xl shadow-slate-900/10 ring-1 ring-slate-100;
+    animation: nav-dropdown-in 0.16s ease-out;
   }
 
-  .nav-dropdown__panel a {
-    @apply block border-l-2 border-transparent px-4 py-2.5 text-sm leading-snug text-slate-700 transition-colors
+  /* Puente para no cerrar al pasar el mouse del botón al panel */
+  .nav-dropdown__panel::before {
+    content: '';
+    @apply absolute inset-x-0 -top-3 h-3;
+  }
+
+  /* «Más» se alinea al borde derecho del trigger */
+  .nav-dropdown__panel--end {
+    @apply left-auto right-0;
+  }
+
+  .nav-dropdown__head {
+    @apply mx-2 mb-1 border-b border-slate-100 px-2.5 pb-2 pt-1 font-display text-[11px]
+           font-bold uppercase tracking-[0.14em] text-brand-700;
+  }
+
+  .nav-dropdown__item {
+    @apply mx-1.5 flex flex-col gap-0.5 rounded-xl border border-transparent px-3 py-2.5
+           font-display no-underline transition
+           hover:border-sky-100 hover:bg-sky-50 hover:shadow-sm;
+  }
+
+  .nav-dropdown__item:focus-visible {
+    @apply border-sky-200 bg-sky-50 outline-none ring-2 ring-brand-500/30;
+  }
+
+  .nav-dropdown__item--active {
+    @apply border-sky-100 bg-gradient-to-r from-sky-50 to-brand-50/60 shadow-sm;
+  }
+
+  .nav-dropdown__item-title {
+    @apply text-sm font-semibold tracking-tight text-slate-800;
+  }
+
+  .nav-dropdown__item--active .nav-dropdown__item-title,
+  .nav-dropdown__item:hover .nav-dropdown__item-title {
+    @apply text-brand-900;
+  }
+
+  .nav-dropdown__item-desc {
+    @apply text-[12px] font-sans font-normal leading-snug tracking-normal text-slate-500;
+  }
+
+  /* Legacy: enlaces planos dentro del panel (si quedan) */
+  .nav-dropdown__panel > a:not(.nav-dropdown__item) {
+    @apply block border-l-2 border-transparent px-4 py-2.5 font-display text-sm font-medium
+           leading-snug tracking-tight text-slate-700 transition-colors
            hover:border-brand-500 hover:bg-sky-50 hover:text-brand-900;
   }
 
@@ -254,11 +713,12 @@
   }
 
   .mobile-menu__link {
-    @apply block rounded-xl px-3 py-2.5 text-sm text-slate-800 transition-colors hover:bg-sky-50 hover:text-brand-900;
+    @apply block rounded-xl px-3 py-2.5 font-display text-sm font-medium tracking-tight text-slate-800
+           transition-colors hover:bg-sky-50 hover:text-brand-900;
   }
 
   .mobile-menu__link--home {
-    @apply mb-1 font-semibold text-slate-900 hover:bg-brand-50 hover:text-brand-900;
+    @apply mb-1 font-display font-semibold text-slate-900 hover:bg-brand-50 hover:text-brand-900;
   }
 }
 
@@ -270,5 +730,27 @@
   to {
     transform: translateX(0);
     opacity: 1;
+  }
+}
+
+@keyframes nav-dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes admix-glow {
+  from {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.35;
+  }
+  to {
+    transform: translate(-12%, 10%) scale(1.12);
+    opacity: 0.55;
   }
 }
