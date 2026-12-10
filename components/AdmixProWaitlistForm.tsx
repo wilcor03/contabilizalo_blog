@@ -16,9 +16,10 @@ export default function AdmixProWaitlistForm() {
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setStatus('loading');
     setMessage('');
-    const fd = new FormData(e.currentTarget);
+    const fd = new FormData(form);
     const name = String(fd.get('name') || '').trim();
     const email = String(fd.get('email') || '').trim();
     const whatsapp = String(fd.get('whatsapp') || '').trim();
@@ -61,7 +62,7 @@ export default function AdmixProWaitlistForm() {
       }
       setStatus('ok');
       setMessage('Listo. Te avisaremos cuando ADMIX PRO esté disponible.');
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setStatus('error');
       setMessage('Error de red. Revisa tu conexión e intenta otra vez.');

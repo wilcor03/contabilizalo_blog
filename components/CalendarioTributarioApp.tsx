@@ -36,9 +36,10 @@ export default function CalendarioTributarioApp() {
 
   async function onAlertSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const form = e.currentTarget;
     setAlertStatus('loading');
     setAlertMsg('');
-    const fd = new FormData(e.currentTarget);
+    const fd = new FormData(form);
     const email = String(fd.get('email') || '').trim();
     const whatsapp = String(fd.get('whatsapp') || '').trim();
     const website = String(fd.get('website') || '');
@@ -82,7 +83,7 @@ export default function CalendarioTributarioApp() {
       }
       setAlertStatus('ok');
       setAlertMsg('Listo. Te avisaremos cuando las alertas (app / membresía) estén disponibles.');
-      e.currentTarget.reset();
+      form.reset();
     } catch {
       setAlertStatus('error');
       setAlertMsg('Error de red. Revisa tu conexión.');

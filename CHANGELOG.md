@@ -2,6 +2,11 @@
 
 Registro de cambios del sitio Contabilizalo (Next.js). Formatos Excel detallados: `doc/formatos/CHANGELOG.md`.
 
+## [2.1.2] — 2026-12-10
+
+### Fix
+- Waitlists: tras `await`, `e.currentTarget` queda `null` y `reset()` rompía el éxito (mensaje de error aunque Web3Forms sí recibía el lead).
+
 ## [2.1.1] — 2026-12-10
 
 ### Fix
