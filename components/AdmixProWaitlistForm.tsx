@@ -2,11 +2,13 @@
 
 import { useState, type FormEvent } from 'react';
 import { ADMIX_PRO_FEATURES } from '@/lib/admixGuide';
+import { submitWeb3Forms } from '@/lib/web3formsClient';
 
 type Status = 'idle' | 'loading' | 'ok' | 'error';
 
 /**
  * Captura leads interesados en el lanzamiento de ADMIX PRO.
+ * Web3Forms free exige envío desde el navegador (no vía API de Vercel).
  */
 export default function AdmixProWaitlistForm() {
   const [status, setStatus] = useState<Status>('idle');
@@ -17,26 +19,44 @@ export default function AdmixProWaitlistForm() {
     setStatus('loading');
     setMessage('');
     const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: String(fd.get('name') || ''),
-      email: String(fd.get('email') || ''),
-      whatsapp: String(fd.get('whatsapp') || ''),
-      company: String(fd.get('company') || ''),
-      interest: String(fd.get('interest') || ''),
-      consent: fd.get('consent') === 'on',
-      website: String(fd.get('website') || ''),
-    };
+    const name = String(fd.get('name') || '').trim();
+    const email = String(fd.get('email') || '').trim();
+    const whatsapp = String(fd.get('whatsapp') || '').trim();
+    const company = String(fd.get('company') || '').trim();
+    const interest = String(fd.get('interest') || '').trim();
+    const website = String(fd.get('website') || '');
+    const consent = fd.get('consent') === 'on';
+
+    if (!consent) {
+      setStatus('error');
+      setMessage('Debes autorizar el contacto sobre ADMIX PRO');
+      return;
+    }
 
     try {
-      const res = await fetch('/api/admix-pro-waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      const result = await submitWeb3Forms({
+        website,
+        subject: `ADMIX PRO — lista de espera: ${name}`,
+        from_name: 'Contabilizalo ADMIX',
+        name,
+        email,
+        whatsapp: whatsapp || '—',
+        company: company || '—',
+        interest: interest || '—',
+        product: 'ADMIX_PRO',
+        source: 'admix-landing',
+        message: [
+          'Lead ADMIX PRO',
+          `Nombre: ${name}`,
+          `Email: ${email}`,
+          `WhatsApp: ${whatsapp || '—'}`,
+          `Empresa: ${company || '—'}`,
+          `Interés: ${interest || '—'}`,
+        ].join('\n'),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
+      if (!result.ok) {
         setStatus('error');
-        setMessage(data.error || 'No se pudo enviar. Intenta de nuevo.');
+        setMessage(result.error);
         return;
       }
       setStatus('ok');

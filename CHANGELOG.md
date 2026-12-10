@@ -2,6 +2,11 @@
 
 Registro de cambios del sitio Contabilizalo (Next.js). Formatos Excel detallados: `doc/formatos/CHANGELOG.md`.
 
+## [2.1.1] — 2026-12-10
+
+### Fix
+- Waitlists (ADMIX PRO + calendario): Web3Forms se envía **desde el navegador**. El plan free bloquea POST server-side desde Vercel (403). Variable: `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`.
+
 ## [2.1.0] — 2026-12-10
 
 Release de producto sobre la plataforma Next.js (`v2.0.0`): hub de descargas, ADMIX FREE 2.0.0, herramientas web y embudo de membresía.

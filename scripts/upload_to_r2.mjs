@@ -1,6 +1,15 @@
 /**
  * Sube public/media/** a Cloudflare R2 manteniendo la misma estructura de carpetas.
- * Uso: node scripts/upload_to_r2.mjs
+ *
+ * Uso:
+ *   node scripts/upload_to_r2.mjs
+ *   node scripts/upload_to_r2.mjs --prefix images --force
+ *   node scripts/upload_to_r2.mjs --prefix images/covers
+ *
+ * Flags:
+ *   --force   Sobrescribe claves que ya existen (necesario tras regenerar portadas).
+ *   --prefix  Solo sube bajo esa ruta relativa a public/media (ej. images, images/covers).
+ *
  * Credenciales: scripts/.env (gitignored)
  */
 import { S3Client, PutObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
@@ -18,6 +27,11 @@ for (const line of readFileSync(envPath, 'utf-8').split('\n')) {
     process.env[key.trim()] = rest.join('=').trim();
   }
 }
+
+const args = process.argv.slice(2);
+const FORCE = args.includes('--force');
+const prefixIdx = args.indexOf('--prefix');
+const PREFIX = prefixIdx >= 0 ? (args[prefixIdx + 1] || '').replace(/^\/+|\/+$/g, '').replace(/\\/g, '/') : '';
 
 const BUCKET    = process.env.R2_BUCKET;
 const ENDPOINT  = process.env.R2_ENDPOINT;
@@ -38,6 +52,7 @@ const MIME = {
   '.txt': 'text/plain',
   '.pbix': 'application/octet-stream',
   '.frm': 'application/octet-stream',
+  '.json': 'application/json',
 };
 
 const s3 = new S3Client({
@@ -67,8 +82,19 @@ async function exists(key) {
 }
 
 async function main() {
-  const files = listFiles(MEDIA_DIR);
-  console.log(`Archivos a subir: ${files.length}\n`);
+  if (!BUCKET || !ENDPOINT) {
+    throw new Error('Faltan R2_BUCKET / R2_ENDPOINT en scripts/.env');
+  }
+
+  let files = listFiles(MEDIA_DIR);
+  if (PREFIX) {
+    files = files.filter((f) => {
+      const key = relative(MEDIA_DIR, f).replace(/\\/g, '/');
+      return key === PREFIX || key.startsWith(PREFIX + '/');
+    });
+  }
+
+  console.log(`Archivos a subir: ${files.length}${PREFIX ? ` (prefix=${PREFIX})` : ''}${FORCE ? ' [FORCE]' : ''}\n`);
 
   let uploaded = 0, skipped = 0, failed = 0;
 
@@ -82,7 +108,15 @@ async function main() {
       process.stdout.write(`\r[${i + 1}/${files.length}] ✓ subidos:${uploaded}  ⏭ existentes:${skipped}  ✗ errores:${failed}   `);
     }
 
-    if (await exists(key)) { skipped++; continue; }
+    if (!FORCE && await exists(key)) { skipped++; continue; }
+
+    // Portadas regeneradas: no marcar immutable para poder refrescar sin purga eterna.
+    const isCoverish =
+      key.startsWith('images/covers/') ||
+      /^images\/[a-f0-9]{32}\.(jpe?g|png|webp)$/i.test(key);
+    const cacheControl = FORCE && isCoverish
+      ? 'public, max-age=86400'
+      : 'public, max-age=31536000, immutable';
 
     try {
       await s3.send(new PutObjectCommand({
@@ -90,7 +124,7 @@ async function main() {
         Key: key,
         Body: readFileSync(filePath),
         ContentType: contentType,
-        CacheControl: 'public, max-age=31536000, immutable',
+        CacheControl: cacheControl,
       }));
       uploaded++;
     } catch (err) {

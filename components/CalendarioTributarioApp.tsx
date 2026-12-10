@@ -9,6 +9,7 @@ import {
   queryCalendar,
   type ObligationKind,
 } from '@/lib/herramientas/calendario-tributario';
+import { submitWeb3Forms } from '@/lib/web3formsClient';
 
 type AlertStatus = 'idle' | 'loading' | 'ok' | 'error';
 
@@ -38,25 +39,45 @@ export default function CalendarioTributarioApp() {
     setAlertStatus('loading');
     setAlertMsg('');
     const fd = new FormData(e.currentTarget);
-    const payload = {
-      email: String(fd.get('email') || ''),
-      whatsapp: String(fd.get('whatsapp') || ''),
-      nit: nit,
-      lastDigit: result.ok ? result.lastDigit : null,
-      profiles,
-      consent: fd.get('consent') === 'on',
-      website: String(fd.get('website') || ''),
-    };
+    const email = String(fd.get('email') || '').trim();
+    const whatsapp = String(fd.get('whatsapp') || '').trim();
+    const website = String(fd.get('website') || '');
+    const consent = fd.get('consent') === 'on';
+    const lastDigit = result.ok ? result.lastDigit : null;
+    const profilesLabel = profiles.join(', ') || '—';
+
+    if (!consent) {
+      setAlertStatus('error');
+      setAlertMsg('Debes autorizar el contacto sobre las alertas');
+      return;
+    }
+
     try {
-      const res = await fetch('/api/calendario-alertas-waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+      // Web3Forms free: solo desde el navegador (server-side en Vercel → 403).
+      const web3 = await submitWeb3Forms({
+        website,
+        subject: `Calendario alertas — lista de espera: ${email}`,
+        from_name: 'Contabilizalo Calendario',
+        name: email,
+        email,
+        whatsapp: whatsapp || '—',
+        nit: nit || '—',
+        lastDigit: lastDigit ?? '—',
+        profiles: profilesLabel,
+        product: 'CALENDARIO_ALERTAS',
+        source: 'calendario-tributario',
+        message: [
+          'Lead: alertas calendario tributario',
+          `Email: ${email}`,
+          `WhatsApp: ${whatsapp || '—'}`,
+          `NIT: ${nit || '—'}`,
+          `Último dígito: ${lastDigit ?? '—'}`,
+          `Perfiles: ${profilesLabel}`,
+        ].join('\n'),
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) {
+      if (!web3.ok) {
         setAlertStatus('error');
-        setAlertMsg(data.error || 'No se pudo guardar. Intenta de nuevo.');
+        setAlertMsg(web3.error);
         return;
       }
       setAlertStatus('ok');
