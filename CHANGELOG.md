@@ -2,6 +2,11 @@
 
 Registro de cambios del sitio Contabilizalo (Next.js). Formatos Excel detallados: `doc/formatos/CHANGELOG.md`.
 
+## [2.1.4] — 2026-12-10
+
+### Fix
+- Portadas: el CDN de `media` seguía sirviendo JPG rojos legacy en hashes aunque R2 ya tenía las nuevas. Rewrite de hashes → `/images/covers/topic-*.jpg` en `resolveMediaUrl`.
+
 ## [2.1.3] — 2026-12-10
 
 ### Fix
