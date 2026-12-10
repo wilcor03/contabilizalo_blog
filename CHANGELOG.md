@@ -2,9 +2,11 @@
 
 Registro de cambios del sitio Contabilizalo (Next.js). Formatos Excel detallados: `doc/formatos/CHANGELOG.md`.
 
-## [2.0.0] — 2026-12-10
+## [2.1.0] — 2026-12-10
 
-Release de producto: hub de descargas, ADMIX FREE 2.0.0, herramientas web y embudo de membresía.
+Release de producto sobre la plataforma Next.js (`v2.0.0`): hub de descargas, ADMIX FREE 2.0.0, herramientas web y embudo de membresía.
+
+> Nota: el tag git `v2.0.0` ya marcó el cutover Laravel → Next.js. Este release de producto/funciones es `v2.1.0`.
 
 ### ADMIX
 
