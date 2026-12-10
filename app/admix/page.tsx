@@ -4,7 +4,10 @@ import { getSiteUrl } from '@/lib/siteUrl';
 import { ADMIX_FEATURED } from '@/lib/navLabels';
 import { ADMIX_LANDING_PATH } from '@/lib/admixGuide';
 import { findCatalogEntryByPostSlug } from '@/lib/downloadsCatalog';
-import { filterStandaloneDownloads } from '@/lib/standaloneDownloads';
+import {
+  downloadResourceFromCatalog,
+  filterStandaloneDownloads,
+} from '@/lib/standaloneDownloads';
 import AdmixLanding from '@/components/AdmixLanding';
 import type { DownloadVersionOption } from '@/components/DownloadButton';
 
@@ -45,6 +48,9 @@ export default async function AdmixPage() {
   const rawResources = await getAllDownloadResources();
   const allResources = filterStandaloneDownloads(rawResources);
 
+  const catalog = findCatalogEntryByPostSlug(ADMIX_FEATURED.downloadPostSlug);
+
+  // Prod (Sanity) puede no tener aún downloadableFiles del hub; el zip vive en /downloads.
   const admixFile =
     allResources.find(
       (r) =>
@@ -56,7 +62,8 @@ export default async function AdmixPage() {
       (r) =>
         r.postSlug === ADMIX_FEATURED.downloadPostSlug &&
         (r.fileType === 'excel' || r.fileType === 'zip')
-    );
+    ) ||
+    (catalog ? downloadResourceFromCatalog(catalog) : undefined);
 
   if (!admixFile) {
     return (
@@ -71,8 +78,6 @@ export default async function AdmixPage() {
       </div>
     );
   }
-
-  const catalog = findCatalogEntryByPostSlug(ADMIX_FEATURED.downloadPostSlug);
   const versions: DownloadVersionOption[] | undefined = catalog?.versions?.map((v) => ({
     id: v.id,
     version: v.version,

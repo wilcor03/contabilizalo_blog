@@ -2,6 +2,11 @@
 
 Registro de cambios del sitio Contabilizalo (Next.js). Formatos Excel detallados: `doc/formatos/CHANGELOG.md`.
 
+## [2.1.3] — 2026-12-10
+
+### Fix
+- `/admix` y hub `/descargas`: si Sanity no trae `downloadableFiles`, usar fallback del catálogo para archivos en `/downloads/` (evita placeholder «disponible en breve»).
+
 ## [2.1.2] — 2026-12-10
 
 ### Fix

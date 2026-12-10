@@ -3,6 +3,7 @@ import {
   catalogFileUrlSet,
   DOWNLOADS_CATALOG,
   findCatalogEntryByFileUrl,
+  type DownloadCatalogEntry,
 } from './downloadsCatalog';
 
 /**
@@ -12,9 +13,40 @@ export function isStandaloneDownload(file: DownloadResource): boolean {
   return Boolean(findCatalogEntryByFileUrl(file.fileUrl));
 }
 
+/** Recurso sintético desde el catálogo (archivos en `public/downloads/`). */
+export function downloadResourceFromCatalog(entry: DownloadCatalogEntry): DownloadResource {
+  const primaryType =
+    entry.versions?.find((v) => v.fileUrl === entry.fileUrl)?.fileType ||
+    entry.versions?.[0]?.fileType;
+  const lower = entry.fileUrl.toLowerCase();
+  const fileType =
+    primaryType ||
+    (lower.endsWith('.zip')
+      ? 'zip'
+      : lower.endsWith('.pdf')
+        ? 'pdf'
+        : lower.endsWith('.docx') || lower.endsWith('.doc')
+          ? 'word'
+          : lower.endsWith('.txt')
+            ? 'txt'
+            : 'excel');
+
+  return {
+    key: `catalog-${entry.id}`,
+    title: entry.label,
+    fileUrl: entry.fileUrl,
+    fileType,
+    postTitle: entry.articleTitle || entry.label,
+    postSlug: entry.postSlug,
+    categorySlug: 'descargas',
+    categoryTitle: 'Descargas',
+  };
+}
+
 /**
  * Filtra recursos según DOWNLOADS_CATALOG (artículo + archivo exacto).
- * El orden sigue el catálogo; solo incluye filas con archivo encontrado en CMS/local.
+ * Orden = catálogo. Si Sanity aún no tiene el `downloadableFiles` pero el
+ * archivo vive en `/downloads/` (repo), se usa fallback del catálogo.
  */
 export function filterStandaloneDownloads(resources: DownloadResource[]): DownloadResource[] {
   const byUrl = new Map<string, DownloadResource>();
@@ -31,14 +63,15 @@ export function filterStandaloneDownloads(resources: DownloadResource[]): Downlo
     const key = entry.fileUrl.replace(/\/+$/, '');
     if (!allowed.has(key)) continue;
     const hit = byUrl.get(key);
-    if (!hit) continue;
-    // Clave estable por fila de catálogo (un post puede tener varios archivos)
+    const fallback =
+      !hit && key.startsWith('/downloads/') ? downloadResourceFromCatalog(entry) : null;
+    const base = hit || fallback;
+    if (!base) continue;
     out.push({
-      ...hit,
+      ...base,
       key: `catalog-${entry.id}`,
-      // Asegura el slug/título del artículo declarado en la tabla
-      postSlug: entry.postSlug || hit.postSlug,
-      postTitle: entry.articleTitle || hit.postTitle,
+      postSlug: entry.postSlug || base.postSlug,
+      postTitle: entry.articleTitle || base.postTitle,
     });
   }
 
