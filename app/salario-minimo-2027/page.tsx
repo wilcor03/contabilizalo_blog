@@ -36,8 +36,8 @@ const HERO_ALT =
  * Title corto: el layout añade « | Contabilizalo.com».
  */
 const PAGE_TITLE = 'Cuánto es el salario mínimo 2027 en Colombia';
-const PAGE_DESCRIPTION = `Es ${formatPesos(SMMLV_2027)} (+${pctSmmlv}%). Auxilio ${formatPesos(AUXILIO_2027)}. Con auxilio ${formatPesos(SMMLV_2027_CON_AUXILIO)}. Anuncio 15-dic-2026; pendiente decreto.`;
-const OG_TITLE = `${PAGE_TITLE} (${formatPesos(SMMLV_2027)})`;
+const PAGE_DESCRIPTION = `Ya está el SMMLV 2027: ${formatPesos(SMMLV_2027)} (+${pctSmmlv}%). Auxilio ${formatPesos(AUXILIO_2027)}. Revisa cuentas, salvedades del decreto y fuentes — entra y actualiza tu nómina.`;
+const OG_TITLE = `🔥 Ya está el salario mínimo 2027: ${formatPesos(SMMLV_2027)}`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

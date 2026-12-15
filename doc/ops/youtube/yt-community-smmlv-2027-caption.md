@@ -2,33 +2,30 @@
 
 **Imagen:** `yt-community-smmlv-2027.jpg` (1:1 Community)  
 **Canal:** ContabilizaloCom  
-**URL única:** https://contabilizalo.com/salario-minimo-2027
+**URL (con CTA en el copy):** https://contabilizalo.com/salario-minimo-2027
 
 ## Texto (copiar tal cual)
 
 ```
 🔥 Ya está disponible el nuevo salario mínimo 2027
 
-El aumento fue del 10,1%.
-SMMLV: $1.927.746
-Auxilio: $294.254 · Con auxilio: $2.222.000
+El aumento acordado fue del 10,1%. Así quedaron las cifras del anuncio de concertación del 15 de diciembre:
 
-⚠️ Anuncio de concertación (15 dic). Pendiente decreto en Diario Oficial.
+• SMMLV 2027: $1.927.746
+• Auxilio de transporte: $294.254
+• Mínimo + auxilio (si aplica): $2.222.000
+• Vigencia anunciada: 1 de enero de 2027
 
-👉 https://contabilizalo.com/salario-minimo-2027
+⚠️ Ojo: aún falta el decreto en el Diario Oficial. Hasta que se publique, son cifras del anuncio, no norma definitiva. CUT y CPC se apartaron del acuerdo; otras centrales y gremios sí firmaron.
 
-#SalarioMinimo2027 #Colombia #Nómina
-```
+Si liquidas nómina, proyectas costos o quieres ver las cuentas día a día y las salvedades:
 
-## Alternativa más corta (si Studio limita caracteres)
-
-```
-🔥 Ya está el nuevo salario mínimo 2027: $1.927.746 (+10,1%)
-
-Pendiente decreto. Cifras y detalles aquí 👇
+👉 Entra aquí y revisa el SMMLV 2027 paso a paso:
 https://contabilizalo.com/salario-minimo-2027
+
+#SalarioMinimo2027 #Colombia #Nómina #Contabilizalo
 ```
 
 ## Nota
 
-YouTube no permite Community posts por API. Sube la imagen 1:1 desde Studio → Publicaciones.
+YouTube no permite Community posts por API. Publicar en Studio → Publicaciones con la imagen de esta carpeta.
