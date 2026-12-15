@@ -4,6 +4,7 @@ import CategoryNav from '@/components/CategoryNav';
 import FeaturedPost from '@/components/FeaturedPost';
 import HomeCategorySummary from '@/components/HomeCategorySummary';
 import HomeHero from '@/components/HomeHero';
+import HomeIndicatorsStrip from '@/components/HomeIndicatorsStrip';
 import PostCard from '@/components/PostCard';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { getAllCategories, getRecentPosts } from '@/lib/sanity';
@@ -69,6 +70,7 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationLd }} />
     <div className="container-blog py-8 sm:py-12">
       <HomeHero />
+      <HomeIndicatorsStrip />
       <HomeCategorySummary categories={categories ?? []} />
 
       {featured ? <FeaturedPost post={featured} /> : null}
