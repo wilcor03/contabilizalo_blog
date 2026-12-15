@@ -1,28 +1,34 @@
 # Publicación YouTube — Salario mínimo 2027
 
-**Imagen:** `yt-community-smmlv-2027.jpg` (1:1, misma carpeta)  
+**Imagen:** `yt-community-smmlv-2027.jpg` (1:1 Community)  
 **Canal:** ContabilizaloCom  
-**Tipo:** Community post (imagen + texto)
+**URL única:** https://contabilizalo.com/salario-minimo-2027
 
-## Texto sugerido (copiar)
+## Texto (copiar tal cual)
 
 ```
-🇨🇴 Salario mínimo 2027 — cifras del anuncio
+🔥 Ya está disponible el nuevo salario mínimo 2027
 
-SMMLV: $1.927.746 (+10,1%)
-Auxilio de transporte: $294.254
-Con derecho a auxilio: $2.222.000
-Vigencia anunciada: 1 ene 2027
+El aumento fue del 10,1%.
+SMMLV: $1.927.746
+Auxilio: $294.254 · Con auxilio: $2.222.000
 
-⚠️ Importante: fue por concertación (15 dic 2026). Aún falta el decreto en Diario Oficial. Hasta publicarlo, trátalo como anuncio, no como norma definitiva.
+⚠️ Anuncio de concertación (15 dic). Pendiente decreto en Diario Oficial.
 
-Detalle y fuentes:
 👉 https://contabilizalo.com/salario-minimo-2027
-👉 https://contabilizalo.com/auxilio-transporte-2027
 
-#SalarioMinimo #Colombia2027 #Nómina #Contabilizalo
+#SalarioMinimo2027 #Colombia #Nómina
 ```
 
-## Nota operativa
+## Alternativa más corta (si Studio limita caracteres)
 
-La API pública de YouTube **no** permite crear Community posts. Publicar desde Studio → Publicaciones, adjuntando la imagen de esta carpeta.
+```
+🔥 Ya está el nuevo salario mínimo 2027: $1.927.746 (+10,1%)
+
+Pendiente decreto. Cifras y detalles aquí 👇
+https://contabilizalo.com/salario-minimo-2027
+```
+
+## Nota
+
+YouTube no permite Community posts por API. Sube la imagen 1:1 desde Studio → Publicaciones.
