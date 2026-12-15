@@ -2,21 +2,13 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * Canónica Contabilizalo: apex https://contabilizalo.com
- * + gate simple para /ops (excepto login y API de sesión).
+ * Gate simple para /ops.
+ *
+ * Nota canónica: en Vercel hoy `contabilizalo.com` → 308 → `www.contabilizalo.com`.
+ * No redirigir www→apex aquí (crea bucle). Cuando en Domains dejes el apex como
+ * primario y www→apex, se puede volver a añadir el 301 www→apex.
  */
 export function middleware(request: NextRequest) {
-  const host = request.headers.get('host')?.toLowerCase() ?? '';
-  const hostname = host.split(':')[0];
-
-  if (hostname === 'www.contabilizalo.com') {
-    const url = request.nextUrl.clone();
-    url.protocol = 'https:';
-    url.hostname = 'contabilizalo.com';
-    url.port = '';
-    return NextResponse.redirect(url, 301);
-  }
-
   const { pathname } = request.nextUrl;
   if (pathname.startsWith('/ops')) {
     const secret = process.env.OPS_DASHBOARD_SECRET?.trim();
