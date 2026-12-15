@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import TrmTrendChart from '@/components/TrmTrendChart';
 import { adsenseSlots } from '@/lib/adsenseSlots';
@@ -59,6 +59,7 @@ export default async function TrmDolarHoyPage() {
   const snap = await fetchTrmSnapshot(HISTORY_LIMIT);
   const trm = snap.current;
   const slotTop = adsenseSlots.articleTop();
+  const slotMid = adsenseSlots.articleInContent();
   const slotBottom = adsenseSlots.articleBottom();
   const base = getSiteUrl();
 
@@ -239,6 +240,8 @@ export default async function TrmDolarHoyPage() {
               </div>
             </section>
           ) : null}
+
+          {slotMid ? <AdSenseInArticle adSlot={slotMid} /> : null}
 
           <section className="mt-10 prose-none">
             <h2 className="section-title--ruled">Qué es la TRM</h2>

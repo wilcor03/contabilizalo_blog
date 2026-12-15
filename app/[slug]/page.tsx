@@ -24,6 +24,7 @@ import { findCatalogEntryByPostSlug } from '@/lib/downloadsCatalog';
 import { withFormatYear } from '@/lib/formatYear';
 import { INVENTARIOS_EXCEL_SLUG } from '@/lib/navLabels';
 import { ADMIX_LEGACY_DOWNLOAD_SLUG } from '@/lib/admixGuide';
+import { applyGscWaveToPost } from '@/lib/gscWaveOverlays';
 
 interface PostPageProps {
   params: { slug: string };
@@ -40,17 +41,19 @@ export async function generateStaticParams() {
 
 // Metadata dinámica por post
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
-  const post = await getPostBySlug(params.slug);
-  if (!post) return { title: 'Artículo no encontrado' };
-  return generatePostMetadata(post);
+  const raw = await getPostBySlug(params.slug);
+  if (!raw) return { title: 'Artículo no encontrado' };
+  return generatePostMetadata(applyGscWaveToPost(raw));
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const post = await getPostBySlug(params.slug);
+  const raw = await getPostBySlug(params.slug);
 
-  if (!post) {
+  if (!raw) {
     notFound();
   }
+
+  const post = applyGscWaveToPost(raw);
 
   const categorySlug = post.category?.slug?.current;
   const [coursePosts, adjacent] =

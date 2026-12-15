@@ -2,13 +2,27 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 /**
- * Gate simple para /ops.
+ * Gate /ops + canónica apex (opt-in).
  *
- * Nota canónica: en Vercel hoy `contabilizalo.com` → 308 → `www.contabilizalo.com`.
- * No redirigir www→apex aquí (crea bucle). Cuando en Domains dejes el apex como
- * primario y www→apex, se puede volver a añadir el 301 www→apex.
+ * Hoy Vercel tiene apex → www (308). Activar redirect www→apex solo después del flip:
+ *   FORCE_APEX_REDIRECT=1  (Vercel env Production)
+ * Script: scripts/fix-vercel-apex-canonical.mjs
+ * Pasos: doc/ops/crawl-audit-2026-12-15.md
  */
 export function middleware(request: NextRequest) {
+  const host = request.headers.get('host')?.toLowerCase() ?? '';
+  const hostname = host.split(':')[0];
+  if (
+    process.env.FORCE_APEX_REDIRECT === '1' &&
+    hostname === 'www.contabilizalo.com'
+  ) {
+    const url = request.nextUrl.clone();
+    url.protocol = 'https:';
+    url.hostname = 'contabilizalo.com';
+    url.port = '';
+    return NextResponse.redirect(url, 301);
+  }
+
   const { pathname } = request.nextUrl;
   if (pathname.startsWith('/ops')) {
     const secret = process.env.OPS_DASHBOARD_SECRET?.trim();

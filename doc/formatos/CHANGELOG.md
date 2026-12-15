@@ -27,7 +27,10 @@ Registro cronológico. Entradas más recientes arriba.
 ### Consultas pocket (TRM + salario mínimo + renta)
 
 - `/trm-dolar-hoy` — TRM en vivo (datos.gov.co), ISR 1h.
-- `/salario-minimo-colombia` — SMMLV/auxilio 2026, aportes, provisiones, UVT; 2027 pendiente.
+- `/salario-minimo-colombia` — SMMLV/auxilio 2026 vigente + 2027 anunciado (concertación 15-dic-2026); aportes, provisiones, UVT.
+- `/salario-minimo-2027` — landing pico SEO («cuánto es…»); hero + OG; sección «cómo verificamos»; ficha `doc/ops/ficha-salario-minimo-2027.md`.
+- `/auxilio-transporte-2027` — pico «auxilio de transporte 2027» ($294.254 anunciado); tope 2 SMMLV.
+- UVT 2027: sigue **proyecto** DIAN $55.673 al 15-dic-2026 (sin resolución definitiva); topes/renta/convertidor sin flip a vigente.
 - `/quien-declara-renta-colombia` — topes AG 2025/2026 (declarar en 2026/2027) + nota empresas.
 - Hub `/consultas` + menú **Consultas**; categoría CMS `informacion-util`.
 - `lib/pocketTools.ts`, `lib/consultasNav.ts`, `lib/laborIndicators.ts`.

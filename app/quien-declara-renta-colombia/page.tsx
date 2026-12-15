@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
@@ -141,6 +141,7 @@ function TopesTable({ rows }: { rows: TopeRow[] }) {
 
 export default function QuienDeclaraRentaPage() {
   const slotTop = adsenseSlots.articleTop();
+  const slotMid = adsenseSlots.articleInContent();
   const slotBottom = adsenseSlots.articleBottom();
   const base = getSiteUrl();
   const taxDownloads = resolveCatalogDownloads([
@@ -241,8 +242,13 @@ export default function QuienDeclaraRentaPage() {
             </p>
             <TopesTable rows={topesAg2026()} />
             <p className="mt-3 text-sm text-slate-500">
-              UVT 2027 proyectada ({formatPesos(UVT_2027_PROYECTADA)}) solo afectará topes del
-              año gravable 2027 (declaración en 2028), cuando la DIAN fije el valor definitivo.
+              UVT 2027 sigue en <strong>proyecto</strong> ({formatPesos(UVT_2027_PROYECTADA)};
+              DIAN 25-nov-2026, sin resolución definitiva al 15-dic-2026). Solo afectará topes del
+              año gravable 2027 (declaración en 2028) cuando salga la resolución. Ver{' '}
+              <a href="/valor-uvt-colombia" className="font-medium text-brand-700 hover:underline">
+                valor UVT
+              </a>
+              .
             </p>
           </section>
 
@@ -271,6 +277,14 @@ export default function QuienDeclaraRentaPage() {
             </ul>
           </section>
 
+          {slotMid ? <AdSenseInArticle adSlot={slotMid} /> : null}
+
+          <p className="mt-8">
+            <a href="/herramientas/topes-renta-uvt" className="btn-primary">
+              Probar calculadora de topes UVT
+            </a>
+          </p>
+
           <section className="mt-10">
             <h2 className="section-title--ruled">Errores frecuentes</h2>
             <ul className="mt-4 list-disc space-y-2 pl-5 text-base text-slate-600">
@@ -294,7 +308,11 @@ export default function QuienDeclaraRentaPage() {
             <p className="mt-3 text-base text-slate-600">
               Descarga aquí mismo (sin ir al hub). También puedes consultar{' '}
               <a href="/salario-minimo-colombia" className="font-medium text-brand-700 hover:underline">
-                salario mínimo y aportes 2026
+                salario mínimo y aportes
+              </a>{' '}
+              o el{' '}
+              <a href="/salario-minimo-2027" className="font-medium text-brand-700 hover:underline">
+                SMMLV 2027 anunciado
               </a>
               .
             </p>

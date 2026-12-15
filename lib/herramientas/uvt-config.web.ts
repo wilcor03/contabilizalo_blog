@@ -25,7 +25,7 @@ export const WEB_UVT_CONFIG: UvtConfig = {
       label: 'UVT 2027 (proy.)',
       value: UVT_2027_PROYECTADA,
       status: 'proyectada',
-      note: 'Proyección — no definitiva',
+      note: 'Proyecto DIAN 25-nov-2026 — sin resolución definitiva al 15-dic-2026',
     },
   ],
 };

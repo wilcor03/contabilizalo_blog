@@ -95,7 +95,7 @@ export default function ValorUvtColombiaPage() {
           name: '¿Cuánto será la UVT en 2027?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `El proyecto de resolución de la DIAN (25 de noviembre de 2026) propone ${formatPesos(UVT_2027_PROYECTADA)}. No es el valor definitivo hasta la resolución publicada en el Diario Oficial.`,
+            text: `Al ${REVIEWED_AT} sigue siendo proyecto: la DIAN (25 de noviembre de 2026) propone ${formatPesos(UVT_2027_PROYECTADA)} (+6,30% IPC clase media). La consulta pública cerró el 4 de diciembre de 2026; aún no hay resolución definitiva en Diario Oficial.`,
           },
         },
         {
@@ -193,16 +193,24 @@ export default function ValorUvtColombiaPage() {
                 {formatPesos(UVT_2027_PROYECTADA)}
               </p>
               <p className="mt-3 text-sm text-amber-950/90">
-                Proyecto DIAN del <strong>25 de noviembre de 2026</strong> (IPC +6,30%).{' '}
-                <strong>No uses este valor en declaraciones</strong> hasta la resolución definitiva
-                en el Diario Oficial.
+                Proyecto DIAN del <strong>25 de noviembre de 2026</strong> (IPC +6,30%). Consulta
+                pública cerró el <strong>4 de diciembre</strong>. Al {REVIEWED_AT}{' '}
+                <strong>no hay resolución definitiva</strong>. No uses este valor en declaraciones.
               </p>
             </section>
           </div>
 
           <p className="mt-4 text-xs text-slate-500">
-            Revisión Contabilizalo: {REVIEWED_AT}. Fuentes: Res. 000238/2025 y proyecto de resolución
-            UVT 2027 (DIAN). Actualizamos esta página cuando salga la resolución definitiva.
+            Revisión Contabilizalo: {REVIEWED_AT}. Fuentes: Res. 000238/2025 y{' '}
+            <a
+              href="https://www.dian.gov.co/Prensa/Paginas/NN-Proyecto-de-Resolucion-25-11-2026.aspx"
+              className="font-medium text-brand-700 hover:underline"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              proyecto UVT 2027 (DIAN)
+            </a>
+            . Actualizamos cifras y topes cuando salga la resolución definitiva.
           </p>
 
           <p className="mt-6 flex flex-wrap gap-3">
@@ -320,7 +328,14 @@ export default function ValorUvtColombiaPage() {
                 href="/salario-minimo-colombia"
                 className="font-medium text-brand-700 hover:underline"
               >
-                salario mínimo 2026
+                salario mínimo y aportes
+              </a>{' '}
+              o el{' '}
+              <a
+                href="/salario-minimo-2027"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                anuncio SMMLV 2027
               </a>
               .
             </p>
@@ -400,9 +415,10 @@ export default function ValorUvtColombiaPage() {
               ¿Ya hay UVT 2027 oficial?
             </h3>
             <p className="mt-2 text-base text-slate-600">
-              No. El proyecto propone <strong>{formatPesos(UVT_2027_PROYECTADA)}</strong>. Espera la
-              resolución en el Diario Oficial antes de parametrizar declaraciones o sanciones de
-              2027.
+              No (revisión {REVIEWED_AT}). El proyecto propone{' '}
+              <strong>{formatPesos(UVT_2027_PROYECTADA)}</strong>; la consulta cerró el 4-dic-2026 y
+              la DIAN aún debe expedir la resolución (plazo legal: antes del 1-ene-2027). No
+              parametrices declaraciones ni sanciones 2027 con esa cifra hasta el Diario Oficial.
             </p>
             <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
               ¿Cuánto es la sanción mínima en pesos (2026)?

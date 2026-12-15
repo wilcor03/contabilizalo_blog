@@ -19,10 +19,24 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     badge: 'En vivo',
   },
   {
-    href: '/salario-minimo-colombia',
-    title: 'Salario mínimo y aportes',
+    href: '/salario-minimo-2027',
+    title: 'Cuánto es el salario mínimo 2027',
     description:
-      'SMMLV, auxilio de transporte, salud, pensión, parafiscales y provisiones (2026 → 2027).',
+      '$1.927.746 (+10,1%). Auxilio $294.254. Concertación; pendiente decreto.',
+    badge: 'Nuevo',
+  },
+  {
+    href: '/auxilio-transporte-2027',
+    title: 'Cuánto es el auxilio de transporte 2027',
+    description:
+      '$294.254 (+18,13%). Tope 2 SMMLV · mínimo + auxilio $2.222.000.',
+    badge: 'Auxilio',
+  },
+  {
+    href: '/salario-minimo-colombia',
+    title: 'Salario mínimo Colombia 2026 y aportes',
+    description:
+      'SMMLV $1.750.905 vigente, auxilio, salud, pensión y provisiones. 2027 anunciado.',
     badge: '2026',
   },
   {

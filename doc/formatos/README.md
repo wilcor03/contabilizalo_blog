@@ -17,6 +17,7 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 - Artículos `app/[slug]`: `revalidate = 86400` para no quedar pegados al año del último build.
 - **Nunca** el año en el slug. Un artículo evergreen por formato.
 - Cifras normativas (UVT, SMMLV, etc.) **sí** requieren revisión humana al cambiar de año.
+- Checklist completo (código + pocket + Excel + posts): [`../checklist-cambio-de-ano.md`](../checklist-cambio-de-ano.md).
 - Opcional: `python scripts/apply-format-year-seo.py` si quieres reescribir `posts.json` a fondo.
 
 ## Mapa rápido

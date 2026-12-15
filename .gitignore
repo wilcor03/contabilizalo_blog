@@ -43,6 +43,8 @@ public/media/
 
 # Trabajo local / agentes / scratch
 tmp/
+secrets/
+*.iam.gserviceaccount.com.json
 .cursor/
 scripts/__pycache__/
 **/__pycache__/
@@ -50,3 +52,5 @@ scripts/__pycache__/
 
 # Artefactos de probe ADMIX
 scripts/admix-assets/_probe/
+.vercel
+.env*

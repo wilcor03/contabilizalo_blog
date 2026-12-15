@@ -11,7 +11,7 @@ Esta guía asume **Next.js 14** en este repo, dominio **contabilizalo.com** en *
 | 1 | GitHub | Subir el código a un repositorio (si aún no está). |
 | 2 | [vercel.com](https://vercel.com) | Iniciar sesión con GitHub e **importar el repo**. |
 | 3 | Vercel → Settings → Environment Variables | Pegar variables de entorno (lista abajo). |
-| 4 | Vercel → Domains | Añadir `contabilizalo.com` y `www.contabilizalo.com`. |
+| 4 | Vercel → Domains | Añadir `contabilizalo.com` y `www.contabilizalo.com`. Canónica **apex** (`https://contabilizalo.com`); el middleware hace 301 `www` → apex. |
 | 5 | Cloudflare → DNS | Copiar en Cloudflare **exactamente** los registros que Vercel te muestre. |
 
 Vercel construye y despliega solo en cada `git push` a la rama de producción configurada en el proyecto (en este repo suele ser **`master`**; en otros suele ser `main`). Comprueba **Vercel → Settings → Git → Production Branch**. No necesitas GitHub Actions para eso.
@@ -61,7 +61,7 @@ Marca al menos **Production** (y Preview si quieres previews con datos reales).
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Tu Project ID real de Sanity (no el placeholder). |
 | `NEXT_PUBLIC_SANITY_DATASET` | `production` (o el dataset que uses). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | `2024-01-01` (o la que uses en Sanity). |
-| `NEXT_PUBLIC_SITE_URL` | `https://contabilizalo.com` |
+| `NEXT_PUBLIC_SITE_URL` | **`https://contabilizalo.com`** (apex, sin `www`). El middleware hace 301 `www` → apex. |
 | `NEXT_PUBLIC_MEDIA_BASE_URL` | `https://media.contabilizalo.com` (R2 + dominio público; sin `/` final) |
 
 ### Importante: no usar JSON local en producción
@@ -90,7 +90,7 @@ Tras guardar variables: **Deployments → … en el último → Redeploy** (sin 
    - `www.contabilizalo.com`
 3. Vercel te dirá qué registros DNS crear. **Copia esos valores** (suelen ser CNAME hacia `cname.vercel-dns.com` o registros A específicos para el apex).
 
-Recomendación: en Vercel marca **www** como principal o apex según prefieras; configura **redirect** en Vercel de `www` ↔ apex para que solo quede una URL canónica (coincide con `NEXT_PUBLIC_SITE_URL`).
+Canónica del proyecto: **apex** (`contabilizalo.com`). Añade ambos hosts; el **middleware** de Next hace 301 permanente `www.contabilizalo.com` → `https://contabilizalo.com`. Opcional: redirect también en Vercel/Cloudflare como respaldo. `NEXT_PUBLIC_SITE_URL` debe ser exactamente `https://contabilizalo.com`.
 
 ---
 

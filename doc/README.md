@@ -46,6 +46,9 @@ main_project/
 │   └── output/             # NDJSON + manifests generados por el ETL
 ├── doc/                    # Esta carpeta — documentación del proyecto
 │   ├── README.md           # Este archivo
+│   ├── checklist-cambio-de-ano.md  # UVT / SMMLV / calendario al cambiar de año
+│   ├── plan-maestro-crecimiento.md # SEO, AdSense, contenido, YouTube, redes
+│   ├── ops/                # Rituales GSC / medición
 │   ├── formatos/           # Bitácora de plantillas /descargas (para agentes)
 │   ├── herramientas/       # Backlog apps SEO (/herramientas) — ver BACKLOG.md
 │   ├── data-model.md       # Modelo de datos origen vs destino
@@ -56,6 +59,20 @@ main_project/
 ├── .env.local.example      # Variables de entorno requeridas
 └── package.json
 ```
+
+## Crecimiento SEO / AdSense / marca
+
+Plan maestro por etapas (tráfico de calidad, contenido, YouTube, redes):
+
+→ [`plan-maestro-crecimiento.md`](./plan-maestro-crecimiento.md)
+
+Metrics Hub: [`ops/metrics-hub.md`](./ops/metrics-hub.md) · GSC/GA4 API: [`ops/gsc-ga4-api.md`](./ops/gsc-ga4-api.md)
+
+## Operación anual (cifras)
+
+Cuando publiquen UVT, SMMLV o el calendario DIAN del año nuevo, seguir:
+
+→ [`checklist-cambio-de-ano.md`](./checklist-cambio-de-ano.md)
 
 ## Inicio rápido
 

@@ -3,27 +3,26 @@ import { INFORMACION_UTIL_CATEGORY_SLUG } from '@/lib/consultasNav';
 import { POCKET_TOOLS } from '@/lib/pocketTools';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-const PAGE_TITLE = 'Consultas e información útil';
+const PAGE_TITLE = 'Consultas contables Colombia: TRM, UVT y salario mínimo';
 const PAGE_DESCRIPTION =
-  'TRM Colombia hoy, valor UVT 2026/2027, salario mínimo, quién declara renta y tabla de retención. Consultas rápidas Contabilizalo.';
+  'Consultas rápidas: TRM hoy, valor UVT 2026, salario mínimo 2027, auxilio de transporte, quién declara renta y tabla de retención en Excel.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
-    'consultas contables',
-    'información útil',
+    'consultas contables colombia',
+    'información útil contabilidad',
     'trm colombia hoy',
-    'trm hoy',
-    'salario mínimo 2026',
     'valor uvt 2026',
-    'uvt 2027',
+    'salario mínimo 2027',
+    'auxilio de transporte 2027',
     'quién declara renta',
     'tabla retención fuente',
   ],
   alternates: { canonical: `${getSiteUrl()}/consultas` },
   openGraph: {
-    title: `${PAGE_TITLE} | Contabilizalo.com`,
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     type: 'website',
     locale: 'es_CO',

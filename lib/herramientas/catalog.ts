@@ -33,6 +33,24 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     ready: true,
   },
   {
+    id: 'sancion-minima-uvt',
+    href: '/herramientas/sancion-minima-uvt',
+    title: 'Sanción mínima UVT → pesos',
+    description:
+      'Calcula 10 UVT u otro monto en pesos con aproximación art. 868. Interactivo.',
+    badge: 'Nuevo',
+    ready: true,
+  },
+  {
+    id: 'topes-renta-uvt',
+    href: '/herramientas/topes-renta-uvt',
+    title: 'Topes renta en UVT',
+    description:
+      'Compara tus ingresos y patrimonio con 1.400 / 4.500 UVT del año gravable.',
+    badge: 'Nuevo',
+    ready: true,
+  },
+  {
     id: 'calendario-tributario',
     href: '/herramientas/calendario-tributario',
     title: 'Calendario tributario DIAN 2026',

@@ -24,9 +24,19 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
     description: 'Tasa oficial COP/USD y tendencia.',
   },
   {
+    href: '/salario-minimo-2027',
+    title: 'Cuánto es el salario mínimo 2027',
+    description: '$1.927.746 (+10,1%). Pendiente decreto.',
+  },
+  {
+    href: '/auxilio-transporte-2027',
+    title: 'Cuánto es el auxilio de transporte 2027',
+    description: '$294.254 anunciado; tope 2 SMMLV.',
+  },
+  {
     href: '/salario-minimo-colombia',
-    title: 'Salario mínimo y aportes',
-    description: 'SMMLV, auxilio, salud, pensión y provisiones.',
+    title: 'Salario mínimo Colombia 2026 y aportes',
+    description: 'SMMLV vigente, auxilio, salud, pensión y provisiones.',
   },
   {
     href: '/quien-declara-renta-colombia',

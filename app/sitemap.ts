@@ -87,6 +87,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
+      url: `${siteUrl}/herramientas/sancion-minima-uvt`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${siteUrl}/herramientas/topes-renta-uvt`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${siteUrl}/herramientas/calendario-tributario`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
@@ -115,6 +127,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.85,
+    },
+    {
+      url: `${siteUrl}/salario-minimo-2027`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/auxilio-transporte-2027`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.88,
     },
     {
       url: `${siteUrl}/quien-declara-renta-colombia`,

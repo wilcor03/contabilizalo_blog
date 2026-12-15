@@ -1,4 +1,5 @@
-/images
+/images/*
+!/images/consultas/
+!/images/consultas/**
 /tienda
 index.php
-
