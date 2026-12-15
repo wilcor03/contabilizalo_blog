@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { AdSenseBanner } from '@/components/AdSense';
 import CategoryNav from '@/components/CategoryNav';
 import FeaturedPost from '@/components/FeaturedPost';
 import HomeCategorySummary from '@/components/HomeCategorySummary';
 import HomeHero from '@/components/HomeHero';
 import PostCard from '@/components/PostCard';
+import { adsenseSlots } from '@/lib/adsenseSlots';
 import { getAllCategories, getRecentPosts } from '@/lib/sanity';
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from '@/lib/seo';
 
@@ -54,9 +56,9 @@ export default async function HomePage() {
   const grid1 = list.slice(0, 6);
   const grid2 = list.slice(6, 12);
 
-  const slotHomeFeatured = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_FEATURED;
-  const slotHomeTop = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_TOP;
-  const slotHomeMid = process.env.NEXT_PUBLIC_ADSENSE_SLOT_HOME_MID;
+  const slotHomeFeatured = adsenseSlots.homeFeatured();
+  const slotHomeTop = adsenseSlots.homeTop();
+  const slotHomeMid = adsenseSlots.homeMid();
 
   const webSiteLd = JSON.stringify(generateWebSiteJsonLd());
   const organizationLd = JSON.stringify(generateOrganizationJsonLd());
@@ -71,18 +73,7 @@ export default async function HomePage() {
 
       {featured ? <FeaturedPost post={featured} /> : null}
 
-      {slotHomeFeatured ? (
-        <div className="ad-slot my-8" data-ad-slot={slotHomeFeatured}>
-          <ins
-            className="adsbygoogle"
-            style={{ display: 'block' }}
-            data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-            data-ad-slot={slotHomeFeatured}
-            data-ad-format="auto"
-            data-full-width-responsive="true"
-          />
-        </div>
-      ) : null}
+      {slotHomeFeatured ? <AdSenseBanner adSlot={slotHomeFeatured} /> : null}
 
       <div className="mb-8">
         <CategoryNav categories={categories ?? []} />
@@ -90,18 +81,7 @@ export default async function HomePage() {
 
       {list.length > 0 ? (
         <>
-          {slotHomeTop ? (
-            <div className="ad-slot mb-8" data-ad-slot={slotHomeTop}>
-              <ins
-                className="adsbygoogle"
-                style={{ display: 'block' }}
-                data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-                data-ad-slot={slotHomeTop}
-                data-ad-format="auto"
-                data-full-width-responsive="true"
-              />
-            </div>
-          ) : null}
+          {slotHomeTop ? <AdSenseBanner adSlot={slotHomeTop} /> : null}
 
           <section
             id="ultimos-articulos"
@@ -117,18 +97,7 @@ export default async function HomePage() {
               ))}
             </div>
 
-            {slotHomeMid ? (
-              <div className="ad-slot my-8" data-ad-slot={slotHomeMid}>
-                <ins
-                  className="adsbygoogle"
-                  style={{ display: 'block' }}
-                  data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT}
-                  data-ad-slot={slotHomeMid}
-                  data-ad-format="auto"
-                  data-full-width-responsive="true"
-                />
-              </div>
-            ) : null}
+            {slotHomeMid ? <AdSenseBanner adSlot={slotHomeMid} /> : null}
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {grid2.map((post) => (

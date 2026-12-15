@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CalendarioTributarioApp from '@/components/CalendarioTributarioApp';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { CALENDARIO_META } from '@/lib/herramientas/calendario-tributario';
@@ -139,7 +139,7 @@ export default function CalendarioTributarioPage() {
 
           {slotMid ? (
             <div className="mt-8">
-              <AdSenseBanner adSlot={slotMid} />
+              <AdSenseInArticle adSlot={slotMid} />
             </div>
           ) : null}
 

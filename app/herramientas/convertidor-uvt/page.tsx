@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import UvtConverter from '@/components/UvtConverter';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { formatPesos, UVT_2026 } from '@/lib/herramientas/uvt-config.web';
@@ -131,13 +131,18 @@ export default function ConvertidorUvtPage() {
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               En 2026 la UVT es <strong>{formatPesos(UVT_2026)}</strong>. Si trabajas liquidaciones
-              del año gravable anterior, confirma qué UVT aplica a ese periodo.
+              del año gravable anterior, confirma qué UVT aplica a ese periodo. Tabla de valores y
+              proyecto 2027:{' '}
+              <a href="/valor-uvt-colombia" className="font-medium text-brand-700 hover:underline">
+                valor UVT Colombia
+              </a>
+              .
             </p>
           </section>
 
           {slotMid ? (
             <div className="mt-8">
-              <AdSenseBanner adSlot={slotMid} />
+              <AdSenseInArticle adSlot={slotMid} />
             </div>
           ) : null}
 
@@ -183,17 +188,21 @@ export default function ConvertidorUvtPage() {
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
             <a
+              href="/valor-uvt-colombia"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Valor UVT 2026 (tabla oficial)
+            </a>
+            {' · '}
+            <a
               href="/quien-declara-renta-colombia"
               className="font-medium text-brand-700 hover:underline"
             >
               Quién declara renta
             </a>
             {' · '}
-            <a
-              href="/herramientas/digito-verificacion-nit"
-              className="font-medium text-brand-700 hover:underline"
-            >
-              Cómo calcular el DV del NIT (RUT)
+            <a href="/descargas" className="font-medium text-brand-700 hover:underline">
+              Descargas Excel
             </a>
             {' · '}
             <a href="/herramientas" className="font-medium text-brand-700 hover:underline">

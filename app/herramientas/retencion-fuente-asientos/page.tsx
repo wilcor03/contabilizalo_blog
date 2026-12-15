@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import RetencionAsientosApp from '@/components/RetencionAsientosApp';
 import { adsenseSlots } from '@/lib/adsenseSlots';
@@ -177,7 +177,7 @@ export default function RetencionFuenteAsientosPage() {
 
           {slotMid ? (
             <div className="mt-8">
-              <AdSenseBanner adSlot={slotMid} />
+              <AdSenseInArticle adSlot={slotMid} />
             </div>
           ) : null}
 

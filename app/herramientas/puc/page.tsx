@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import PucOnlineApp from '@/components/PucOnlineApp';
 import { adsenseSlots } from '@/lib/adsenseSlots';
@@ -191,7 +191,7 @@ export default function PucOnlinePage() {
 
           {slotMid ? (
             <div className="mt-8">
-              <AdSenseBanner adSlot={slotMid} />
+              <AdSenseInArticle adSlot={slotMid} />
             </div>
           ) : null}
 

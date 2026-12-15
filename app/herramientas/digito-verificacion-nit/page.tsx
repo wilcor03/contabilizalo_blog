@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AdSenseBanner } from '@/components/AdSense';
+import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NitDvCalculator from '@/components/NitDvCalculator';
 import { adsenseSlots } from '@/lib/adsenseSlots';
@@ -168,7 +168,7 @@ export default function DigitoVerificacionNitPage() {
 
           {slotMid ? (
             <div className="mt-8">
-              <AdSenseBanner adSlot={slotMid} />
+              <AdSenseInArticle adSlot={slotMid} />
             </div>
           ) : null}
 

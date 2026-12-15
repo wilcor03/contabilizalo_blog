@@ -5,7 +5,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const PAGE_TITLE = 'Consultas e información útil';
 const PAGE_DESCRIPTION =
-  'TRM Colombia hoy, salario mínimo 2026, quién declara renta 2026/2027 y tabla de retención. Consultas rápidas Contabilizalo para pyme y contadores.';
+  'TRM Colombia hoy, valor UVT 2026/2027, salario mínimo, quién declara renta y tabla de retención. Consultas rápidas Contabilizalo.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
     'trm colombia hoy',
     'trm hoy',
     'salario mínimo 2026',
+    'valor uvt 2026',
+    'uvt 2027',
     'quién declara renta',
     'tabla retención fuente',
   ],
@@ -49,8 +51,8 @@ export default function ConsultasPage() {
         <p className="eyebrow">Información útil</p>
         <h1 className="page-title mt-4">Consultas rápidas</h1>
         <p className="page-lead mx-auto">
-          Indicadores y guías de bolsillo: dólar oficial, salario mínimo, declaración de renta y
-          retención en la fuente. Las calculadoras interactivas están en{' '}
+          Indicadores y guías de bolsillo: dólar oficial, valor UVT, salario mínimo, declaración de
+          renta y retención en la fuente. Las calculadoras interactivas están en{' '}
           <a href="/herramientas" className="font-medium text-brand-700 hover:underline">
             Herramientas
           </a>

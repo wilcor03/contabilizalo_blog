@@ -26,6 +26,13 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     badge: '2026',
   },
   {
+    href: '/valor-uvt-colombia',
+    title: 'Valor UVT 2026 Colombia',
+    description:
+      'UVT oficial $52.374 (Res. DIAN), proyecto 2027, sanción mínima 10 UVT y convertidor.',
+    badge: 'UVT',
+  },
+  {
     href: '/quien-declara-renta-colombia',
     title: 'Quién declara renta 2026 / 2027',
     description:

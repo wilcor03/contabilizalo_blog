@@ -60,6 +60,82 @@ export function copToUvt(cop: number, uvtValue: number): number {
   return cop / uvtValue;
 }
 
+/**
+ * Aproximación de valores en pesos según art. 868 del Estatuto Tributario
+ * (cuando se expresan cifras en UVT y se llevan a COP).
+ * - Hasta $100: al peso más cercano
+ * - Hasta $10.000: al múltiplo de $100 más cercano
+ * - Más de $10.000: al múltiplo de $1.000 más cercano
+ */
+export function roundEt868(amountCop: number): number {
+  if (!Number.isFinite(amountCop) || amountCop < 0) return 0;
+  if (amountCop <= 100) return Math.round(amountCop);
+  if (amountCop <= 10_000) return Math.round(amountCop / 100) * 100;
+  return Math.round(amountCop / 1_000) * 1_000;
+}
+
+/** UVT × valor anual, luego aproximación art. 868. */
+export function uvtToCopRounded(uvt: number, uvtValue: number): number {
+  return roundEt868(uvtToCop(uvt, uvtValue));
+}
+
+export interface UvtEquivalenceRow {
+  id: string;
+  label: string;
+  uvt: number;
+  pesos: number;
+  note?: string;
+  href?: string;
+}
+
+/** Equivalencias frecuentes para landings SEO (usar UVT del año vigente). */
+export function uvtEquivalences2026(uvtValue: number): UvtEquivalenceRow[] {
+  const rows: Omit<UvtEquivalenceRow, 'pesos'>[] = [
+    {
+      id: 'sancion-10',
+      label: 'Sanción mínima',
+      uvt: 10,
+      note: 'Referencia frecuente (art. 639 ET); confirma el caso concreto.',
+    },
+    {
+      id: 'rete-serv-4',
+      label: 'Base mínima retención en servicios',
+      uvt: 4,
+      note: 'Umbral orientativo en UVT para practicar retención en varios servicios.',
+    },
+    {
+      id: 'rete-comp-27',
+      label: 'Base mínima retención en compras',
+      uvt: 27,
+      note: 'Umbral orientativo en UVT para compras de bienes.',
+    },
+    {
+      id: 'renta-1400',
+      label: 'Tope ingresos / compras declarar renta (PN)',
+      uvt: 1_400,
+      note: 'Año gravable según calendario DIAN; ver guía de quién declara.',
+      href: '/quien-declara-renta-colombia',
+    },
+    {
+      id: 'iva-3500',
+      label: 'Tope ingresos no responsable de IVA (referencia)',
+      uvt: 3_500,
+      note: 'Referencia habitual en UVT; verifica el régimen y el año gravable que te aplique.',
+    },
+    {
+      id: 'renta-4500',
+      label: 'Tope patrimonio bruto declarar renta (PN)',
+      uvt: 4_500,
+      note: 'Patrimonio bruto a 31 de diciembre del año gravable.',
+      href: '/quien-declara-renta-colombia',
+    },
+  ];
+  return rows.map((r) => ({
+    ...r,
+    pesos: uvtToCopRounded(r.uvt, uvtValue),
+  }));
+}
+
 /** Parseo amigable es-CO (miles con punto, decimal con coma). */
 export function parseUvtAmount(raw: string): number | null {
   let s = raw.trim().replace(/\s/g, '');
