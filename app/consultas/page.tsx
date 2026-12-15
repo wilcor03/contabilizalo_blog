@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { INFORMACION_UTIL_CATEGORY_SLUG } from '@/lib/consultasNav';
 import { POCKET_TOOLS } from '@/lib/pocketTools';
 import { getSiteUrl } from '@/lib/siteUrl';
 
@@ -80,16 +79,13 @@ export default function ConsultasPage() {
       </ul>
 
       <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-slate-500">
-        Categoría{' '}
-        <a
-          href={`/categoria/${INFORMACION_UTIL_CATEGORY_SLUG}`}
-          className="font-medium text-brand-700 hover:underline"
-        >
-          Información útil
+        También en{' '}
+        <a href="/descargas" className="font-medium text-brand-700 hover:underline">
+          descargas
         </a>
         {' · '}
-        <a href="/descargas" className="font-medium text-brand-700 hover:underline">
-          Repositorio de descargas
+        <a href="/herramientas" className="font-medium text-brand-700 hover:underline">
+          herramientas
         </a>
       </p>
     </div>

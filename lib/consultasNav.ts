@@ -49,8 +49,8 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
     description: 'Descarga Excel actualizada (UVT y tarifas).',
   },
   {
-    href: `/categoria/${INFORMACION_UTIL_CATEGORY_SLUG}`,
-    title: 'Más información útil',
-    description: 'Artículos de la categoría.',
+    href: '/valor-uvt-colombia',
+    title: 'Valor UVT Colombia',
+    description: 'UVT 2026 oficial y proyecto 2027.',
   },
 ] as const;

@@ -108,6 +108,12 @@ const nextConfig = {
         destination: '/categoria/:slug',
         permanent: true,
       },
+      // Categoría en JSON local; en Sanity prod aún no existe → hub /consultas
+      {
+        source: '/categoria/informacion-util',
+        destination: '/consultas',
+        permanent: true,
+      },
       // URLs antiguas en descripciones de YouTube / Excel → landing ADMIX
       {
         source: '/descarga-gratis-plantilla-excel-avanzada-control-inventario',
