@@ -1,28 +1,18 @@
 #!/usr/bin/env python3
 """
-Tarjetas SMMLV 2027 estilo medios CO (La República / Caracol / Portafolio):
-gancho + cifra gigante + % + deltas en pesos + auxilio + total.
-Render PIL (no generativa).
+Pieza IG SMMLV 2027: foto stock (Pexels) + overlay de valor + CTA al blog.
+Fuente foto: Andrea Piacquadio / Pexels (uso libre).
 """
 from __future__ import annotations
 
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "public" / "images" / "consultas"
-
-INK = (20, 28, 36)
-MUTED = (100, 112, 124)
-TEAL = (0, 128, 128)
-TEAL_DARK = (10, 70, 78)
-GREEN = (16, 128, 72)
-AMBER_BG = (255, 243, 220)
-AMBER = (150, 88, 16)
-WHITE = (255, 255, 255)
-BG = (248, 249, 251)
-LINE = (226, 232, 236)
+STOCK = ROOT / "tmp" / "stock" / "pexels-surprise-phone.jpg"
+CREDIT = "Foto: Andrea Piacquadio / Pexels"
 
 
 def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -36,103 +26,142 @@ def font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.Im
     return ImageFont.load_default()
 
 
-def rr(draw: ImageDraw.ImageDraw, box, fill, radius: int = 22) -> None:
-    draw.rounded_rectangle(box, radius=radius, fill=fill)
+def cover_crop(src: Image.Image, w: int, h: int, focus=(0.55, 0.35)) -> Image.Image:
+    sw, sh = src.size
+    scale = max(w / sw, h / sh)
+    nw, nh = int(sw * scale), int(sh * scale)
+    img = src.resize((nw, nh), Image.Resampling.LANCZOS)
+    left = int((nw - w) * focus[0])
+    top = int((nh - h) * focus[1])
+    left = max(0, min(left, nw - w))
+    top = max(0, min(top, nh - h))
+    return img.crop((left, top, left + w, top + h))
 
 
-def row(draw: ImageDraw.ImageDraw, y: int, label: str, value: str, sub: str = "") -> int:
-    draw.text((88, y), label, font=font(28), fill=MUTED)
-    draw.text((88, y + 40), value, font=font(44, bold=True), fill=INK)
-    if sub:
-        draw.text((88, y + 98), sub, font=font(26), fill=GREEN)
-        return y + 150
-    return y + 120
+def gradient_overlay(size: tuple[int, int], top_alpha: int = 40, bottom_alpha: int = 220) -> Image.Image:
+    w, h = size
+    overlay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = overlay.load()
+    for y in range(h):
+        t = y / (h - 1)
+        # curva: más oscuro abajo para leer texto
+        a = int(top_alpha + (bottom_alpha - top_alpha) * (t**1.35))
+        for x in range(w):
+            px[x, y] = (8, 28, 36, a)
+    return overlay
+
+
+def pill(draw: ImageDraw.ImageDraw, xy, text: str, fill, fg, fnt) -> None:
+    x1, y1, x2, y2 = xy
+    draw.rounded_rectangle(xy, radius=22, fill=fill)
+    bbox = draw.textbbox((0, 0), text, font=fnt)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    tx = x1 + (x2 - x1 - tw) // 2
+    ty = y1 + (y2 - y1 - th) // 2 - 2
+    draw.text((tx, ty), text, font=fnt, fill=fg)
 
 
 def build_feed() -> Path:
     w = h = 1080
-    img = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(img)
+    base = cover_crop(Image.open(STOCK).convert("RGB"), w, h, focus=(0.48, 0.28))
+    base = ImageEnhance.Contrast(base).enhance(1.08)
+    base = ImageEnhance.Color(base).enhance(1.05)
+    canvas = base.convert("RGBA")
+    canvas = Image.alpha_composite(canvas, gradient_overlay((w, h), 20, 235))
 
-    # Barra tipo “breaking” de medios
-    d.rectangle((0, 0, w, 92), fill=TEAL_DARK)
-    d.text((40, 28), "YA HAY ACUERDO  ·  SALARIO MÍNIMO 2027", font=font(28, bold=True), fill=WHITE)
+    # panel inferior translúcido
+    panel = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(panel)
+    pd.rounded_rectangle((36, 520, 1044, 1044), radius=36, fill=(255, 255, 255, 235))
+    canvas = Image.alpha_composite(canvas, panel)
+    d = ImageDraw.Draw(canvas)
 
-    d.text((40, 120), "Contabilizalo.com", font=font(28), fill=TEAL)
-    d.text((40, 168), "Así quedó el mínimo", font=font(52, bold=True), fill=INK)
-    d.text((40, 235), "Cifras del anuncio de concertación · 15 dic 2026", font=font(26), fill=MUTED)
+    d.text((64, 64), "Contabilizalo.com", font=font(30, bold=True), fill=(255, 255, 255))
+    pill(d, (64, 120, 430, 178), "YA HAY CIFRA 2027", (0, 145, 140), (255, 255, 255), font(24, bold=True))
 
-    # Bloque cifra principal (estilo portada económica)
-    rr(d, (40, 300, 1040, 560), WHITE, 28)
-    d.rectangle((40, 300, 56, 560), fill=TEAL)
-    d.text((88, 330), "SMMLV 2027", font=font(28), fill=MUTED)
-    d.text((88, 380), "$1.927.746", font=font(86, bold=True), fill=INK)
-    rr(d, (88, 490, 320, 540), (220, 245, 232), 18)
-    d.text((112, 500), "+10,1%", font=font(30, bold=True), fill=GREEN)
-    d.text((350, 502), "+$176.841 vs 2026", font=font(28), fill=MUTED)
+    d.text((64, 560), "¿Ya viste cuánto", font=font(48, bold=True), fill=(18, 28, 36))
+    d.text((64, 620), "quedó el mínimo?", font=font(48, bold=True), fill=(18, 28, 36))
 
-    # Filas tipo ficha de medios
-    rr(d, (40, 590, 1040, 900), WHITE, 28)
-    y = 620
-    y = row(d, y, "Auxilio de transporte", "$294.254", "+18,13%  ·  +$45.159")
-    d.line((88, y - 12, 992, y - 12), fill=LINE, width=2)
-    y = row(d, y, "Mínimo + auxilio (si aplica)", "$2.222.000", "+$222.000 vs paquete 2026")
+    d.text((64, 700), "$1.927.746", font=font(78, bold=True), fill=(10, 70, 78))
+    pill(d, (64, 795, 250, 845), "+10,1%", (220, 245, 232), (16, 120, 70), font(28, bold=True))
+    d.text((270, 802), "+$176.841 al mes", font=font(28), fill=(90, 105, 120))
 
-    rr(d, (40, 930, 1040, 1025), AMBER_BG, 22)
-    d.text((70, 962), "Pendiente decreto en Diario Oficial  ·  vigencia anunciada 1 ene 2027", font=font(24, bold=True), fill=AMBER)
+    d.text((64, 875), "Auxilio $294.254  ·  Con auxilio $2.222.000", font=font(28), fill=(40, 55, 65))
+    d.text((64, 925), "Anuncio de concertación · falta el decreto", font=font(24), fill=(150, 90, 20))
+
+    # CTA
+    pd2 = ImageDraw.Draw(canvas)
+    pd2.rounded_rectangle((64, 970, 620, 1030), radius=20, fill=(10, 70, 78))
+    d.text((96, 984), "Entra al blog y mira las cuentas →", font=font(26, bold=True), fill=(255, 255, 255))
+    d.text((640, 992), "salario-minimo-2027", font=font(22), fill=(10, 70, 78))
 
     out = OUT / "ig-smmlv-2027-feed.jpg"
-    img.save(out, "JPEG", quality=93, optimize=True)
+    canvas.convert("RGB").save(out, "JPEG", quality=92, optimize=True)
     return out
 
 
 def build_story() -> Path:
     w, h = 1080, 1920
-    img = Image.new("RGB", (w, h), BG)
-    d = ImageDraw.Draw(img)
+    base = cover_crop(Image.open(STOCK).convert("RGB"), w, int(h * 0.62), focus=(0.5, 0.25))
+    # extender abajo con blur del mismo crop
+    bottom = base.resize((w, h - base.height), Image.Resampling.LANCZOS).filter(ImageFilter.GaussianBlur(28))
+    bottom = ImageEnhance.Brightness(bottom).enhance(0.35)
+    canvas = Image.new("RGB", (w, h))
+    canvas.paste(base, (0, 0))
+    canvas.paste(bottom, (0, base.height))
+    rgba = canvas.convert("RGBA")
+    # oscurecer zona inferior
+    shade = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    sp = shade.load()
+    start = int(h * 0.45)
+    for y in range(start, h):
+        t = (y - start) / (h - start)
+        a = int(30 + 200 * t)
+        for x in range(w):
+            sp[x, y] = (8, 28, 36, a)
+    rgba = Image.alpha_composite(rgba, shade)
+    d = ImageDraw.Draw(rgba)
 
-    d.rectangle((0, 0, w, 110), fill=TEAL_DARK)
-    d.text((48, 38), "ATENCIÓN  ·  COLOMBIA", font=font(32, bold=True), fill=WHITE)
+    d.text((56, 70), "Contabilizalo.com", font=font(34, bold=True), fill=(255, 255, 255))
+    pill(d, (56, 130, 460, 190), "SORPRESA LABORAL", (255, 200, 60), (30, 30, 30), font(26, bold=True))
 
-    d.text((48, 160), "Contabilizalo.com", font=font(32), fill=TEAL)
-    d.text((48, 230), "Salario mínimo", font=font(58, bold=True), fill=INK)
-    d.text((48, 310), "2027: ya hay cifra", font=font(58, bold=True), fill=INK)
+    # tarjeta blanca inferior
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((40, 980, 1040, 1780), radius=40, fill=(255, 255, 255, 245))
+    rgba = Image.alpha_composite(rgba, card)
+    d = ImageDraw.Draw(rgba)
 
-    rr(d, (48, 440, 1032, 860), WHITE, 32)
-    d.rectangle((48, 440, 68, 860), fill=TEAL)
-    d.text((100, 490), "SMMLV", font=font(32), fill=MUTED)
-    d.text((100, 550), "$1.927.746", font=font(84, bold=True), fill=INK)
-    rr(d, (100, 670, 340, 730), (220, 245, 232), 18)
-    d.text((124, 682), "+10,1%", font=font(34, bold=True), fill=GREEN)
-    d.text((100, 760), "Son +$176.841 al mes vs 2026", font=font(32), fill=MUTED)
+    d.text((80, 1030), "El mínimo 2027", font=font(42, bold=True), fill=(18, 28, 36))
+    d.text((80, 1090), "ya tiene cifra", font=font(42, bold=True), fill=(18, 28, 36))
+    d.text((80, 1180), "$1.927.746", font=font(84, bold=True), fill=(10, 70, 78))
+    pill(d, (80, 1290, 280, 1345), "+10,1%", (220, 245, 232), (16, 120, 70), font(30, bold=True))
+    d.text((300, 1300), "+$176.841 vs 2026", font=font(30), fill=(90, 105, 120))
 
-    rr(d, (48, 900, 1032, 1280), WHITE, 32)
-    d.text((100, 950), "Auxilio de transporte", font=font(30), fill=MUTED)
-    d.text((100, 1010), "$294.254", font=font(64, bold=True), fill=INK)
-    d.text((100, 1100), "+18,13%  ·  +$45.159", font=font(30), fill=GREEN)
-    d.line((100, 1160, 980, 1160), fill=LINE, width=2)
-    d.text((100, 1190), "Con auxilio: $2.222.000", font=font(36, bold=True), fill=INK)
+    d.text((80, 1400), "Auxilio de transporte: $294.254", font=font(32), fill=(40, 55, 65))
+    d.text((80, 1460), "Si te aplica: $2.222.000 al mes", font=font(32, bold=True), fill=(18, 28, 36))
+    d.text((80, 1540), "Ojo: aún falta el decreto oficial.", font=font(28), fill=(150, 90, 20))
 
-    rr(d, (48, 1340, 1032, 1560), AMBER_BG, 28)
-    d.text((100, 1400), "Lo que casi nadie aclara", font=font(32, bold=True), fill=AMBER)
-    d.text((100, 1460), "Es anuncio de concertación.", font=font(34), fill=INK)
-    d.text((100, 1515), "Falta el decreto oficial.", font=font(34), fill=INK)
-
-    d.text((48, 1660), "Vigencia anunciada: 1 ene 2027", font=font(34, bold=True), fill=TEAL_DARK)
-    d.text((48, 1740), "Cuentas y salvedades en el link del post", font=font(28), fill=MUTED)
-    d.text((48, 1805), "contabilizalo.com/salario-minimo-2027", font=font(28), fill=MUTED)
+    cd2 = ImageDraw.Draw(rgba)
+    cd2.rounded_rectangle((80, 1620, 1000, 1710), radius=24, fill=(10, 70, 78))
+    d.text((120, 1645), "Lee el desglose en el blog →", font=font(34, bold=True), fill=(255, 255, 255))
+    d.text((80, 1735), "contabilizalo.com/salario-minimo-2027", font=font(26), fill=(10, 70, 78))
+    d.text((80, 1840), CREDIT, font=font(20), fill=(180, 190, 200))
 
     out = OUT / "ig-smmlv-2027-story.jpg"
-    img.save(out, "JPEG", quality=93, optimize=True)
+    rgba.convert("RGB").save(out, "JPEG", quality=92, optimize=True)
     return out
 
 
 def main() -> None:
+    if not STOCK.is_file():
+        raise SystemExit(f"Falta stock: {STOCK}")
     OUT.mkdir(parents=True, exist_ok=True)
     feed = build_feed()
     story = build_story()
-    print(f"OK {feed.name} {feed.stat().st_size}")
-    print(f"OK {story.name} {story.stat().st_size}")
+    print(f"OK {feed} ({feed.stat().st_size})")
+    print(f"OK {story} ({story.stat().st_size})")
+    print(CREDIT)
 
 
 if __name__ == "__main__":
