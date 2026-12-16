@@ -34,7 +34,7 @@ export interface ProvisionRate {
 }
 
 /** Revisión documental de estas cifras. */
-export const LABOR_REVIEWED_AT = '2026-12-15';
+export const LABOR_REVIEWED_AT = '2026-12-16';
 
 /** SMMLV y auxilio 2025 (referencia comparativa). */
 export const SMMLV_2025 = 1_423_500;
@@ -46,7 +46,10 @@ export const AUXILIO_2026 = 249_095;
 
 /**
  * SMMLV 2027 — acuerdo de concertación anunciado el 15-dic-2026
- * (Ministra del Trabajo Natalia López Fuentes). Pendiente decreto en Diario Oficial.
+ * (Ministra del Trabajo Natalia López Fuentes).
+ *
+ * Flip interno (ops): `SMMLV_2027_STATUS` → `'vigente'` + `SMMLV_2027_DECREE`.
+ * Ver `doc/ops/pendiente-decreto-uvt-smmlv-2027.md`. No exponer esto en copy público.
  */
 export const SMMLV_2027 = 1_927_746;
 export const AUXILIO_2027 = 294_254;
@@ -56,18 +59,99 @@ export const AUXILIO_2027_PCT = 0.1813;
 /** SMMLV + auxilio cuando el trabajador tiene derecho al auxilio. */
 export const SMMLV_2027_CON_AUXILIO = SMMLV_2027 + AUXILIO_2027;
 
+export const SMMLV_2027_STATUS: IndicatorStatus = 'anunciado';
+export const SMMLV_2027_ANNOUNCED_AT = '2026-12-15';
+/** null mientras no haya decreto en Diario Oficial. */
+export const SMMLV_2027_DECREE: string | null = null;
+export const SMMLV_2027_SOURCE =
+  'Anuncio MinTrabajo / mesa de concertación (15-dic-2026)';
+
 /** UVT 2026 vigente (Res. DIAN 000238/2025). */
 export const UVT_2026 = 52_374;
 
 /**
  * UVT 2027 — proyecto DIAN 25-nov-2026 ($55.673, IPC clase media +6,30%).
- * Consulta pública cerró 4-dic-2026. Al 15-dic-2026 NO hay resolución definitiva
+ * Consulta pública cerró 4-dic-2026. Al 16-dic-2026 NO hay resolución definitiva
  * en Diario Oficial (DIAN aún debe expedirla antes del 1-ene-2027).
+ *
+ * Flip: `UVT_2027_STATUS` → `'vigente'` + `UVT_2027_RESOLUTION` con el número.
  */
 export const UVT_2027_PROYECTADA = 55_673;
 export const UVT_2027_STATUS: IndicatorStatus = 'proyectado';
+export const UVT_2027_RESOLUTION: string | null = null;
 export const UVT_2027_SOURCE =
-  'Proyecto resolución DIAN 25-nov-2026 — no definitiva al 2026-12-15';
+  'Proyecto resolución DIAN 25-nov-2026 — no definitiva al 2026-12-16';
+
+/** Landings que reaccionan al flip de decreto SMMLV/auxilio 2027. */
+export const LANDINGS_FLIP_ON_SMMLV_DECREE = [
+  '/salario-minimo-2027',
+  '/auxilio-transporte-2027',
+  '/salario-minimo-2027-neto',
+  '/costo-empleado-salario-minimo-2027',
+  '/salario-minimo-colombia',
+] as const;
+
+/** Landings que reaccionan al flip de resolución UVT 2027. */
+export const LANDINGS_FLIP_ON_UVT_RESOLUTION = [
+  '/valor-uvt-colombia',
+  '/herramientas/convertidor-uvt',
+  '/herramientas/sancion-minima-uvt',
+] as const;
+
+/** Temporada dic–feb con cifras 2026 vigentes (no esperan decreto 2027). */
+export const LANDINGS_SEASON_2026_VIGENTE = [
+  '/prima-servicios-diciembre-2026',
+  '/intereses-cesantias-2027',
+  '/cesantias-2026-consignacion',
+] as const;
+
+export function isSmmlv2027Vigente(): boolean {
+  return SMMLV_2027_STATUS === 'vigente';
+}
+
+export function isUvt2027Vigente(): boolean {
+  return UVT_2027_STATUS === 'vigente';
+}
+
+/** Eyebrow corto para landings SMMLV/auxilio/costo/neto 2027. */
+export function smmlv2027Eyebrow(): string {
+  if (isSmmlv2027Vigente()) {
+    return SMMLV_2027_DECREE
+      ? `Vigente · ${SMMLV_2027_DECREE}`
+      : 'Vigente · 1 ene 2027';
+  }
+  const day = SMMLV_2027_ANNOUNCED_AT.slice(8, 10);
+  const month = Number(SMMLV_2027_ANNOUNCED_AT.slice(5, 7));
+  const months = [
+    'ene',
+    'feb',
+    'mar',
+    'abr',
+    'may',
+    'jun',
+    'jul',
+    'ago',
+    'sep',
+    'oct',
+    'nov',
+    'dic',
+  ];
+  return `Anuncio · ${Number(day)} ${months[month - 1]} ${SMMLV_2027_ANNOUNCED_AT.slice(0, 4)}`;
+}
+
+/** Etiqueta de columna/tabla (“anunciado” vs “vigente”). */
+export function smmlv2027ColumnLabel(): string {
+  return isSmmlv2027Vigente() ? '2027' : '2027*';
+}
+
+export function smmlv2027DisclaimerShort(): string {
+  if (isSmmlv2027Vigente()) {
+    return SMMLV_2027_DECREE
+      ? `Vigente según ${SMMLV_2027_DECREE}. Revisión Contabilizalo: ${LABOR_REVIEWED_AT}.`
+      : `Vigente desde 1 ene 2027. Revisión Contabilizalo: ${LABOR_REVIEWED_AT}.`;
+  }
+  return `*Anuncio de concertación (${SMMLV_2027_ANNOUNCED_AT}); pendiente decreto en Diario Oficial. Revisión ${LABOR_REVIEWED_AT}.`;
+}
 
 export function formatPesos(n: number): string {
   return new Intl.NumberFormat('es-CO', {
@@ -134,9 +218,13 @@ export function moneyIndicators(): MoneyIndicator[] {
       year: 2027,
       amount: SMMLV_2027,
       unit: 'COP',
-      status: 'anunciado',
-      note: `+${(SMMLV_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })}% vs. 2026. Acuerdo de concertación 15-dic-2026; pendiente decreto en Diario Oficial (vigencia 1-ene-2027).`,
-      source: 'Anuncio MinTrabajo / mesa de concertación (15-dic-2026)',
+      status: SMMLV_2027_STATUS,
+      note: isSmmlv2027Vigente()
+        ? `+${(SMMLV_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })}% vs. 2026. Vigencia 1-ene-2027.`
+        : `+${(SMMLV_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })}% vs. 2026. Acuerdo de concertación ${SMMLV_2027_ANNOUNCED_AT}; pendiente decreto en Diario Oficial (vigencia 1-ene-2027).`,
+      source: SMMLV_2027_DECREE
+        ? `${SMMLV_2027_DECREE} · ${SMMLV_2027_SOURCE}`
+        : SMMLV_2027_SOURCE,
     },
     {
       id: 'auxilio-2027',
@@ -144,9 +232,13 @@ export function moneyIndicators(): MoneyIndicator[] {
       year: 2027,
       amount: AUXILIO_2027,
       unit: 'COP',
-      status: 'anunciado',
-      note: `+${(AUXILIO_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 2 })}%. Mismo aviso de concertación; formalización por decreto pendiente.`,
-      source: 'Anuncio MinTrabajo / mesa de concertación (15-dic-2026)',
+      status: SMMLV_2027_STATUS,
+      note: isSmmlv2027Vigente()
+        ? `+${(AUXILIO_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 2 })}%. Mismo decreto/acto del SMMLV.`
+        : `+${(AUXILIO_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 2 })}%. Mismo aviso de concertación; formalización por decreto pendiente.`,
+      source: SMMLV_2027_DECREE
+        ? `${SMMLV_2027_DECREE} · ${SMMLV_2027_SOURCE}`
+        : SMMLV_2027_SOURCE,
     },
     {
       id: 'uvt-2026',
@@ -164,7 +256,7 @@ export function moneyIndicators(): MoneyIndicator[] {
       amount: UVT_2027_PROYECTADA,
       unit: 'UVT',
       status: UVT_2027_STATUS,
-      note: 'Proyecto DIAN 25-nov-2026; comentarios cerraron 4-dic. Sin resolución definitiva al 15-dic-2026. No uses en declaraciones.',
+      note: 'Proyecto DIAN 25-nov-2026; comentarios cerraron 4-dic. Sin resolución definitiva al 16-dic-2026. No uses en declaraciones.',
       source: UVT_2027_SOURCE,
     },
   ];
@@ -294,4 +386,63 @@ export function derived2027() {
     pctSmmlv: SMMLV_2027_PCT,
     pctAuxilio: AUXILIO_2027_PCT,
   };
+}
+
+/** ARL clase I (referencia pyme de bajo riesgo; el % real depende de la actividad). */
+export const ARL_RIESGO_I = 0.00522;
+
+/**
+ * Costo simplificado de un empleado al SMMLV + auxilio (pyme con exoneración 114-1).
+ * IBC = SMMLV (el auxilio no integra IBC en esta simplificación).
+ * Provisiones: base con auxilio para prima/cesantías; vacaciones sin auxilio.
+ */
+export function minWageEmployerCost(year: 2026 | 2027) {
+  const smmlv = year === 2027 ? SMMLV_2027 : SMMLV_2026;
+  const auxilio = year === 2027 ? AUXILIO_2027 : AUXILIO_2026;
+  const ibc = smmlv;
+  const basePrestaciones = smmlv + auxilio;
+  const saludTrab = Math.round(ibc * 0.04);
+  const pensionTrab = Math.round(ibc * 0.04);
+  const descTrabajador = saludTrab + pensionTrab;
+  const neto = basePrestaciones - descTrabajador;
+  const pensionEmp = Math.round(ibc * 0.12);
+  const caja = Math.round(ibc * 0.04);
+  const arl = Math.round(ibc * ARL_RIESGO_I);
+  const cesantiasMes = Math.round(basePrestaciones / 12);
+  const interesesMes = Math.round(basePrestaciones * 0.01);
+  const primaMes = Math.round(basePrestaciones / 12);
+  const vacacionesMes = Math.round((smmlv * 0.5) / 12);
+  const aportesEmpMes = pensionEmp + caja + arl;
+  const provisionesMes = cesantiasMes + interesesMes + primaMes + vacacionesMes;
+  const costoMes =
+    basePrestaciones + aportesEmpMes + provisionesMes;
+  return {
+    year,
+    smmlv,
+    auxilio,
+    ibc,
+    basePrestaciones,
+    saludTrab,
+    pensionTrab,
+    descTrabajador,
+    neto,
+    pensionEmp,
+    caja,
+    arl,
+    cesantiasMes,
+    interesesMes,
+    primaMes,
+    vacacionesMes,
+    aportesEmpMes,
+    provisionesMes,
+    costoMes,
+    cesantiasAnual: basePrestaciones,
+    interesesAnual: Math.round(basePrestaciones * 0.12),
+    primaSemestreCompleto: Math.round(basePrestaciones / 2),
+  };
+}
+
+/** Prima de servicios: base × días / 360 (convención laboral habitual). */
+export function calcularPrima(base: number, diasComputables: number): number {
+  return Math.round((base * diasComputables) / 360);
 }

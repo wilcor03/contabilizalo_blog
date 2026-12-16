@@ -33,12 +33,21 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     ready: true,
   },
   {
+    id: 'calculadora-prima-servicios',
+    href: '/herramientas/calculadora-prima-servicios',
+    title: 'Calculadora de prima de servicios',
+    description:
+      'Estima tu prima en 3 pasos (salario, auxilio, días). Plazos junio y diciembre.',
+    badge: 'Nuevo',
+    ready: true,
+  },
+  {
     id: 'sancion-minima-uvt',
     href: '/herramientas/sancion-minima-uvt',
     title: 'Sanción mínima UVT → pesos',
     description:
       'Calcula 10 UVT u otro monto en pesos con aproximación art. 868. Interactivo.',
-    badge: 'Nuevo',
+    badge: 'UVT',
     ready: true,
   },
   {

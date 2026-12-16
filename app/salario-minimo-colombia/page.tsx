@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
+import NormativeStatusBanner from '@/components/NormativeStatusBanner';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -17,6 +18,7 @@ import {
   derived2027,
   formatPesos,
   formatPct,
+  isSmmlv2027Vigente,
   moneyIndicators,
   provisionRates,
   socialSecurityRates,
@@ -25,7 +27,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 /** Hub evergreen: query «cuánto es el salario mínimo en Colombia» + año vigente. */
 const PAGE_TITLE = 'Salario mínimo Colombia 2026: valor, auxilio y aportes';
-const PAGE_DESCRIPTION = `SMMLV 2026: ${formatPesos(SMMLV_2026)}. Auxilio ${formatPesos(AUXILIO_2026)}. 2027 anunciado: ${formatPesos(SMMLV_2027)} (+${(SMMLV_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })}%). Salud, pensión y provisiones.`;
+const PAGE_DESCRIPTION = `SMMLV 2026: ${formatPesos(SMMLV_2026)}. Auxilio ${formatPesos(AUXILIO_2026)}. 2027 ${isSmmlv2027Vigente() ? 'vigente' : 'anunciado'}: ${formatPesos(SMMLV_2027)} (+${(SMMLV_2027_PCT * 100).toLocaleString('es-CO', { maximumFractionDigits: 1 })}%). Salud, pensión y provisiones.`;
 const OG_TITLE = PAGE_TITLE;
 const OG_IMAGE = '/images/consultas/salario-minimo-2027-hero.jpg';
 
@@ -161,21 +163,30 @@ export default function SalarioMinimoColombiaPage() {
               </a>{' '}
               · Con auxilio {formatPesos(SMMLV_2027_CON_AUXILIO)}
             </p>
+            <div className="mt-4">
+              <NormativeStatusBanner />
+            </div>
             <p className="mt-3 text-sm text-slate-600">
-              Acuerdo de concertación anunciado por MinTrabajo. Aún{' '}
-              <strong>pendiente el decreto</strong> en Diario Oficial. Detalle en{' '}
+              Detalle en{' '}
               <a
                 href="/salario-minimo-2027"
                 className="font-medium text-brand-700 underline-offset-2 hover:underline"
               >
                 cuánto es el salario mínimo 2027
-              </a>{' '}
-              y{' '}
+              </a>
+              {' · '}
               <a
                 href="/auxilio-transporte-2027"
                 className="font-medium text-brand-700 underline-offset-2 hover:underline"
               >
-                auxilio de transporte 2027
+                auxilio 2027
+              </a>
+              {' · '}
+              <a
+                href="/costo-empleado-salario-minimo-2027"
+                className="font-medium text-brand-700 underline-offset-2 hover:underline"
+              >
+                costo empleador
               </a>
               .
             </p>

@@ -5,22 +5,27 @@ import {
   AdSenseMultiplex,
 } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
+import NormativeStatusBanner from '@/components/NormativeStatusBanner';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import { uvtEquivalences2026, uvtToCopRounded } from '@/lib/herramientas/uvt';
 import {
+  LABOR_REVIEWED_AT,
   UVT_2026,
   UVT_2027_PROYECTADA,
+  UVT_2027_RESOLUTION,
   formatPesos,
+  isUvt2027Vigente,
 } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-const REVIEWED_AT = '2026-12-15';
+const REVIEWED_AT = LABOR_REVIEWED_AT;
+const uvt2027Label = isUvt2027Vigente() ? 'vigente' : 'proyecto';
 
 /** Meta alineada a consultas reales: «valor uvt 2026», «cuánto vale la uvt». */
 const PAGE_TITLE = `Valor UVT 2026 Colombia: ${formatPesos(UVT_2026)} oficial`;
-const PAGE_DESCRIPTION = `La UVT 2026 es ${formatPesos(UVT_2026)} (Res. DIAN 000238/2025). Proyecto 2027: ${formatPesos(UVT_2027_PROYECTADA)}. Tabla de equivalencias, sanción mínima 10 UVT y convertidor gratis.`;
+const PAGE_DESCRIPTION = `La UVT 2026 es ${formatPesos(UVT_2026)} (Res. DIAN 000238/2025). UVT 2027 (${uvt2027Label}): ${formatPesos(UVT_2027_PROYECTADA)}. Tabla de equivalencias, sanción mínima 10 UVT y convertidor gratis.`;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -159,7 +164,8 @@ export default function ValorUvtColombiaPage() {
           <p className="page-lead">
             <strong>Respuesta corta:</strong> la UVT oficial de 2026 es{' '}
             <strong>{formatPesos(UVT_2026)}</strong> (Resolución DIAN 000238 de 2025). Abajo está
-            el proyecto 2027, equivalencias en pesos (sanción mínima, topes de renta) y el{' '}
+            la UVT 2027 ({uvt2027Label}), equivalencias en pesos (sanción mínima, topes de renta) y
+            el{' '}
             <a
               href="/herramientas/convertidor-uvt"
               className="font-medium text-brand-700 hover:underline"
@@ -185,32 +191,71 @@ export default function ValorUvtColombiaPage() {
               </p>
             </section>
 
-            <section className="rounded-2xl border border-amber-300 bg-amber-50/60 p-6 shadow-sm sm:p-7">
-              <p className="text-sm font-semibold uppercase tracking-wide text-amber-900">
-                UVT 2027 · proyecto
+            <section
+              className={`rounded-2xl border p-6 shadow-sm sm:p-7 ${
+                isUvt2027Vigente()
+                  ? 'border-emerald-300 bg-emerald-50/60'
+                  : 'border-amber-300 bg-amber-50/60'
+              }`}
+            >
+              <p
+                className={`text-sm font-semibold uppercase tracking-wide ${
+                  isUvt2027Vigente() ? 'text-emerald-900' : 'text-amber-900'
+                }`}
+              >
+                UVT 2027 · {uvt2027Label}
               </p>
               <p className="mt-2 font-display text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
                 {formatPesos(UVT_2027_PROYECTADA)}
               </p>
-              <p className="mt-3 text-sm text-amber-950/90">
-                Proyecto DIAN del <strong>25 de noviembre de 2026</strong> (IPC +6,30%). Consulta
-                pública cerró el <strong>4 de diciembre</strong>. Al {REVIEWED_AT}{' '}
-                <strong>no hay resolución definitiva</strong>. No uses este valor en declaraciones.
+              <p
+                className={`mt-3 text-sm ${
+                  isUvt2027Vigente() ? 'text-emerald-950/90' : 'text-amber-950/90'
+                }`}
+              >
+                {isUvt2027Vigente() ? (
+                  <>
+                    {UVT_2027_RESOLUTION ? (
+                      <>
+                        <strong>{UVT_2027_RESOLUTION}</strong>.{' '}
+                      </>
+                    ) : null}
+                    Valor oficial para el año gravable 2027. Los topes de renta que se declaran en
+                    2027 (AG 2026) siguen con UVT 2026.
+                  </>
+                ) : (
+                  <>
+                    Proyecto DIAN del <strong>25 de noviembre de 2026</strong> (IPC +6,30%).
+                    Consulta pública cerró el <strong>4 de diciembre</strong>. Al {REVIEWED_AT}{' '}
+                    <strong>no hay resolución definitiva</strong>. No uses este valor en
+                    declaraciones.
+                  </>
+                )}
               </p>
             </section>
           </div>
 
+          <div className="mt-4">
+            <NormativeStatusBanner variant="uvt2027" />
+          </div>
+
           <p className="mt-4 text-xs text-slate-500">
-            Revisión Contabilizalo: {REVIEWED_AT}. Fuentes: Res. 000238/2025 y{' '}
-            <a
-              href="https://www.dian.gov.co/Prensa/Paginas/NN-Proyecto-de-Resolucion-25-11-2026.aspx"
-              className="font-medium text-brand-700 hover:underline"
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              proyecto UVT 2027 (DIAN)
-            </a>
-            . Actualizamos cifras y topes cuando salga la resolución definitiva.
+            Revisión Contabilizalo: {REVIEWED_AT}. Fuentes: Res. 000238/2025
+            {!isUvt2027Vigente() ? (
+              <>
+                {' '}
+                y{' '}
+                <a
+                  href="https://www.dian.gov.co/Prensa/Paginas/NN-Proyecto-de-Resolucion-25-11-2026.aspx"
+                  className="font-medium text-brand-700 hover:underline"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  proyecto UVT 2027 (DIAN)
+                </a>
+              </>
+            ) : null}
+            .
           </p>
 
           <p className="mt-6 flex flex-wrap gap-3">

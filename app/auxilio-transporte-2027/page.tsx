@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
+import NormativeStatusBanner from '@/components/NormativeStatusBanner';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -15,6 +16,10 @@ import {
   derived2027,
   formatPesos,
   formatPct,
+  isSmmlv2027Vigente,
+  smmlv2027ColumnLabel,
+  smmlv2027DisclaimerShort,
+  smmlv2027Eyebrow,
 } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
@@ -24,7 +29,7 @@ const pctAuxilio = (AUXILIO_2027_PCT * 100).toLocaleString('es-CO', {
 
 /** Trends: «auxilio de transporte 20XX» / «cuánto es el auxilio…». Title sin brand (layout). */
 const PAGE_TITLE = 'Cuánto es el auxilio de transporte 2027';
-const PAGE_DESCRIPTION = `Auxilio de transporte 2027: ${formatPesos(AUXILIO_2027)} (+${pctAuxilio}%). Tope 2 SMMLV. Mínimo + auxilio ${formatPesos(SMMLV_2027_CON_AUXILIO)}. Anuncio 15-dic-2026; pendiente decreto.`;
+const PAGE_DESCRIPTION = `Auxilio de transporte 2027: ${formatPesos(AUXILIO_2027)} (+${pctAuxilio}%). Tope 2 SMMLV. Mínimo + auxilio ${formatPesos(SMMLV_2027_CON_AUXILIO)}. ${isSmmlv2027Vigente() ? 'Vigente.' : 'Anuncio; pendiente decreto.'}`;
 const OG_TITLE = `${PAGE_TITLE}: ${formatPesos(AUXILIO_2027)}`;
 const OG_IMAGE = '/images/consultas/salario-minimo-2027-hero.jpg';
 
@@ -74,11 +79,13 @@ export default function AuxilioTransporte2027Page() {
   const faq = [
     {
       q: '¿Cuánto es el auxilio de transporte 2027 en Colombia?',
-      a: `Según el anuncio de concertación del 15 de diciembre de 2026, el auxilio queda en ${formatPesos(AUXILIO_2027)} (+${pctAuxilio}% frente a ${formatPesos(AUXILIO_2026)}). Falta el decreto en Diario Oficial.`,
+      a: isSmmlv2027Vigente()
+        ? `El auxilio de transporte 2027 es ${formatPesos(AUXILIO_2027)} (+${pctAuxilio}% frente a ${formatPesos(AUXILIO_2026)}).`
+        : `Según el anuncio de concertación del 15 de diciembre de 2026, el auxilio queda en ${formatPesos(AUXILIO_2027)} (+${pctAuxilio}% frente a ${formatPesos(AUXILIO_2026)}). Falta el decreto en Diario Oficial.`,
     },
     {
       q: '¿Quién tiene derecho al auxilio de transporte?',
-      a: `Regla habitual: trabajadores que devengan hasta 2 SMMLV. Con el SMMLV 2027 anunciado (${formatPesos(SMMLV_2027)}), el tope sería ${formatPesos(d.topeAuxilio)}. Confirma tu caso (teletrabajo / trabajo en casa pueden usar auxilio de conectividad con reglas propias).`,
+      a: `Regla habitual: trabajadores que devengan hasta 2 SMMLV. Con el SMMLV 2027 (${formatPesos(SMMLV_2027)}), el tope es ${formatPesos(d.topeAuxilio)}. Confirma tu caso (teletrabajo / trabajo en casa pueden usar auxilio de conectividad con reglas propias).`,
     },
     {
       q: '¿El auxilio de transporte es salario?',
@@ -145,34 +152,32 @@ export default function AuxilioTransporte2027Page() {
         </nav>
 
         <header className="mx-auto mb-8 max-w-3xl">
-          <p className="eyebrow">Anuncio · 15 dic 2026</p>
+          <p className="eyebrow">{smmlv2027Eyebrow()}</p>
           <h1 className="page-title mt-4">
             Cuánto es el auxilio de transporte 2027 en Colombia
           </h1>
           <p className="page-lead">
             +{pctAuxilio}% vs. 2026 ({formatPesos(AUXILIO_2026)}). Tope habitual: hasta 2 SMMLV.
-            Mismo aviso de concertación del salario mínimo; pendiente decreto.
+            {isSmmlv2027Vigente()
+              ? ' Mismo acto oficial del salario mínimo.'
+              : ' Mismo aviso de concertación del salario mínimo; pendiente decreto.'}
           </p>
         </header>
 
         {slotTop ? <AdSenseBanner adSlot={slotTop} /> : null}
 
         <div className="mx-auto max-w-3xl">
-          <section
-            className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 text-sm text-amber-950 sm:p-6"
-            role="note"
-          >
-            <p className="font-semibold">Estado normativo</p>
-            <p className="mt-2 leading-relaxed">
-              Cifra del <strong>anuncio de concertación</strong> (15-dic-2026). No reemplaza el
-              decreto en Diario Oficial. En 2026 sigue vigente el auxilio{' '}
-              {formatPesos(AUXILIO_2026)}.
+          <NormativeStatusBanner />
+          {!isSmmlv2027Vigente() ? (
+            <p className="mt-3 text-sm text-slate-600">
+              En 2026 sigue vigente el auxilio {formatPesos(AUXILIO_2026)}.
             </p>
-          </section>
+          ) : null}
 
           <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-              Auxilio de transporte 2027 (anunciado)
+              Auxilio de transporte 2027 (
+              {isSmmlv2027Vigente() ? 'vigente' : 'anunciado'})
             </p>
             <p className="mt-2 font-display text-4xl font-extrabold text-slate-900 sm:text-5xl">
               {formatPesos(AUXILIO_2027)}
@@ -211,7 +216,7 @@ export default function AuxilioTransporte2027Page() {
                   <tr>
                     <th className="px-4 py-3">Concepto</th>
                     <th className="px-4 py-3">2026</th>
-                    <th className="px-4 py-3">2027*</th>
+                    <th className="px-4 py-3">{smmlv2027ColumnLabel()}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -247,8 +252,7 @@ export default function AuxilioTransporte2027Page() {
               </table>
             </div>
             <p className="mt-2 text-xs text-slate-500">
-              *Anuncio de concertación; revisión {LABOR_REVIEWED_AT}. Variación auxilio:{' '}
-              {formatPct(AUXILIO_2027_PCT)}.
+              {smmlv2027DisclaimerShort()} Variación auxilio: {formatPct(AUXILIO_2027_PCT)}.
             </p>
             <p className="mt-4 text-base text-slate-600">
               Detalle del SMMLV, descuentos y fuentes del acuerdo:{' '}

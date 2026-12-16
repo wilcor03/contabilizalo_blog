@@ -34,6 +34,31 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
     description: '$294.254 anunciado; tope 2 SMMLV.',
   },
   {
+    href: '/prima-servicios-diciembre-2026',
+    title: 'Prima de servicios diciembre 2026',
+    description: 'Fórmula, plazo 20 dic y ejemplo al mínimo.',
+  },
+  {
+    href: '/costo-empleado-salario-minimo-2027',
+    title: 'Costo empleado salario mínimo 2027',
+    description: 'Sueldo + aportes + provisiones (vista empleador).',
+  },
+  {
+    href: '/salario-minimo-2027-neto',
+    title: 'Salario mínimo 2027 bruto vs neto',
+    description: 'Qué llega a bolsillo tras salud y pensión.',
+  },
+  {
+    href: '/intereses-cesantias-2027',
+    title: 'Intereses cesantías 2026 (plazo ene 2027)',
+    description: '12% anual; pago al trabajador ≤ 31 ene.',
+  },
+  {
+    href: '/cesantias-2026-consignacion',
+    title: 'Cesantías 2026: consignación al fondo',
+    description: 'Liquidación 31 dic; consignar ≤ 15 feb 2027.',
+  },
+  {
     href: '/salario-minimo-colombia',
     title: 'Salario mínimo Colombia 2026 y aportes',
     description: 'SMMLV vigente, auxilio, salud, pensión y provisiones.',

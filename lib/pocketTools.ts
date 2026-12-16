@@ -33,6 +33,38 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     badge: 'Auxilio',
   },
   {
+    href: '/prima-servicios-diciembre-2026',
+    title: 'Prima de servicios diciembre 2026',
+    description:
+      'Plazo 20 dic. Ejemplo mínimo + auxilio semestre: $1.000.000.',
+    badge: 'Plazo',
+  },
+  {
+    href: '/costo-empleado-salario-minimo-2027',
+    title: 'Costo empleado salario mínimo 2027',
+    description:
+      'Del SMMLV al costo real con aportes y provisiones (pyme 114-1).',
+    badge: 'Empleador',
+  },
+  {
+    href: '/salario-minimo-2027-neto',
+    title: 'Salario mínimo 2027 bruto vs neto',
+    description: 'Desprendible: qué queda tras salud y pensión (8% IBC).',
+    badge: 'Neto',
+  },
+  {
+    href: '/intereses-cesantias-2027',
+    title: 'Intereses cesantías 2026',
+    description: '12% anual. Pago al trabajador a más tardar 31 ene 2027.',
+    badge: 'Ene',
+  },
+  {
+    href: '/cesantias-2026-consignacion',
+    title: 'Cesantías 2026 consignación',
+    description: 'Liquidación al 31 dic; consignar al fondo ≤ 15 feb 2027.',
+    badge: 'Feb',
+  },
+  {
     href: '/salario-minimo-colombia',
     title: 'Salario mínimo Colombia 2026 y aportes',
     description:

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
+import NormativeStatusBanner from '@/components/NormativeStatusBanner';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -17,6 +18,10 @@ import {
   derived2027,
   formatPesos,
   formatPct,
+  isSmmlv2027Vigente,
+  smmlv2027ColumnLabel,
+  smmlv2027DisclaimerShort,
+  smmlv2027Eyebrow,
 } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
@@ -91,11 +96,15 @@ export default function SalarioMinimo2027Page() {
   const faq = [
     {
       q: '¿Cuánto quedó el salario mínimo 2027 en Colombia?',
-      a: `Según el acuerdo de concertación anunciado el 15 de diciembre de 2026, el SMMLV 2027 queda en ${formatPesos(SMMLV_2027)} (+${pctSmmlv}% frente a ${formatPesos(SMMLV_2026)}). El auxilio de transporte queda en ${formatPesos(AUXILIO_2027)}. Falta el decreto en Diario Oficial.`,
+      a: isSmmlv2027Vigente()
+        ? `El SMMLV 2027 es ${formatPesos(SMMLV_2027)} (+${pctSmmlv}% frente a ${formatPesos(SMMLV_2026)}). Auxilio de transporte ${formatPesos(AUXILIO_2027)}.`
+        : `Según el acuerdo de concertación anunciado el 15 de diciembre de 2026, el SMMLV 2027 queda en ${formatPesos(SMMLV_2027)} (+${pctSmmlv}% frente a ${formatPesos(SMMLV_2026)}). El auxilio de transporte queda en ${formatPesos(AUXILIO_2027)}. Falta el decreto en Diario Oficial.`,
     },
     {
       q: '¿El aumento del salario mínimo 2027 ya es oficial?',
-      a: 'Hubo anuncio institucional de la Ministra del Trabajo en la mesa de concertación y comunicación del Presidente. Eso no reemplaza el decreto. Hasta publicarlo en el Diario Oficial, trátalo como acuerdo anunciado, no como norma definitiva.',
+      a: isSmmlv2027Vigente()
+        ? 'Sí: ya está formalizado el acto oficial. Revisa la sección de fuentes de esta página para el número de decreto.'
+        : 'Hubo anuncio institucional de la Ministra del Trabajo en la mesa de concertación y comunicación del Presidente. Eso no reemplaza el decreto. Hasta publicarlo en el Diario Oficial, trátalo como acuerdo anunciado, no como norma definitiva.',
     },
     {
       q: '¿Desde cuándo rige el SMMLV 2027?',
@@ -185,15 +194,17 @@ export default function SalarioMinimo2027Page() {
         </nav>
 
         <header className="mx-auto mb-8 max-w-3xl">
-          <p className="eyebrow">Anuncio · 15 dic 2026</p>
+          <p className="eyebrow">{smmlv2027Eyebrow()}</p>
           <h1 className="page-title mt-4">
             Cuánto es el salario mínimo 2027 en Colombia
           </h1>
           <p className="page-lead">
             <strong>{formatPesos(SMMLV_2027)}</strong> (+{pctSmmlv}%). Auxilio de transporte{' '}
             <strong>{formatPesos(AUXILIO_2027)}</strong>. Con derecho a auxilio:{' '}
-            {formatPesos(SMMLV_2027_CON_AUXILIO)}. Acuerdo de concertación; pendiente decreto en
-            Diario Oficial.
+            {formatPesos(SMMLV_2027_CON_AUXILIO)}.
+            {isSmmlv2027Vigente()
+              ? ' Acto oficial publicado.'
+              : ' Acuerdo de concertación; pendiente decreto en Diario Oficial.'}
           </p>
         </header>
 
@@ -217,22 +228,11 @@ export default function SalarioMinimo2027Page() {
         {slotTop ? <AdSenseBanner adSlot={slotTop} /> : null}
 
         <div className="mx-auto max-w-3xl">
-          <section
-            className="rounded-2xl border border-amber-200 bg-amber-50/90 p-5 text-sm text-amber-950 sm:p-6"
-            role="note"
-          >
-            <p className="font-semibold">Estado normativo</p>
-            <p className="mt-2 leading-relaxed">
-              Cifras del <strong>anuncio de concertación</strong> del 15 de diciembre de 2026
-              (Ministra del Trabajo Natalia López Fuentes). El Gobierno debe{' '}
-              <strong>formalizarlas con decreto</strong>. Hasta que salga en el Diario Oficial,
-              no las uses como norma publicada para liquidaciones.
-            </p>
-          </section>
+          <NormativeStatusBanner />
 
           <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             <p className="text-sm font-medium uppercase tracking-wide text-slate-500">
-              SMMLV 2027 (anunciado)
+              SMMLV 2027 ({isSmmlv2027Vigente() ? 'vigente' : 'anunciado'})
             </p>
             <p className="mt-2 font-display text-4xl font-extrabold text-slate-900 sm:text-5xl">
               {formatPesos(SMMLV_2027)}
@@ -286,7 +286,7 @@ export default function SalarioMinimo2027Page() {
                   <tr>
                     <th className="px-4 py-3">Concepto</th>
                     <th className="px-4 py-3">2026</th>
-                    <th className="px-4 py-3">2027*</th>
+                    <th className="px-4 py-3">{smmlv2027ColumnLabel()}</th>
                     <th className="px-4 py-3">Δ</th>
                   </tr>
                 </thead>
@@ -318,10 +318,7 @@ export default function SalarioMinimo2027Page() {
                 </tbody>
               </table>
             </div>
-            <p className="mt-2 text-xs text-slate-500">
-              *2027 = cifras del anuncio de concertación; no decreto publicado al revisar (
-              {LABOR_REVIEWED_AT}).
-            </p>
+            <p className="mt-2 text-xs text-slate-500">{smmlv2027DisclaimerShort()}</p>
             <ul className="mt-4 grid gap-2 text-sm text-slate-600 sm:grid-cols-2">
               <li className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2">
                 SMMLV diario ≈ {formatPesos(Math.round(d.smmlvDiario))}
@@ -375,6 +372,30 @@ export default function SalarioMinimo2027Page() {
                 <strong className="font-semibold text-slate-800">Nómina Excel.</strong> Las
                 plantillas de Contabilizalo aún usan parámetros 2026 hasta actualizar por
                 decreto. Proyecta 2027 a mano o espera la v siguiente.
+              </li>
+              <li>
+                <strong className="font-semibold text-slate-800">Más cuentas 2027.</strong>{' '}
+                <a
+                  href="/salario-minimo-2027-neto"
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  Bruto vs neto
+                </a>
+                {' · '}
+                <a
+                  href="/costo-empleado-salario-minimo-2027"
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  costo empleador
+                </a>
+                {' · '}
+                <a
+                  href="/prima-servicios-diciembre-2026"
+                  className="font-medium text-brand-700 hover:underline"
+                >
+                  prima diciembre 2026
+                </a>
+                .
               </li>
             </ol>
           </section>
