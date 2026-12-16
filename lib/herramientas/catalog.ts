@@ -35,10 +35,10 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'calculadora-prima-servicios',
     href: '/herramientas/calculadora-prima-servicios',
-    title: 'Calculadora de prima de servicios',
+    title: 'Calculadora de prima de servicios Colombia',
     description:
-      'Estima tu prima en 3 pasos (salario, auxilio, días). Plazos junio y diciembre.',
-    badge: 'Nuevo',
+      'Calcula cuánto te toca de prima (fórmula × días ÷ 360). Plazos junio y diciembre 2026.',
+    badge: '2026',
     ready: true,
   },
   {
