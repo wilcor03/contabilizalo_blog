@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { isAllowedSiteHost } from '@/lib/canonicalHost';
 
 export type AdSenseLayout = 'display' | 'in-article' | 'multiplex' | 'sidebar';
 
@@ -18,6 +19,7 @@ let scriptLoadPromise: Promise<void> | null = null;
 
 function loadAdsByGoogleScript(client: string): Promise<void> {
   if (typeof window === 'undefined') return Promise.resolve();
+  if (!isAllowedSiteHost(window.location.hostname)) return Promise.resolve();
 
   if (document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
     return Promise.resolve();
@@ -51,6 +53,7 @@ export default function AdSense({ adSlot, layout = 'display', className = '' }: 
 
   useEffect(() => {
     if (!adSenseClient || !insRef.current) return;
+    if (!isAllowedSiteHost(window.location.hostname)) return;
 
     let cancelled = false;
     let didPush = false;

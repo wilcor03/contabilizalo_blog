@@ -1,24 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { CANONICAL_HOST, hostnameOf, isAllowedSiteHost } from '@/lib/canonicalHost';
 
 /**
- * Gate /ops + canónica apex (opt-in).
- *
- * Hoy Vercel tiene apex → www (308). Activar redirect www→apex solo después del flip:
- *   FORCE_APEX_REDIRECT=1  (Vercel env Production)
- * Script: scripts/fix-vercel-apex-canonical.mjs
- * Pasos: doc/ops/crawl-audit-2026-12-15.md
+ * El sitio público vive solo en contabilizalo.com.
+ * www, el alias de Vercel y las URLs de cada despliegue redirigen ahí.
+ * Localhost queda fuera para poder revisar en desarrollo.
  */
 export function middleware(request: NextRequest) {
-  const host = request.headers.get('host')?.toLowerCase() ?? '';
-  const hostname = host.split(':')[0];
-  if (
-    process.env.FORCE_APEX_REDIRECT === '1' &&
-    hostname === 'www.contabilizalo.com'
-  ) {
+  const hostname = hostnameOf(
+    request.headers.get('x-forwarded-host') || request.headers.get('host'),
+  );
+
+  if (hostname && !isAllowedSiteHost(hostname)) {
     const url = request.nextUrl.clone();
     url.protocol = 'https:';
-    url.hostname = 'contabilizalo.com';
+    url.hostname = CANONICAL_HOST;
     url.port = '';
     return NextResponse.redirect(url, 301);
   }
@@ -43,7 +40,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml)$).*)',
-  ],
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
 };

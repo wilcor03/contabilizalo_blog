@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
 import SiteHeaderNavDesktop from '@/components/SiteHeaderNavDesktop';
+import AdSenseScript from '@/components/AdSenseScript';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
 import { htmlToPlainText } from '@/lib/sanitizeHtml';
 import { getSiteUrl } from '@/lib/siteUrl';
@@ -120,14 +120,7 @@ export default async function RootLayout({
         ) : null}
       </head>
       <body className="font-sans antialiased">
-        {adsenseClient ? (
-          <Script
-            id="adsense-adsbygoogle"
-            strategy="afterInteractive"
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(adsenseClient)}`}
-            crossOrigin="anonymous"
-          />
-        ) : null}
+        <AdSenseScript />
         <GoogleAnalytics />
         <SiteHeader categories={navCategories} />
         <main className="page-shell min-h-[50vh]">{children}</main>
