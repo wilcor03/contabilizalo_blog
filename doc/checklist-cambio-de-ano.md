@@ -4,7 +4,8 @@ Bitácora operativa para actualizar Contabilizalo.com **apenas** la DIAN / Gobie
 
 **Principio:** el año SEO de descargas (`getFormatYear()`) cambia solo con la fecha del servidor. Las **cifras** (UVT, SMMLV, calendario, topes) **no**: hay que tocar código y, a veces, Excel + artículos.
 
-**Última revisión de esta checklist:** 2026-12-15.
+**Última revisión de esta checklist:** 2026-12-16.  
+**Estado ciclo 2027:** SMMLV anunciado (sin decreto) · UVT proyecto (sin resolución). Ver [`doc/ops/pendiente-decreto-uvt-smmlv-2027.md`](ops/pendiente-decreto-uvt-smmlv-2027.md).
 
 ---
 
@@ -49,9 +50,15 @@ Asientos / ICA Bogotá: [`lib/herramientas/retencion-asientos.ts`](../lib/herram
 | [`/salario-minimo-colombia`](../app/salario-minimo-colombia/page.tsx) | SMMLV/auxilio; tablas 20XX/20XX+1; meta title/description |
 | [`/salario-minimo-2027`](../app/salario-minimo-2027/page.tsx) | Landing pico: «cuánto es…» (Trends); anuncio vs decreto; fuentes; FAQ |
 | [`/auxilio-transporte-2027`](../app/auxilio-transporte-2027/page.tsx) | Pico Trends «auxilio de transporte 20XX»; tope 2 SMMLV; cruzar a SMMLV |
+| [`/salario-minimo-2027-neto`](../app/salario-minimo-2027-neto/page.tsx) | Bruto vs neto trabajador; banners anuncio→vigente |
+| [`/costo-empleado-salario-minimo-2027`](../app/costo-empleado-salario-minimo-2027/page.tsx) | Costo empleador; mismos status SMMLV |
+| [`/prima-servicios-diciembre-2026`](../app/prima-servicios-diciembre-2026/page.tsx) | Temporada dic (cifras 2026; no espera decreto 2027) |
+| [`/intereses-cesantias-2027`](../app/intereses-cesantias-2027/page.tsx) | Plazo intereses ene |
+| [`/cesantias-2026-consignacion`](../app/cesantias-2026-consignacion/page.tsx) | Consignación feb |
 | [`/quien-declara-renta-colombia`](../app/quien-declara-renta-colombia/page.tsx) | UVT por año gravable (AG N se declara en N+1); topes 1.400 / 4.500 UVT etc. |
 | [`/consultas`](../app/consultas/page.tsx) | Meta/copy si menciona años |
 | [`lib/pocketTools.ts`](../lib/pocketTools.ts) | Títulos, descriptions y badges con años/montos |
+| [`lib/consultasNav.ts`](../lib/consultasNav.ts) | Menú Consultas |
 
 Opcional pero recomendado: enlace cruzado desde convertidor UVT (ya apunta a `/valor-uvt-colombia`).
 
@@ -157,9 +164,11 @@ Cuando salga la **resolución UVT definitiva** del año nuevo:
 ### Checklist rápido (SMMLV)
 
 - [ ] `SMMLV_20XX` + `AUXILIO_20XX` + notas decretos
-- [ ] `/salario-minimo-colombia`
+- [ ] `/salario-minimo-colombia` + `/salario-minimo-2027` + `/auxilio-transporte-2027`
+- [ ] `/salario-minimo-2027-neto` + `/costo-empleado-salario-minimo-2027` (quitar “anunciado”)
 - [ ] Rebuild nómina / liquidación / vacaciones
 - [ ] Catálogo + fichas formatos laborales
+- [ ] `doc/ops/ficha-salario-minimo-2027.md` + `pendiente-decreto-uvt-smmlv-2027.md`
 - [ ] Build + deploy + CHANGELOG
 
 ### Checklist rápido (calendario DIAN)

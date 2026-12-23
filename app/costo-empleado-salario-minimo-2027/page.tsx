@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NormativeStatusBanner from '@/components/NormativeStatusBanner';
+import ShareBar from '@/components/ShareBar';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -180,6 +181,12 @@ export default function CostoEmpleadoSalarioMinimo2027Page() {
               {formatPesos(c.costoMes - c26.costoMes)}
             </p>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/costo-empleado-salario-minimo-2027"
+            lead="Comparte esta consulta"
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Desglose (mínimo + auxilio)</h2>

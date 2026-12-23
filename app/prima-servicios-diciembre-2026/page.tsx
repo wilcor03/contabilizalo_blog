@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
+import ShareBar from '@/components/ShareBar';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import { PRIMA_TOOL_HREF } from '@/lib/herramientas/prima-servicios';
@@ -201,6 +202,13 @@ export default function PrimaServiciosDiciembre2026Page() {
               .
             </p>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/prima-servicios-diciembre-2026"
+            lead="Comparte esta consulta"
+            text={`La prima de un semestre completo al mínimo 2026 es ${formatPesos(PRIMA_SEMESTRE)}. Míralo aquí:`}
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Cómo se calcula</h2>

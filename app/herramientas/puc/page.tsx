@@ -89,7 +89,7 @@ export default function PucOnlinePage() {
           name: '¿Puedo descargar el plan de cuentas en Excel?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'Sí. En Contabilizalo puedes descargar el Excel del PUC (versión limpia con filtro PyME) desde esta página o desde el artículo del hub de descargas.',
+            text: 'Sí. En Contabilizalo puedes descargar el Excel del PUC (versión limpia con filtro PyME) desde esta página o desde el artículo de la sección de descargas.',
           },
         },
         {

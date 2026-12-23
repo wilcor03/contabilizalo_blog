@@ -249,23 +249,40 @@ def build_workbook() -> Workbook:
 def upsert_post() -> None:
     posts: list = json.loads(POSTS.read_text(encoding="utf-8"))
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    year = datetime.now().year
     title = "Plantilla Excel dígito de verificación NIT (RUT)"
     body = f"""
-<p><strong>Descarga la plantilla</strong> y pega muchos NIT o cédulas de una vez: Excel calcula el dígito de verificación (casilla 6 del RUT) sin macros.</p>
-<p>Usa también la <a href="{TOOL_URL}">calculadora online: cómo calcular el dígito de verificación del NIT (RUT)</a> para un solo número.</p>
-<h2>Cómo usar la plantilla</h2>
+<p>La <strong>plantilla Excel del dígito de verificación del NIT</strong> calcula el DV de muchos NIT o cédulas a la vez. Pegas el número sin el dígito y la hoja aplica el algoritmo de módulo 11 que usa la DIAN en el RUT.</p>
+<p>Para un solo número usa la <a href="{TOOL_URL}">calculadora del dígito de verificación del NIT</a>. El listado completo de formatos está en <a href="/descargas">/descargas</a>.</p>
+<p><em>Actualizado para 2026. Fórmulas de la plantilla vigente.</em></p>
+<h2>Qué calcula la plantilla</h2>
+<ul>
+<li>Columna A: NIT o cédula <strong>sin</strong> dígito de verificación.</li>
+<li>Columna C: dígito de verificación (casilla 6 del RUT).</li>
+<li>Columna D: número completo con guion, listo para copiar.</li>
+</ul>
+<p>Las fórmulas están protegidas para que no se borren al pegar un listado. La hoja no tiene macros.</p>
+<h2>Cómo calcular el DV en lote</h2>
 <ol>
-<li>Descarga el Excel (sin macros).</li>
-<li>En la columna A pega el NIT o cédula <strong>sin</strong> el dígito de verificación.</li>
-<li>La columna C muestra el DV; la D el NIT completo con guion.</li>
+<li>Descarga el Excel y habilita edición si tu equipo lo pide.</li>
+<li>Pega en la columna A los números sin puntos, sin guion y sin el DV.</li>
+<li>Revisa que la columna C muestre un dígito entre 0 y 9.</li>
+<li>Copia la columna D al maestro de terceros o al formato que estés armando.</li>
+<li>Confirma contra el RUT o el certificado de la DIAN antes de facturar o reportar.</li>
 </ol>
-<p>Las fórmulas están protegidas para que no se borren al pegar. Orientativo: confirma siempre contra el RUT de la DIAN.</p>
+<h2>Cómo funciona el dígito de verificación</h2>
+<p>El algoritmo pondera cada dígito del NIT, suma esos productos y obtiene el residuo de dividir entre 11. Según ese residuo, el DV es 0, 1 o el complemento a 11. Por eso un dígito mal digitado casi siempre cambia el DV y se puede detectar antes de un envío.</p>
+<p><strong>Aviso:</strong> el resultado es orientativo. La fuente válida es el RUT de la DIAN. Esta plantilla no consulta bases oficiales ni valida si el NIT existe.</p>
 <h2>Preguntas frecuentes</h2>
 <h3>¿La plantilla tiene macros?</h3>
-<p>No. Solo fórmulas de Excel (módulo 11, algoritmo DIAN).</p>
-<h3>¿Sirve para varios NIT a la vez?</h3>
-<p>Sí. Hay cientos de filas listas para pegar listas.</p>
+<p>No. Solo fórmulas. Puedes usarla aunque el equipo bloquee archivos .xlsm.</p>
+<h3>¿Sirve para cédula y para NIT?</h3>
+<p>Sí. El dígito de verificación se calcula igual sobre el número base, sin el DV.</p>
+<h3>¿Qué hago si el DV no coincide con el RUT?</h3>
+<p>Revisa si pegaste el número con el dígito incluido, con puntos o con un espacio. Si sigue distinto, prevalece el RUT.</p>
+<h3>¿Dónde descargo?</h3>
+<p>Botón <strong>Descargar</strong> de este artículo o <a href="/descargas">/descargas</a>.</p>
+<h2>Descarga</h2>
+<p>Pulsa <strong>Descargar</strong> y guarda el archivo como <code>ConTabilizalo_DIGITO_VERIFICACION_NIT_…</code>.</p>
 """.strip()
 
     entry = {
@@ -277,10 +294,10 @@ def upsert_post() -> None:
         "status": "publish",
         "publishedAt": now,
         "_updatedAt": now,
-        "seoTitle": f"Plantilla Excel dígito de verificación NIT RUT {year}",
+        "seoTitle": "Plantilla Excel dígito de verificación NIT",
         "seoDescription": (
-            "Descarga gratis plantilla Excel para calcular el dígito de verificación de varios "
-            "NIT o cédulas (RUT). Sin macros, fórmulas protegidas. Contabilizalo."
+            "Descarga la plantilla Excel para calcular el dígito de verificación de varios "
+            "NIT o cédulas del RUT. Sin macros y con fórmulas protegidas."
         ),
         "seoKeywords": [
             "plantilla digito verificacion nit excel",
@@ -293,8 +310,14 @@ def upsert_post() -> None:
             "title": "Descargas",
             "slug": {"_type": "slug", "current": "descargas"},
         },
-        "author": {"_id": "author-1", "name": "Contabilizalo"},
-        "featuredImage": None,
+        "author": {"_id": "author-1", "name": "wilmer c"},
+        "featuredImage": {
+            "_type": "image",
+            "url": "/media/images/covers/cover-plantilla-digito-verificacion-nit-excel-4738a1e2da.jpg",
+            "alt": "Plantilla Excel dígito de verificación NIT",
+            "width": 1200,
+            "height": 630,
+        },
         "bodyHtml": body,
         "videos": [],
         "downloadableFiles": [

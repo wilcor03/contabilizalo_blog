@@ -87,9 +87,8 @@ export default function CatalogDownloadCta({
 
       {showRepoLink ? (
         <p className="mt-4 text-xs text-slate-500">
-          Repositorio completo:{' '}
           <a href="/descargas" className="font-medium text-brand-700 hover:underline">
-            /descargas
+            Más descargas
           </a>
         </p>
       ) : null}

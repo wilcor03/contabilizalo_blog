@@ -78,4 +78,34 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
     title: 'Valor UVT Colombia',
     description: 'UVT 2026 oficial y proyecto 2027.',
   },
+  {
+    href: '/vencimientos-dian-enero-2027',
+    title: 'Vencimientos DIAN enero 2027',
+    description: 'Fechas por último dígito del NIT.',
+  },
+  {
+    href: '/nomina-electronica-plazos',
+    title: 'Plazos de nómina electrónica',
+    description: 'Transmisión de la nómina de diciembre 2026.',
+  },
+  {
+    href: '/reforma-tributaria-colombia',
+    title: 'Reforma tributaria 2026',
+    description: 'Aprobada por el Congreso; pendiente de sanción.',
+  },
+  {
+    href: '/iva-compras-shein-temu-colombia',
+    title: 'IVA Shein y Temu',
+    description: 'Qué se paga hoy en compras del exterior.',
+  },
+  {
+    href: '/documento-soporte-dian',
+    title: 'Documento soporte DIAN',
+    description: 'Compras a no obligados a facturar.',
+  },
+  {
+    href: '/formulario-220-certificado-ingresos-retenciones',
+    title: 'Formulario 220',
+    description: 'Certificado de ingresos y retenciones laborales.',
+  },
 ] as const;

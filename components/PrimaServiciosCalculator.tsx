@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ShareBar from '@/components/ShareBar';
 import {
   PRIMA_ARTICLE_HREF,
   PRIMA_AUXILIO_TOPE,
@@ -188,6 +189,15 @@ export default function PrimaServiciosCalculator() {
           Variables, horas extras o novedades pueden cambiar la base real.
         </p>
       </div>
+
+      {result ? (
+        <ShareBar
+          title="Calculadora de prima de servicios Colombia"
+          url="/herramientas/calculadora-prima-servicios"
+          lead="Envía este resultado"
+          text={`Mi prima estimada es ${formatPesos(result.prima)}. Calcúlala aquí:`}
+        />
+      ) : null}
 
       <div className="mt-4 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm text-slate-600">
         <p>

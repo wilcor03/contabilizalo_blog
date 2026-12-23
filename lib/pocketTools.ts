@@ -91,4 +91,40 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     description: 'Excel con UVT vigente, tarifas y complemento DIAN.',
     badge: 'Excel',
   },
+  {
+    href: '/vencimientos-dian-enero-2027',
+    title: 'Vencimientos DIAN enero 2027',
+    description: 'Retención, IVA y SIMPLE del 13 al 26 de enero, según el NIT.',
+    badge: 'Enero',
+  },
+  {
+    href: '/nomina-electronica-plazos',
+    title: 'Plazos de nómina electrónica',
+    description: 'Diciembre 2026 se transmite hasta el 18 de enero de 2027.',
+    badge: 'Nómina',
+  },
+  {
+    href: '/reforma-tributaria-colombia',
+    title: 'Reforma tributaria 2026',
+    description: 'Qué aprobó el Congreso y qué todavía no es ley.',
+    badge: 'Estado',
+  },
+  {
+    href: '/iva-compras-shein-temu-colombia',
+    title: 'IVA en compras de Shein y Temu',
+    description: 'Qué se paga hoy según origen y valor del envío.',
+    badge: 'IVA',
+  },
+  {
+    href: '/documento-soporte-dian',
+    title: 'Documento soporte DIAN',
+    description: 'Cuándo se genera en compras a no obligados a facturar.',
+    badge: 'DIAN',
+  },
+  {
+    href: '/formulario-220-certificado-ingresos-retenciones',
+    title: 'Formulario 220',
+    description: 'Certificado de ingresos y retenciones. Plazo: 31 de marzo de 2027.',
+    badge: '220',
+  },
 ] as const;

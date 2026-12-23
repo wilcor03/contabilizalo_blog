@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ShareBar from '@/components/ShareBar';
 import {
   convertUvt,
   defaultUvtShortcuts,
@@ -116,6 +117,19 @@ export default function UvtConverter() {
           <p className="text-sm text-amber-800">{result.message}</p>
         )}
       </div>
+
+      {result.ok ? (
+        <ShareBar
+          title="Convertidor UVT Colombia"
+          url="/herramientas/convertidor-uvt"
+          lead="Envía este resultado"
+          text={
+            mode === 'uvt-to-cop'
+              ? `El equivalente es ${formatPesos(result.output)}. Conviértelo aquí:`
+              : `El equivalente es ${formatUvt(result.output)} UVT. Conviértelo aquí:`
+          }
+        />
+      ) : null}
 
       <div className="mt-6">
         <p className="text-sm font-semibold text-slate-800">Atajos frecuentes</p>

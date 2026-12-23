@@ -64,7 +64,7 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     href: '/herramientas/calendario-tributario',
     title: 'Calendario tributario DIAN 2026',
     description:
-      'Introduce tu NIT y ve retención, IVA y renta: qué declarar y cuándo (calendario oficial DIAN).',
+      'Introduce tu NIT y ve retención, IVA y renta. Incluye el cierre de diciembre, con vencimiento en enero 2027.',
     badge: '2026',
     ready: true,
   },

@@ -2,6 +2,22 @@
 
 Registro cronológico. Entradas más recientes arriba.
 
+## 2026-12-22
+
+### Documento soporte DIAN — Excel de apoyo v1.0
+
+- `public/downloads/ConTabilizalo_DOCUMENTO_SOPORTE_V1.xlsx`: registro de compras, resumen semanal, plantilla física y nota de ajuste.
+- Anotaciones en el libro, en `/documento-soporte-dian` y en el artículo `formato-documento-soporte-dian-excel`: no transmite a la DIAN ni genera CUDS; la hoja física es solo para quien genera en físico (Res. 000227 de 2025, art. 1.5.2.6.1).
+- Ficha: [documento-soporte-dian.md](./documento-soporte-dian.md). Script: `scripts/build-documento-soporte-v1.py`.
+
+## 2026-12-18
+
+### Hub Descargas — SEO de artículos y publicación
+
+- Artículos de categoría `descargas` (y `tabla-retencion-en-la-fuente-excel`) listos para Sanity: guías con intención de búsqueda, FAQ y enlace a `/descargas`.
+- Reescritos cuerpos genéricos (factura, macros, códigos VBA, conciliación ejemplo/diligenciado) y ampliadas guías cortas (caja menor, retención, documento equivalente, nota crédito).
+- `plantilla-digito-verificacion-nit-excel`: artículo completo, enlace al hub y portada `cover-plantilla-digito-verificacion-nit-excel-4738a1e2da.jpg`.
+
 ## 2026-12-09
 
 ### Calendario tributario DIAN 2026 (herramienta)
@@ -29,6 +45,8 @@ Registro cronológico. Entradas más recientes arriba.
 - `/trm-dolar-hoy` — TRM en vivo (datos.gov.co), ISR 1h.
 - `/salario-minimo-colombia` — SMMLV/auxilio 2026 vigente + 2027 anunciado (concertación 15-dic-2026); aportes, provisiones, UVT.
 - `/salario-minimo-2027` — landing pico SEO («cuánto es…»); hero + OG; sección «cómo verificamos»; ficha `doc/ops/ficha-salario-minimo-2027.md`.
+- Temporada dic–feb 2026/27 (2026-12-16): `/prima-servicios-diciembre-2026`, `/costo-empleado-salario-minimo-2027`, `/salario-minimo-2027-neto`, `/intereses-cesantias-2027`, `/cesantias-2026-consignacion` + helpers `minWageEmployerCost` / `calcularPrima` en `laborIndicators.ts`. Flip decreto/UVT: `doc/ops/pendiente-decreto-uvt-smmlv-2027.md`.
+- `/herramientas/calculadora-prima-servicios` — calculadora 3 pasos + artículo prima enriquecido (plazos, renuncia, mitos).
 - `/auxilio-transporte-2027` — pico «auxilio de transporte 2027» ($294.254 anunciado); tope 2 SMMLV.
 - UVT 2027: sigue **proyecto** DIAN $55.673 al 15-dic-2026 (sin resolución definitiva); topes/renta/convertidor sin flip a vigente.
 - `/quien-declara-renta-colombia` — topes AG 2025/2026 (declarar en 2026/2027) + nota empresas.

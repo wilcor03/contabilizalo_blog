@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const PAGE_TITLE = 'Consultas contables Colombia: TRM, UVT y salario mínimo';
 const PAGE_DESCRIPTION =
-  'Consultas rápidas: TRM hoy, valor UVT 2026, salario mínimo 2027, auxilio de transporte, quién declara renta y tabla de retención en Excel.';
+  'Consultas rápidas: TRM hoy, valor UVT 2026, salario mínimo 2027, vencimientos DIAN de enero 2027, quién declara renta y guías de nómina electrónica y formulario 220.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -18,6 +18,8 @@ export const metadata: Metadata = {
     'auxilio de transporte 2027',
     'quién declara renta',
     'tabla retención fuente',
+    'vencimientos dian enero 2027',
+    'reforma tributaria 2026',
   ],
   alternates: { canonical: `${getSiteUrl()}/consultas` },
   openGraph: {
@@ -49,8 +51,8 @@ export default function ConsultasPage() {
         <p className="eyebrow">Información útil</p>
         <h1 className="page-title mt-4">Consultas rápidas</h1>
         <p className="page-lead mx-auto">
-          Indicadores y guías de bolsillo: dólar oficial, valor UVT, salario mínimo, declaración de
-          renta y retención en la fuente. Las calculadoras interactivas están en{' '}
+          Indicadores y guías de bolsillo: dólar oficial, valor UVT, salario mínimo, vencimientos
+          DIAN, declaración de renta y retención en la fuente. Las calculadoras interactivas están en{' '}
           <a href="/herramientas" className="font-medium text-brand-700 hover:underline">
             Herramientas
           </a>

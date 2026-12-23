@@ -12,6 +12,7 @@ import {
   generateBreadcrumbJsonLd,
 } from '@/lib/seo';
 import OptimizedImage from '@/components/OptimizedImage';
+import ShareBar from '@/components/ShareBar';
 import PostBody from '@/components/PostBody';
 import ArticleNav from '@/components/ArticleNav';
 import CategoryArticleList from '@/components/CategoryArticleList';
@@ -20,11 +21,16 @@ import AdmixArticleCta from '@/components/AdmixArticleCta';
 import { AdSenseBanner, AdSenseMultiplex, AdSenseSidebar } from '@/components/AdSense';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { DESCARGAS_CATEGORY_SLUG } from '@/lib/downloadCategory';
-import { findCatalogEntryByPostSlug } from '@/lib/downloadsCatalog';
+import LegacyHubBridge from '@/components/LegacyHubBridge';
+import {
+  findCatalogEntryByLegacySlug,
+  findCatalogEntryByPostSlug,
+} from '@/lib/downloadsCatalog';
 import { withFormatYear } from '@/lib/formatYear';
 import { INVENTARIOS_EXCEL_SLUG } from '@/lib/navLabels';
 import { ADMIX_LEGACY_DOWNLOAD_SLUG } from '@/lib/admixGuide';
 import { applyGscWaveToPost } from '@/lib/gscWaveOverlays';
+import { getSiteUrl } from '@/lib/siteUrl';
 
 interface PostPageProps {
   params: { slug: string };
@@ -81,6 +87,17 @@ export default async function PostPage({ params }: PostPageProps) {
     isDownloadsHub ||
     Boolean(post.category && coursePosts.length > 0) ||
     Boolean(slotSidebar);
+  const legacyHubEntry = findCatalogEntryByLegacySlug(params.slug);
+  const shareLead =
+    categorySlug === DESCARGAS_CATEGORY_SLUG
+      ? 'Pásale este formato a quien lo necesite'
+      : categorySlug?.startsWith('curso-') ||
+          categorySlug === 'contabilidad-basica' ||
+          categorySlug === 'excel-macros-relax-online' ||
+          categorySlug === 'envivo-excel-masters-pro-01' ||
+          categorySlug === 'niif-para-pymes'
+        ? 'Pásale esta clase a un compañero'
+        : 'Comparte esta página';
 
   return (
     <>
@@ -164,6 +181,8 @@ export default async function PostPage({ params }: PostPageProps) {
 
           {slotArticleTop ? <AdSenseBanner adSlot={slotArticleTop} /> : null}
 
+          {legacyHubEntry ? <LegacyHubBridge entry={legacyHubEntry} /> : null}
+
           {showAdmixCta ? <AdmixArticleCta withDownload /> : null}
 
           {/* Cuerpo del artículo */}
@@ -181,6 +200,12 @@ export default async function PostPage({ params }: PostPageProps) {
           {showAdmixCta ? <AdmixArticleCta /> : null}
 
           {slotArticleBottom ? <AdSenseBanner adSlot={slotArticleBottom} /> : null}
+
+          <ShareBar
+            title={displayTitle}
+            url={`${getSiteUrl()}/${params.slug}`}
+            lead={shareLead}
+          />
 
           <ArticleNav
             categoryTitle={post.category?.title}

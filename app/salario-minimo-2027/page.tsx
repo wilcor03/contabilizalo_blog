@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NormativeStatusBanner from '@/components/NormativeStatusBanner';
+import ShareBar from '@/components/ShareBar';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -277,6 +278,13 @@ export default function SalarioMinimo2027Page() {
               </div>
             </dl>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/salario-minimo-2027"
+            lead="Comparte esta consulta"
+            text={`El salario mínimo 2027 es ${formatPesos(SMMLV_2027)}. Míralo aquí:`}
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Cuentas rápidas</h2>

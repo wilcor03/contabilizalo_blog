@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
+import ShareBar from '@/components/ShareBar';
 import TrmTrendChart from '@/components/TrmTrendChart';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { getSiteUrl } from '@/lib/siteUrl';
@@ -202,6 +203,8 @@ export default async function TrmDolarHoyPage() {
               No hay un valor de TRM disponible en este momento.
             </p>
           )}
+
+          <ShareBar title={PAGE_TITLE} url="/trm-dolar-hoy" lead="Comparte esta consulta" />
 
           {chartPoints.length > 1 ? (
             <section className="mt-10">

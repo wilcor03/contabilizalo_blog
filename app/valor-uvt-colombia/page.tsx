@@ -6,6 +6,7 @@ import {
 } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NormativeStatusBanner from '@/components/NormativeStatusBanner';
+import ShareBar from '@/components/ShareBar';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -234,6 +235,8 @@ export default function ValorUvtColombiaPage() {
               </p>
             </section>
           </div>
+
+          <ShareBar title={PAGE_TITLE} url="/valor-uvt-colombia" lead="Comparte esta consulta" />
 
           <div className="mt-4">
             <NormativeStatusBanner variant="uvt2027" />
@@ -499,7 +502,7 @@ export default function ValorUvtColombiaPage() {
             <CatalogDownloadCta
               items={excelDownloads}
               heading="Descargar tabla de retención en la fuente"
-              lead="Excel con UVT vigente y conceptos frecuentes para contrastar bases en UVT. Misma familia de formatos del hub de descargas."
+              lead="Excel con UVT vigente y conceptos frecuentes para contrastar bases en UVT. Misma familia de formatos de la sección de descargas."
               className="mt-10"
             />
           ) : null}

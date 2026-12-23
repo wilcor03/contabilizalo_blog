@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useId, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { AdSenseBanner } from '@/components/AdSense';
+import ShareBar from '@/components/ShareBar';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { buildForcedDownloadHref } from '@/lib/downloadHref';
 import { withFormatYear } from '@/lib/formatYear';
@@ -69,6 +70,7 @@ export default function DownloadButton({
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [downloaded, setDownloaded] = useState(false);
   const titleId = useId();
   const adSlot = adsenseSlots.downloadsGate();
   const versionList = versions && versions.length > 0 ? versions : null;
@@ -81,7 +83,10 @@ export default function DownloadButton({
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        setDownloaded(false);
+      }
     };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -101,14 +106,31 @@ export default function DownloadButton({
       } finally {
         window.setTimeout(() => {
           setBusyId(null);
-          if (!hasVersions) setOpen(false);
+          setDownloaded(true);
+          setOpen(true);
         }, 500);
       }
     },
-    [busyId, hasVersions]
+    [busyId]
   );
 
-  const openChooser = () => setOpen(true);
+  const closeModal = () => {
+    setOpen(false);
+    setDownloaded(false);
+  };
+
+  const openChooser = () => {
+    setDownloaded(false);
+    setOpen(true);
+  };
+
+  const shareAfterDownload = downloaded ? (
+    <ShareBar
+      title={title}
+      lead="Enviar este formato por WhatsApp"
+      className="mt-4"
+    />
+  ) : null;
 
   const singleGateModal =
     open && mounted && !hasVersions ? (
@@ -118,7 +140,7 @@ export default function DownloadButton({
             type="button"
             className="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]"
             aria-label="Cerrar"
-            onClick={() => setOpen(false)}
+            onClick={closeModal}
           />
           <div
             role="dialog"
@@ -127,12 +149,13 @@ export default function DownloadButton({
             className="relative z-[1] w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-6"
           >
             <h2 id={titleId} className="text-lg font-bold text-slate-900">
-              Tu descarga está lista
+              {downloaded ? 'Descarga iniciada' : 'Tu descarga está lista'}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
               <span className="font-medium text-slate-800">{title}</span>
               <span className="ml-2 text-xs uppercase text-slate-400">{fileType}</span>
             </p>
+            {shareAfterDownload}
             {adSlot ? (
               <div className="my-4 min-h-[100px] overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
                 <AdSenseBanner adSlot={adSlot} />
@@ -142,10 +165,10 @@ export default function DownloadButton({
               <button
                 type="button"
                 className="rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
-                onClick={() => setOpen(false)}
+                onClick={closeModal}
                 disabled={Boolean(busyId)}
               >
-                Cancelar
+                {downloaded ? 'Cerrar' : 'Cancelar'}
               </button>
               <button
                 type="button"
@@ -155,7 +178,7 @@ export default function DownloadButton({
                 }
                 disabled={Boolean(busyId)}
               >
-                {busyId ? 'Preparando…' : 'Continuar descarga →'}
+                {busyId ? 'Preparando…' : downloaded ? 'Descargar de nuevo' : 'Continuar descarga →'}
               </button>
             </div>
           </div>
@@ -185,7 +208,7 @@ export default function DownloadButton({
             type="button"
             className="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px]"
             aria-label="Cerrar"
-            onClick={() => setOpen(false)}
+            onClick={closeModal}
           />
           <div
             role="dialog"
@@ -302,6 +325,8 @@ export default function DownloadButton({
                 );
               })}
 
+              {shareAfterDownload}
+
               {adSlot ? (
                 <div className="min-h-[100px] overflow-hidden rounded-lg border border-slate-100 bg-slate-50">
                   <AdSenseBanner adSlot={adSlot} />
@@ -313,7 +338,7 @@ export default function DownloadButton({
               <button
                 type="button"
                 className="w-full rounded-lg px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100"
-                onClick={() => setOpen(false)}
+                onClick={closeModal}
               >
                 Cerrar
               </button>

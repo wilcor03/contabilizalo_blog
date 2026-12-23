@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NormativeStatusBanner from '@/components/NormativeStatusBanner';
+import ShareBar from '@/components/ShareBar';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -207,6 +208,13 @@ export default function AuxilioTransporte2027Page() {
               </div>
             </dl>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/auxilio-transporte-2027"
+            lead="Comparte esta consulta"
+            text={`El auxilio de transporte 2027 es ${formatPesos(AUXILIO_2027)}. Míralo aquí:`}
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Cuentas con el salario mínimo</h2>

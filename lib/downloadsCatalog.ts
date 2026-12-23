@@ -134,6 +134,30 @@ export const DOWNLOADS_CATALOG: readonly DownloadCatalogEntry[] = [
     ],
   },
   {
+    id: 'documento-soporte-dian',
+    postSlug: 'formato-documento-soporte-dian-excel',
+    articleTitle: 'Formato documento soporte DIAN en Excel',
+    fileUrl: '/downloads/ConTabilizalo_DOCUMENTO_SOPORTE_V1.xlsx',
+    label: 'Formato documento soporte DIAN en Excel',
+    linkTitle: 'Descarga gratis formato documento soporte DIAN Excel',
+    search:
+      'documento soporte dian excel formato plantilla no obligados a facturar registro compras cuds fisico',
+    versions: [
+      {
+        id: 'documento-soporte-dian-v1',
+        version: '1.0',
+        label: 'Registro, plantilla física y nota de ajuste',
+        description:
+          'Apoyo para compras a no obligados. La hoja física es solo para quien genera en físico. No transmite a la DIAN ni genera CUDS.',
+        fileUrl: '/downloads/ConTabilizalo_DOCUMENTO_SOPORTE_V1.xlsx',
+        fileType: 'excel',
+        recommended: true,
+        badge: 'Recomendada',
+        linkTitle: 'Descarga gratis formato documento soporte DIAN Excel',
+      },
+    ],
+  },
+  {
     id: 'factura-venta',
     postSlug: 'formato-factura-de-venta-excel-gratis-colombia-v2',
     articleTitle: 'Formato factura de venta en Excel gratis (Colombia) v2.0',
@@ -1304,6 +1328,14 @@ export function findCatalogEntryByPostSlug(
       e.postSlug === slug ||
       Boolean(e.legacyPostSlugs?.includes(slug))
   );
+}
+
+/** Solo posts viejos: el artículo del hub ya es el destino y no debe autoenlazarse. */
+export function findCatalogEntryByLegacySlug(
+  slug: string | undefined | null
+): DownloadCatalogEntry | undefined {
+  if (!slug) return undefined;
+  return DOWNLOADS_CATALOG.find((e) => Boolean(e.legacyPostSlugs?.includes(slug)));
 }
 
 export function catalogFileUrlSet(): Set<string> {

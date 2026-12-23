@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
+import ShareBar from '@/components/ShareBar';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import {
@@ -164,6 +165,12 @@ export default function InteresesCesantias2027Page() {
               Cesantías {formatPesos(c.cesantiasAnual)} × 12%
             </p>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/intereses-cesantias-2027"
+            lead="Comparte esta consulta"
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Cómo liquidarlos</h2>

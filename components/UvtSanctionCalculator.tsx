@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ShareBar from '@/components/ShareBar';
 import {
   getUvtValue,
   parseUvtAmount,
@@ -92,6 +93,15 @@ export default function UvtSanctionCalculator() {
           <p className="mt-2 text-sm text-amber-200">Ingresa un número válido de UVT.</p>
         )}
       </div>
+
+      {pesos != null ? (
+        <ShareBar
+          title="Sanción mínima UVT"
+          url="/herramientas/sancion-minima-uvt"
+          lead="Envía este resultado"
+          text={`La sanción aproximada es ${formatPesos(pesos)}. Calcúlala aquí:`}
+        />
+      ) : null}
     </div>
   );
 }

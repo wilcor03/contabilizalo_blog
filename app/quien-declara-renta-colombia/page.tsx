@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
+import ShareBar from '@/components/ShareBar';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import { UVT_2026, UVT_2027_PROYECTADA, formatPesos } from '@/lib/laborIndicators';
@@ -232,6 +233,12 @@ export default function QuienDeclaraRentaPage() {
             <TopesTable rows={topesAg2025()} />
           </section>
 
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/quien-declara-renta-colombia"
+            lead="Comparte esta consulta"
+          />
+
           <section className="mt-10">
             <h2 className="section-title--ruled">
               Personas naturales — declararás en 2027 (AG 2026)
@@ -239,6 +246,16 @@ export default function QuienDeclaraRentaPage() {
             <p className="mt-3 text-base text-slate-600">
               Mismos topes en UVT, convertidos con UVT 2026 ({formatPesos(UVT_2026)}, Res. DIAN
               000238/2025). El calendario exacto de vencimientos lo publica la DIAN cada año.
+            </p>
+            <p className="mt-3 rounded-xl border border-amber-200 bg-amber-50/90 p-4 text-sm leading-relaxed text-amber-950">
+              Estos topes siguen vigentes. El 21 de diciembre de 2026 el Congreso aprobó la Ley
+              de Rescate Económico, que bajaría el umbral de ingresos a 1.040 UVT y añadiría
+              otras condiciones. Al 22 de diciembre esa ley no está sancionada ni publicada, así
+              que 1.400 UVT sigue siendo la regla. Detalle:{' '}
+              <a href="/reforma-tributaria-colombia" className="font-medium underline">
+                reforma tributaria 2026
+              </a>
+              .
             </p>
             <TopesTable rows={topesAg2026()} />
             <p className="mt-3 text-sm text-slate-500">
@@ -306,7 +323,7 @@ export default function QuienDeclaraRentaPage() {
           <section className="mt-10">
             <h2 className="section-title--ruled">Plantillas relacionadas</h2>
             <p className="mt-3 text-base text-slate-600">
-              Descarga aquí mismo (sin ir al hub). También puedes consultar{' '}
+              Descarga aquí mismo (sin ir a la sección de descargas). También puedes consultar{' '}
               <a href="/salario-minimo-colombia" className="font-medium text-brand-700 hover:underline">
                 salario mínimo y aportes
               </a>{' '}

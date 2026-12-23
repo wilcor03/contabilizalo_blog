@@ -56,6 +56,20 @@ export default function AdmixLanding({ file, versions }: AdmixLandingProps) {
               Comparar FREE y PRO
             </a>
           </div>
+          <p className="admix-landing__lead mt-4">
+            La guía del formato está en{' '}
+            <a
+              href={`/${ADMIX_FEATURED.downloadPostSlug}`}
+              className="font-semibold underline-offset-2 hover:underline"
+            >
+              Plantilla ADMIX control de inventarios en Excel
+            </a>
+            .{' '}
+            <a href="/descargas" className="font-medium underline-offset-2 hover:underline">
+              Ver todos los formatos
+            </a>
+            .
+          </p>
         </div>
       </section>
 

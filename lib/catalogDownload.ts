@@ -51,8 +51,15 @@ export function resolvePostDownloads(
   const catalogBySlug = findCatalogEntryByPostSlug(postSlug);
   const list = Array.isArray(files) ? files : [];
 
-  if (list.length > 0) {
-    return list.map((file, i) => {
+  const visible = list.filter((file) => {
+    if (postSlug !== 'como-liquidar-y-diligenciar-el-formulario-300-de-iva-paso-a-paso') {
+      return true;
+    }
+    return !/2014/.test(file.title || '');
+  });
+
+  if (visible.length > 0) {
+    return visible.map((file, i) => {
       const catalog = findCatalogEntryByFileUrl(file.fileUrl) || catalogBySlug;
       const title = catalog?.label || file.title;
       const linkTitle = withFormatYear(

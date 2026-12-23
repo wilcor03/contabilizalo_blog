@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ShareBar from '@/components/ShareBar';
 import { calculateNitDv } from '@/lib/herramientas/nit-dv';
 
 /**
@@ -122,6 +123,15 @@ export default function NitDvCalculator() {
               </div>
             </div>
           </details>
+        ) : null}
+
+        {result.ok ? (
+          <ShareBar
+            title="Dígito de verificación del NIT"
+            url="/herramientas/digito-verificacion-nit"
+            lead="Envía esta calculadora"
+            text={`El dígito de verificación de ${result.formatted} es ${result.dv}. Calcúlalo aquí:`}
+          />
         ) : null}
       </div>
     </div>

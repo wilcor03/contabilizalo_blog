@@ -7,7 +7,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const PAGE_TITLE = 'Calendario tributario DIAN 2026 por NIT';
 const PAGE_DESCRIPTION =
-  'Consulta gratis tus vencimientos DIAN 2026 según el último dígito del NIT: retención, IVA y renta. Fuente: calendario oficial DIAN. Contabilizalo.';
+  'Consulta vencimientos DIAN 2026 por NIT. El cierre de diciembre ya aparece con fecha en enero 2027: retención e IVA del 13 al 26, según el último dígito.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     'retención en la fuente fechas',
     'iva bimestral vencimiento',
     'declarar renta fechas nit',
+    'vencimientos dian enero 2027',
   ],
   alternates: { canonical: `${getSiteUrl()}/herramientas/calendario-tributario` },
   openGraph: {
@@ -103,7 +104,15 @@ export default function CalendarioTributarioPage() {
           <h1 className="page-title mt-4">Calendario tributario DIAN 2026 por NIT</h1>
           <p className="page-lead">
             Escribe tu NIT (sin DV), marca retención, IVA o renta según tu caso y mira qué debes
-            declarar y en qué fecha. Datos del calendario oficial DIAN {CALENDARIO_META.year}.
+            declarar y en qué fecha. Datos del calendario oficial DIAN {CALENDARIO_META.year}. El
+            cierre de diciembre ya vence en enero de 2027: consulta la{' '}
+            <a
+              href="/vencimientos-dian-enero-2027"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              tabla de vencimientos de enero 2027
+            </a>
+            . El título sigue en 2026 porque el PDF anual 2027 todavía no es la pieza publicada.
           </p>
         </header>
 

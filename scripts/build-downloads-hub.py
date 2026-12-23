@@ -576,7 +576,7 @@ def ensure_category(cats: list[dict]) -> dict:
                 "Guías claras para descargar y usar en Contabilizalo.com."
             )
             c["description"] = (
-                "<p>Hub de <strong>descargas gratis</strong>: cada artículo explica un formato o plantilla "
+                "<p>Sección de <strong>descargas gratis</strong>: cada artículo explica un formato o plantilla "
                 "y te lleva a la versión actualizada. Ideal para encontrar recursos por intención de búsqueda.</p>"
             )
             return c
@@ -585,7 +585,7 @@ def ensure_category(cats: list[dict]) -> dict:
         "title": "Descargas",
         "slug": {"_type": "slug", "current": CAT_SLUG},
         "description": (
-            "<p>Hub de <strong>descargas gratis</strong>: cada artículo explica un formato o plantilla "
+            "<p>Sección de <strong>descargas gratis</strong>: cada artículo explica un formato o plantilla "
             "y te lleva a la versión actualizada. Ideal para encontrar recursos por intención de búsqueda.</p>"
         ),
         "seoTitle": "Descargas de formatos y plantillas Excel gratis",
@@ -738,7 +738,7 @@ def article_html(spec: dict, v2_path: str | None) -> str:
 <h3>¿Hay más plantillas?</h3>
 <p>Sí. En el menú lateral (o en la categoría Descargas) puedes navegar al resto de formatos: factura, nómina, recibos, conciliación, macros y más.</p>
 <h2>Descarga ahora</h2>
-<p>Pulsa <strong>Descargar</strong>, elige la versión y guarda el archivo. Si esta guía te ayudó, explora otras plantillas del hub de descargas para seguir optimizando tu operación.</p>
+<p>Pulsa <strong>Descargar</strong>, elige la versión y guarda el archivo. Si esta guía te ayudó, explora otras plantillas de la sección de descargas para seguir optimizando tu operación.</p>
 """.strip()
 
 

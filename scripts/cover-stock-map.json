@@ -425,6 +425,8 @@
     "formulario-rues-editable-pdf": "empresa",
     "anexo-rues-establecimiento-comercio-editable": "empresa",
     "anexo-otras-entidades-rues-editable": "empresa",
-    "tabla-retencion-en-la-fuente-excel": "impuestos"
+    "tabla-retencion-en-la-fuente-excel": "impuestos",
+    "plantilla-digito-verificacion-nit-excel": "impuestos",
+    "formato-documento-soporte-dian-excel": "factura"
   }
 }

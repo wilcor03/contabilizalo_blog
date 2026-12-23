@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import ShareBar from '@/components/ShareBar';
 import { parseUvtAmount, uvtToCopRounded } from '@/lib/herramientas/uvt';
 import { formatPesos } from '@/lib/herramientas/uvt-config.web';
 
@@ -131,6 +132,19 @@ export default function RentaTopesChecker() {
           </a>
           .
         </p>
+      ) : null}
+
+      {results.some((r) => r.status !== 'empty') ? (
+        <ShareBar
+          title="Topes para declarar renta en UVT"
+          url="/herramientas/topes-renta-uvt"
+          lead="Envía este resultado"
+          text={
+            anyOver
+              ? 'Con estos montos se supera al menos un tope de renta. Revísalo aquí:'
+              : 'Con estos montos, los topes de renta quedan por debajo. Revísalo aquí:'
+          }
+        />
       ) : null}
     </div>
   );

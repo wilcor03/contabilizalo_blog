@@ -40,6 +40,7 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 | Arqueo caja menor v2 | `scripts/build-arqueo-caja-v2.py` → `public/downloads/ConTabilizalo_ARQUEO_CAJA_MENOR_V2.xlsx` |
 | Arqueo/reembolso v2 | `scripts/build-arqueo-reembolso-v2.py` → `public/downloads/ConTabilizalo_ARQUEO_REEMBOLSO_CAJA_MENOR_V2.xlsx` |
 | Documento equivalente v2 | `scripts/build-documento-equivalente-v2.py` → `public/downloads/ConTabilizalo_DOCUMENTO_EQUIVALENTE_V2.xlsx` |
+| Documento soporte DIAN v1 | `scripts/build-documento-soporte-v1.py` → `public/downloads/ConTabilizalo_DOCUMENTO_SOPORTE_V1.xlsx` |
 | Nota crédito/débito v2 | `scripts/build-nota-credito-debito-v2.py` → `public/downloads/ConTabilizalo_NOTA_CREDITO_DEBITO_V2.xlsx` |
 | PUC v2 | `scripts/build-puc-v2.py` → `public/downloads/ConTabilizalo_PUC_V2.xlsx` |
 | Tabla retención fuente v2 | `scripts/build-tabla-retencion-v2.py` → `public/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V2.xlsx` (+ Excel DIAN) |
@@ -71,6 +72,7 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 | `arqueo-caja` | **Alta** — conteo + cuadre | [arqueo-caja.md](./arqueo-caja.md) |
 | `arqueo-reembolso` | **Alta** — gastos + reintegro | [arqueo-reembolso.md](./arqueo-reembolso.md) |
 | `documento-equivalente` | **Alta** — pedagógico + aviso DIAN | [documento-equivalente.md](./documento-equivalente.md) |
+| `documento-soporte-dian` | **Alta** — registro + plantilla física; no transmite | [documento-soporte-dian.md](./documento-soporte-dian.md) |
 | `nota-credito-debito` | **Alta** — NC/ND contables | [nota-credito-debito.md](./nota-credito-debito.md) |
 | `puc` | **Alta** — catálogo +2.400 cuentas | [puc.md](./puc.md) |
 | `tabla-retencion-fuente` | **Alta** — UVT + Dec. 572 + art. 383 | [tabla-retencion-fuente.md](./tabla-retencion-fuente.md) |

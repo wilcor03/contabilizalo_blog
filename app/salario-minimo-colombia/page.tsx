@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
 import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import NormativeStatusBanner from '@/components/NormativeStatusBanner';
+import ShareBar from '@/components/ShareBar';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
@@ -212,6 +213,12 @@ export default function SalarioMinimoColombiaPage() {
               {LABOR_REVIEWED_AT}.
             </p>
           </section>
+
+          <ShareBar
+            title={PAGE_TITLE}
+            url="/salario-minimo-colombia"
+            lead="Comparte esta consulta"
+          />
 
           <section className="mt-10">
             <h2 className="section-title--ruled">Valores 2026</h2>

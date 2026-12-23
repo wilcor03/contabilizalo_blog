@@ -1,3 +1,5 @@
+import { getContentRefresh } from '@/lib/contentRefresh';
+
 /**
  * Overlays SEO oleada 2 — se aplican en render sobre posts Sanity/local
  * (útil cuando aún no hay SANITY_API_TOKEN de escritura).
@@ -130,6 +132,25 @@ confirma casillas y fechas en la normativa vigente.</p>
 <h3>¿Sirve un Excel como declaración?</h3>
 <p>No: el Excel ayuda a <em>calcular</em>; la declaración oficial se presenta en los canales DIAN.</p>`,
   },
+  'que-es-el-rut-registro-unico-tributario': {
+    title: 'Qué es el RUT y para qué sirve',
+    seoTitle: 'RUT DIAN: qué es, para qué sirve y quién debe inscribirse',
+    seoDescription:
+      'El RUT es el registro de la DIAN donde quedan el NIT y las obligaciones tributarias. Sirve para declarar, facturar y retener. Consulta vigente 2026.',
+    seoKeywords: [
+      'qué es el rut',
+      'rut dian',
+      'registro unico tributario',
+      'para qué sirve el rut',
+    ],
+    leadHtml: `<p><strong>Respuesta rápida:</strong> el <strong>RUT</strong> es el Registro Único Tributario de la DIAN. Allí quedan inscritos el NIT y las responsabilidades: renta, IVA, retención u otras. Sin esa inscripción no puedes cumplir varias obligaciones formales.</p>
+<p>El último dígito del NIT, sin el dígito de verificación, define muchas fechas. Vencimientos de enero 2027: <a href="/vencimientos-dian-enero-2027">tabla por NIT</a>.</p>`,
+    faqHtml: `<h2>Preguntas frecuentes</h2>
+<h3>¿El RUT y el NIT son lo mismo?</h3>
+<p>El NIT es el número. El RUT es el registro donde ese número queda asociado a tus datos y responsabilidades.</p>
+<h3>¿Toda persona natural debe tener RUT?</h3>
+<p>Deben inscribirse quienes la norma obliga, por ejemplo responsables de IVA, declarantes o agentes de retención. Si solo necesitas el número para un trámite, confirma en la DIAN si ya estás inscrito.</p>`,
+  },
   '9-contabilizacion-de-gastos-pagados-por-anticipado': {
     title: 'Contabilización de gastos pagados por anticipado',
     seoTitle: 'Gastos pagados por anticipado — asiento y amortización',
@@ -160,6 +181,8 @@ export function getGscWaveOverlay(slug: string): GscWaveOverlay | undefined {
 
 /** Inyecta lead+FAQ si el HTML aún no trae el marcador de oleada. */
 export function applyGscWaveBodyHtml(slug: string, bodyHtml: string | undefined): string {
+  const refresh = getContentRefresh(slug);
+  if (refresh) return refresh.bodyHtml;
   const overlay = getGscWaveOverlay(slug);
   const body = bodyHtml || '';
   if (!overlay) return body;
@@ -182,6 +205,17 @@ export function applyGscWaveToPost<T extends {
 }>(post: T): T {
   const slug = post.slug?.current;
   if (!slug) return post;
+  const refresh = getContentRefresh(slug);
+  if (refresh) {
+    return {
+      ...post,
+      title: refresh.title,
+      seoTitle: refresh.seoTitle,
+      seoDescription: refresh.seoDescription,
+      seoKeywords: refresh.seoKeywords,
+      bodyHtml: refresh.bodyHtml,
+    };
+  }
   const overlay = getGscWaveOverlay(slug);
   if (!overlay) return post;
   return {
