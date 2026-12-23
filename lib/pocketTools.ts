@@ -112,7 +112,7 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
   {
     href: '/iva-compras-shein-temu-colombia',
     title: 'IVA en compras de Shein y Temu',
-    description: 'Qué se paga hoy según origen y valor del envío.',
+    description: 'Shein y Temu desde China: el tope de USD 200 no quita el IVA.',
     badge: 'IVA',
   },
   {

@@ -96,7 +96,7 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
   {
     href: '/iva-compras-shein-temu-colombia',
     title: 'IVA Shein y Temu',
-    description: 'Qué se paga hoy en compras del exterior.',
+    description: 'Si Shein o Temu te cobran IVA y cuándo no hay arancel.',
   },
   {
     href: '/documento-soporte-dian',
