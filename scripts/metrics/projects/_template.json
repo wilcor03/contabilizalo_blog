@@ -1,0 +1,11 @@
+{
+  "id": "mi-proyecto",
+  "display_name": "Mi Proyecto",
+  "site_url": "https://ejemplo.com",
+  "gsc_site_url": "sc-domain:ejemplo.com",
+  "ga4_property_id": "000000000",
+  "youtube_channel_id": "",
+  "watch_paths": [],
+  "baselines": {},
+  "notes": "Copia este archivo a <id>.json y rellena. El mismo service account de GCP puede leer varios proyectos si le das acceso en cada GSC/GA4."
+}

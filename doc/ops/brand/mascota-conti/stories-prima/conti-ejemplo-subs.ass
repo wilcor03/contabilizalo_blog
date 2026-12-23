@@ -1,0 +1,19 @@
+﻿[Script Info]
+Title: Conti ejemplo
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial Black,66,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,6,0,2,50,50,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.80,TikTok,,0,0,0,,{\fad(120,120)}{\k26}Conti {\k22}dice: {\k28}mira {\k22}un {\k34}ejemplo
+Dialogue: 0,0:00:02.80,0:00:05.00,TikTok,,0,0,0,,{\fad(100,100)}{\k28}Base {\k40}2 {\k36}millones
+Dialogue: 0,0:00:05.00,0:00:07.20,TikTok,,0,0,0,,{\fad(100,100)}{\k24}por {\k30}180 {\k32}días
+Dialogue: 0,0:00:07.20,0:00:09.40,TikTok,,0,0,0,,{\fad(100,100)}{\k26}entre {\k30}360
+Dialogue: 0,0:00:09.40,0:00:12.00,TikTok,,0,0,0,,{\fad(100,150)}{\k28}te {\k30}salen {\k28}cerca {\k22}de {\k26}1 {\k36}millón

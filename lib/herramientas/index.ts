@@ -10,4 +10,5 @@ export * from './uvt';
 export * from './calendario-tributario';
 export * from './puc';
 export * from './retencion-asientos';
+export * from './soat-moto';
 export * from './catalog';

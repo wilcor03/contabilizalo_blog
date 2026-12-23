@@ -1,0 +1,195 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Contabilizalo//Review Schedule//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Contabilizalo revisiones
+X-WR-TIMEZONE:America/Bogota
+BEGIN:VEVENT
+UID:goal-adsense-6m@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;VALUE=DATE:20261215
+DTEND;VALUE=DATE:20270616
+SUMMARY:Meta AdSense web $40 en 6 meses
+DESCRIPTION:Meta $40 AdSense web. Doc: doc/ops/meta-adsense-6m.md
+END:VEVENT
+BEGIN:VEVENT
+UID:weekly-ritual@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20261222T090000
+DTEND;TZID=America/Bogota:20261222T091500
+RRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20270615T235959Z
+SUMMARY:Contabilizalo — ritual métricas (15 min)
+DESCRIPTION:Meta AdSense web $40 (15-dic → 15-jun). Solo sitio\, no YouTube
+ .\n\n1) python scripts/metrics/run_all.py --project contabilizalo --with-a
+ dsense --baseline 2026-12-15\n2) python scripts/metrics/ritual.py --write\
+ n3) Revisar tmp/metrics/.../ritual.md + report.md + Looker (clics\, earnin
+ gs 7d)\n\nDocs: doc/ops/plan-medicion.md · doc/ops/meta-adsense-6m.md
+END:VEVENT
+BEGIN:VEVENT
+UID:2026-12-29-checkpoint@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20261229T090000
+DTEND;TZID=America/Bogota:20261229T092500
+SUMMARY:Contabilizalo — revisión +14d oleadas
+DESCRIPTION:Sondeo +14d post-oleada/canónica.\n\nMirar: Δ watch_paths GSC\,
+  AdSense 7d\, cliffs.\nComandos: run_all --with-adsense --baseline 2026-12
+ -15 + ritual.py\nMeta: doc/ops/meta-adsense-6m.md
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-12-checkpoint@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270112T090000
+DTEND;TZID=America/Bogota:20270112T093000
+SUMMARY:Contabilizalo — revisión +28d oleadas / SMMLV
+DESCRIPTION:Sondeo +28d. Enero = ventana SMMLV.\nSemáforo: mes ene rumbo ≥ 
+ $5–6 AdSense web.\nrun_all + ritual\; actualizar backlog-crecimiento.md
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-01-26-monthly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270126T090000
+DTEND;TZID=America/Bogota:20270126T094000
+SUMMARY:Contabilizalo — revisión mensual AdSense
+DESCRIPTION:Mensual: analyze_adsense_history.py --publish-doc + run_all + r
+ itual.\nComparar acumulado desde 2026-12-15 vs track $40.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-09-biweekly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270209T090000
+DTEND;TZID=America/Bogota:20270209T092000
+SUMMARY:Contabilizalo — revisión quincenal
+DESCRIPTION:Tools UVT en GSC\; units in-article. run_all + ritual.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-02-23-monthly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270223T090000
+DTEND;TZID=America/Bogota:20270223T094000
+SUMMARY:Contabilizalo — revisión mensual AdSense
+DESCRIPTION:Mensual + decidir oleada 3 si CTR bajo. Run-rate objetivo ≥ $6/
+ mes.\nanalyze_adsense_history.py --publish-doc
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-16-mid-goal@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270316T090000
+DTEND;TZID=America/Bogota:20270316T094500
+SUMMARY:Contabilizalo — MITAD de meta AdSense ($40)
+DESCRIPTION:Mitad de ventana. Acumulado esperado ~$15–20 si vas en track.\n
+ Ajustar P0 en backlog-crecimiento.md. Ventana renta/topes.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-03-30-biweekly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270330T090000
+DTEND;TZID=America/Bogota:20270330T092000
+SUMMARY:Contabilizalo — revisión quincenal (renta)
+DESCRIPTION:Tráfico renta PN / topes. run_all + ritual.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-13-monthly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270413T090000
+DTEND;TZID=America/Bogota:20270413T094000
+SUMMARY:Contabilizalo — revisión mensual (renta plazos)
+DESCRIPTION:Mensual en temporada renta. Run-rate objetivo ≥ $7–8/mes.\nanal
+ yze_adsense_history.py --publish-doc
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-04-27-biweekly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270427T090000
+DTEND;TZID=America/Bogota:20270427T092000
+SUMMARY:Contabilizalo — revisión quincenal
+DESCRIPTION:Δ vs baseline recovery. run_all + ritual.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-05-18-monthly@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270518T090000
+DTEND;TZID=America/Bogota:20270518T093500
+SUMMARY:Contabilizalo — revisión mensual AdSense
+DESCRIPTION:Mayo suele enfriar (histórico). No paniquear por un mes flojo.\
+ nanalyze_adsense_history.py --publish-doc
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-01-pre-close@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270601T090000
+DTEND;TZID=America/Bogota:20270601T093000
+SUMMARY:Contabilizalo — pre-cierre meta 6m
+DESCRIPTION:Proyectar acumulado a 2027-06-15. Ajustes de último tramo.
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-06-15-goal-close@contabilizalo
+DTSTAMP:20261215T202323Z
+DTSTART;TZID=America/Bogota:20270615T090000
+DTEND;TZID=America/Bogota:20270615T094500
+SUMMARY:Contabilizalo — CIERRE meta AdSense web $40
+DESCRIPTION:Cierre: total earnings web 2026-12-15→2027-06-15 vs meta $40 (r
+ ango $35–45).\nanalyze_adsense_history.py --publish-doc + anotar resultado
+  en meta-adsense-6m.md
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:Recordatorio Contabilizalo
+END:VALARM
+END:VEVENT
+END:VCALENDAR

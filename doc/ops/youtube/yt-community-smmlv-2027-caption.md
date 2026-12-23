@@ -28,4 +28,12 @@ https://contabilizalo.com/salario-minimo-2027
 
 ## Nota
 
-YouTube no permite Community posts por API. Publicar en Studio → Publicaciones con la imagen de esta carpeta.
+YouTube no permite Community posts por API. Publicar en Studio → **Crear → Crear publicación** con la imagen de esta carpeta.
+
+## Banner del canal (Channel Art)
+
+Aplicado vía API el 2026-12-15:
+
+- Archivo: `yt-channel-banner-smmlv-2027-2560x1440.jpg`
+- Script: `python scripts/metrics/youtube_update_banner.py --image ... --apply`
+- Canal: ContabilizaloCom (`UCHsu6s6tHBJFhtmYzKgnEFg`)

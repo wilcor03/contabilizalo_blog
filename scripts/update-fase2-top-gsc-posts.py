@@ -94,7 +94,7 @@ SPECS = [
                 "¿Dónde está el PUC Excel actualizado?",
                 f"Botón Descargar de este artículo → <strong>v2.0</strong>, o en "
                 f'<a href="/descargas">/descargas</a> / '
-                f'<a href="/plan-unico-de-cuentas-puc-excel-gratis">guía del hub</a>.',
+                f'<a href="/plan-unico-de-cuentas-puc-excel-gratis">guía de descargas</a>.',
             ),
             (
                 "¿El PUC Excel es NIIF oficial?",
@@ -144,7 +144,7 @@ SPECS = [
             (
                 "¿Dónde está el kardex Excel nuevo?",
                 f"En este artículo (modal v2.0) o en "
-                f'<a href="/formato-kardex-inventarios-excel-gratis">la guía del hub</a> '
+                f'<a href="/formato-kardex-inventarios-excel-gratis">la guía de descargas</a> '
                 f'y <a href="/descargas">/descargas</a>.',
             ),
             (
@@ -180,7 +180,7 @@ WAVE2 = [
             (
                 "¿Dónde descargo la versión actualizada?",
                 f"Botón <strong>Descargar</strong> → v2.0, o "
-                f'<a href="/formato-recibo-de-caja-excel-gratis">guía del hub</a> / '
+                f'<a href="/formato-recibo-de-caja-excel-gratis">guía de descargas</a> / '
                 f'<a href="/descargas">/descargas</a>.',
             ),
         ],
@@ -245,7 +245,7 @@ WAVE2 = [
             (
                 "¿Dónde está la cotización Excel actualizada?",
                 f"Botón Descargar → <strong>v2.0</strong> o "
-                f'<a href="/formato-cotizacion-excel-gratis">hub</a> / '
+                f'<a href="/formato-cotizacion-excel-gratis">la guía de descargas</a> / '
                 f'<a href="/descargas">/descargas</a>.',
             ),
             (
@@ -269,7 +269,7 @@ WAVE2 = [
         "faq": [
             (
                 "¿Cuál plantilla descargo?",
-                f"La <strong>v2.0</strong> del hub "
+                f"La <strong>v2.0</strong> de la sección de descargas "
                 f'<a href="/plantilla-liquidacion-contrato-trabajo-excel">liquidación</a> '
                 f'o desde <a href="/descargas">/descargas</a>.',
             ),
@@ -313,7 +313,7 @@ WAVE2 = [
         "seoTitle": "Menú personalizado en Excel con VBA — macro gratis",
         "seoDescription": (
             f"Descarga la macro de menú personalizado / ventana flotante en Excel ({YEAR}). "
-            "Archivo .xlsm recomendado en el hub de descargas."
+            "Archivo .xlsm recomendado en la sección de descargas."
         )[:160],
         "faq": [
             (
@@ -322,7 +322,7 @@ WAVE2 = [
             ),
             (
                 "¿Dónde más la encuentro?",
-                f'<a href="/macro-excel-menu-personalizado-vba">Hub</a> o '
+                f'<a href="/macro-excel-menu-personalizado-vba">la guía de descargas</a> o '
                 f'<a href="/descargas">/descargas</a> → Macros.',
             ),
         ],
@@ -431,7 +431,7 @@ WAVE2 = [
         "seoTitle": "Unificar varias hojas de Excel en una sola — macro",
         "seoDescription": (
             f"Macro para unificar varias hojas de Excel en una sola ({YEAR}). "
-            "Más utilidades VBA en el hub de descargas Contabilizalo."
+            "Más utilidades VBA en la sección de descargas de Contabilizalo."
         )[:160],
         "faq": [
             (
@@ -466,7 +466,7 @@ WAVE2 = [
             ),
             (
                 "¿Un Excel reemplaza facturación electrónica?",
-                "No. Los formatos del hub son de control interno / pedagógicos.",
+                "No. Los formatos de descargas son de control interno / pedagógicos.",
             ),
         ],
         "softHub": True,

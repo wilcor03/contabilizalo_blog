@@ -1,0 +1,6 @@
+file 'conti-story-01-1080x1920.jpg'
+duration 2.2
+file 'conti-story-interactivo-1080x1920.mp4'
+file 'conti-story-03-1080x1920.jpg'
+duration 2.5
+file 'conti-story-03-1080x1920.jpg'

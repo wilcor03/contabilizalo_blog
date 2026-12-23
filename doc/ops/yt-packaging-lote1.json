@@ -1,0 +1,562 @@
+{
+  "version": 3,
+  "channel": "UCHsu6s6tHBJFhtmYzKgnEFg",
+  "note": "Lote 1 v3 — títulos alineados a YT Search terms (90d) donde hay evidencia. applyTitle=false → no cambiar título por API (sí se puede aplicar desc/tags). Base: doc/ops/report-youtube-search-terms-latest.md",
+  "videos": [
+    {
+      "videoId": "pDWBtoPf1xY",
+      "newTitle": "Cómo poner contraseña a un archivo de Excel",
+      "applyTitle": true,
+      "titleEvidence": "YT Search #1: «como poner contraseña a un archivo de excel» (96% Search)",
+      "newTags": [
+        "proteger excel con contraseña",
+        "contraseña archivo excel",
+        "proteger libro excel",
+        "password excel",
+        "proteger archivo excel al abrir",
+        "desproteger excel"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción"
+        },
+        {
+          "t": "0:12",
+          "label": "Cómo poner la contraseña"
+        },
+        {
+          "t": "0:38",
+          "label": "Cómo quitarla y tips"
+        }
+      ],
+      "newDescription": "Cómo proteger un archivo de Excel con contraseña al abrir el libro — y cómo quitarla cuando ya no la necesites.\n\nSi buscas “poner contraseña a Excel”, “proteger libro” o “password archivo Excel”, este tutorial corto te muestra el flujo completo en la práctica.\n\nEn este video aprendes a:\n• Proteger el libro para que pida clave al abrirlo\n• Abrir un archivo ya protegido\n• Desproteger / eliminar la contraseña con seguridad\n\nIdeal para archivos con datos sensibles (nómina, clientes, inventarios) antes de compartirlos por correo o Drive.\n\n⏱️ Capítulos\n\n0:00 Introducción\n0:12 Cómo poner la contraseña\n0:38 Cómo quitarla y tips\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Excel #Contraseña #Contabilizalo\n"
+    },
+    {
+      "videoId": "8t4N5X79jkI",
+      "newTitle": "Cómo separar datos de una celda en Excel (texto en columnas)",
+      "applyTitle": true,
+      "titleEvidence": "YT Search #1+#2: separar datos de una celda / texto en columnas (84% Search)",
+      "newTags": [
+        "texto en columnas excel",
+        "separar texto en columnas",
+        "separar datos en excel",
+        "texto delimitado excel",
+        "dividir celdas excel",
+        "datos texto en columnas"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción"
+        },
+        {
+          "t": "0:35",
+          "label": "Abrir Texto en columnas"
+        },
+        {
+          "t": "1:30",
+          "label": "Separar por delimitador"
+        },
+        {
+          "t": "2:40",
+          "label": "Revisar resultado y tips"
+        }
+      ],
+      "newDescription": "Cómo usar la herramienta Texto en columnas de Excel para separar textos o datos pegados en una sola celda y dejarlos en columnas distintas.\n\nMuy útil cuando pegaste listados separados por coma, punto y coma, espacio o ancho fijo y necesitas filtrar, ordenar o hacer tablas dinámicas.\n\nEn este video verás:\n• Dónde está Datos → Texto en columnas\n• Separar por delimitadores (coma, espacio, etc.)\n• Opción de ancho fijo\n• Cómo dejar cada valor listo en su celda\n\n📄 Artículo y práctica:\nhttps://contabilizalo.com/separar-texto-de-una-celda-en-diferentes-columnas-de-excel\n\n⏱️ Capítulos\n\n0:00 Introducción\n0:35 Abrir Texto en columnas\n1:30 Separar por delimitador\n2:40 Revisar resultado y tips\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Excel #TextoEnColumnas #Contabilizalo\n"
+    },
+    {
+      "videoId": "Jcfzt_Cw6pw",
+      "newTitle": "Plantilla de inventario en Excel gratis (ADMIX)",
+      "applyTitle": true,
+      "titleEvidence": "YT Search #1: «plantilla de inventario en excel gratis» (88% Search); desbloquear va en descripción",
+      "newTags": [
+        "plantilla inventarios excel",
+        "control de inventarios excel",
+        "desbloquear plantilla excel",
+        "ADMIX inventarios",
+        "inventarios en excel",
+        "kardex excel"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Qué es ADMIX"
+        },
+        {
+          "t": "0:25",
+          "label": "Desbloquear la plantilla"
+        },
+        {
+          "t": "1:05",
+          "label": "Primeros pasos"
+        }
+      ],
+      "newDescription": "Cómo desbloquear y empezar a usar la plantilla Excel ADMIX para control de inventarios (entradas, salidas y saldos).\n\nSi descargaste ADMIX y Excel o Windows te bloquea el archivo, aquí ves el paso a paso para habilitarla y comenzar a registrar movimientos.\n\nEn el video:\n• Qué es ADMIX y para qué sirve\n• Cómo desbloquear / habilitar la plantilla\n• Primeros pasos para usarla en inventarios\n\nEn la práctica también verás cómo desbloquear/habilitar la plantilla si Excel la bloquea al descargar.\n\n📥 Descargar ADMIX:\nhttps://contabilizalo.com/admix\n\n📄 Guía de la plantilla:\nhttps://contabilizalo.com/plantilla-admix-inventarios-excel-gratis?utm_source=youtube&utm_medium=description&utm_campaign=hub-descargas\n\n⏱️ Capítulos\n\n0:00 Qué es ADMIX\n0:25 Desbloquear la plantilla\n1:05 Primeros pasos\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Excel #Inventarios #Contabilizalo\n"
+    },
+    {
+      "videoId": "KlGfKsz5xGQ",
+      "newTitle": "Nómina 2026 Colombia — curso gratis en video",
+      "applyTitle": true,
+      "titleEvidence": "YT Search: «nomina», «nomina 2026 colombia», «nomina 2026» (83% Search)",
+      "newTags": [
+        "curso nómina colombia",
+        "curso laboral gratis",
+        "nómina colombia",
+        "ley laboral colombia",
+        "devengos nómina",
+        "taller de nómina"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción al curso"
+        },
+        {
+          "t": "0:10",
+          "label": "De qué trata la serie"
+        },
+        {
+          "t": "0:18",
+          "label": "Cómo seguir los videos"
+        }
+      ],
+      "newDescription": "Presentación del curso gratis de nómina y derecho laboral colombiano en Contabilizalo.\n\nEn la serie veremos temas como: qué constituye salario, devengos, licencias, auxilios, retención en la fuente a trabajadores y liquidaciones básicas — siempre con enfoque práctico para Colombia.\n\nEmpieza aquí y continúa con la playlist / índice:\nhttps://contabilizalo.com/curso-nomina-y-laboral-gratis-en-video-online\n\nTambién te sirve:\n• Salario mínimo: https://contabilizalo.com/salario-minimo-colombia\n• Formato de nómina: https://contabilizalo.com/formato-nomina-excel-gratis-colombia?utm_source=youtube&utm_medium=description&utm_campaign=hub-descargas\n• Formatos de nómina: https://contabilizalo.com/descargas\n\n⏱️ Capítulos\n\n0:00 Introducción al curso\n0:10 De qué trata la serie\n0:18 Cómo seguir los videos\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Nómina #Laboral #Contabilizalo\n"
+    },
+    {
+      "videoId": "DIeHlsWMZZQ",
+      "newTitle": "Cómo desbloquear macros en Excel (riesgo de seguridad)",
+      "applyTitle": true,
+      "titleEvidence": "YT Search #1+#2: desbloquear macros / mensaje Microsoft bloqueó ejecución (81% Search)",
+      "newTags": [
+        "riesgo de seguridad excel",
+        "desbloquear macros excel",
+        "habilitar macros excel",
+        "excel archivo bloqueado",
+        "macros descargadas internet",
+        "desbloquear archivo excel"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "El mensaje Riesgo de seguridad"
+        },
+        {
+          "t": "0:45",
+          "label": "Desbloquear en Propiedades"
+        },
+        {
+          "t": "2:00",
+          "label": "Habilitar macros"
+        },
+        {
+          "t": "3:30",
+          "label": "Cierre y tips"
+        }
+      ],
+      "newDescription": "Cómo quitar el aviso “Riesgo de seguridad: Microsoft ha bloqueado las macros” cuando abres un Excel descargado de internet.\n\nWindows marca muchos archivos de la red como no seguros; por eso Excel bloquea macros aunque la plantilla sea legítima (por ejemplo formatos de Contabilizalo).\n\nPaso a paso verás:\n• Por qué aparece el bloqueo\n• Cómo desbloquear el archivo en Propiedades\n• Cómo habilitar macros cuando confías en el origen\n\n⚠️ Solo desbloquea archivos de fuentes de confianza.\n\n📥 Plantillas Contabilizalo: https://contabilizalo.com/descargas?utm_source=youtube&utm_medium=description&utm_campaign=hub-descargas\n\n⏱️ Capítulos\n\n0:00 El mensaje Riesgo de seguridad\n0:45 Desbloquear en Propiedades\n2:00 Habilitar macros\n3:30 Cierre y tips\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Excel #Macros #Contabilizalo\n"
+    },
+    {
+      "videoId": "c8SmyZrLkHE",
+      "newTitle": "Clasificación de las empresas (contabilidad)",
+      "applyTitle": true,
+      "titleEvidence": "YT Search: «clasificacion de las empresas» (solo 8% Search → bajo impacto; opcional)",
+      "newTags": [
+        "clasificación de empresas colombia",
+        "tipos de empresa",
+        "clasificación por tamaño empresa",
+        "mipymes colombia",
+        "contabilidad básica",
+        "curso contabilidad gratis"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción"
+        },
+        {
+          "t": "1:30",
+          "label": "Clasificación por actividad"
+        },
+        {
+          "t": "3:00",
+          "label": "Clasificación por tamaño"
+        },
+        {
+          "t": "6:00",
+          "label": "Cooperativas y otras formas"
+        },
+        {
+          "t": "8:00",
+          "label": "Resumen"
+        }
+      ],
+      "newDescription": "Cómo se clasifican las empresas: por actividad económica, por tamaño (micro, pequeña, mediana…), por número de propietarios, por ánimo de lucro y otras formas que verás en el video.\n\nEs una base del curso de contabilidad de Contabilizalo: sirve para entender reportes, obligaciones y el lenguaje que usan DIAN, cámaras de comercio y estados financieros.\n\nAl terminar sabrás distinguir criterios de clasificación y por qué importan en la práctica contable y empresarial en Colombia.\n\n⏱️ Capítulos\n\n0:00 Introducción\n1:30 Clasificación por actividad\n3:00 Clasificación por tamaño\n6:00 Cooperativas y otras formas\n8:00 Resumen\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #Empresas #Contabilizalo\n"
+    },
+    {
+      "videoId": "ERObuaQ2fuo",
+      "newTitle": "Qué es la cuenta T en contabilidad",
+      "applyTitle": true,
+      "titleEvidence": "YT Search: «cuenta t» (pocas vistas Search; título limpio OK)",
+      "newTags": [
+        "cuenta t contabilidad",
+        "qué es la cuenta t",
+        "esquema cuenta t",
+        "ejemplo cuenta t",
+        "débito y crédito",
+        "debe y haber"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Qué es la cuenta T"
+        },
+        {
+          "t": "0:45",
+          "label": "Elementos: debe y haber"
+        },
+        {
+          "t": "1:50",
+          "label": "Ejemplo y cierre"
+        }
+      ],
+      "newDescription": "Qué es la cuenta T en contabilidad, cómo se dibuja y qué significan el debe (débito) y el haber (crédito).\n\nSi estás empezando contabilidad, la cuenta T es el esquema más simple para entender movimientos antes de pasar al libro diario o al software.\n\nEn este video:\n• Definición de la cuenta T\n• Partes que la conforman\n• Cómo se usa para analizar aumentos y disminuciones\n\n⏱️ Capítulos\n\n0:00 Qué es la cuenta T\n0:45 Elementos: debe y haber\n1:50 Ejemplo y cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #CuentaT #Contabilizalo\n"
+    },
+    {
+      "videoId": "EPgV5mNoWew",
+      "newTitle": "Cómo diligenciar el formulario 300 de IVA DIAN (paso a paso)",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API pese a 66% Search (umbral/privacidad). Título propuesto = limpieza del actual; aplicar solo si aceptas hipótesis.",
+      "newTags": [
+        "formulario 300 dian",
+        "diligenciar formulario iva",
+        "cómo llenar formulario 300",
+        "iva colombia",
+        "formulario iva excel",
+        "liquidar iva dian"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Liquidar IVA — presentación"
+        },
+        {
+          "t": "2:00",
+          "label": "Periodos y marco del formulario"
+        },
+        {
+          "t": "4:00",
+          "label": "Datos y pestaña detalle"
+        },
+        {
+          "t": "8:00",
+          "label": "Ingresos, exclusiones y generados"
+        },
+        {
+          "t": "10:00",
+          "label": "Balance de comprobación"
+        },
+        {
+          "t": "14:00",
+          "label": "Casillas e IVA generado"
+        },
+        {
+          "t": "18:00",
+          "label": "IVA descontable"
+        },
+        {
+          "t": "22:00",
+          "label": "Renglones de compras / 71"
+        },
+        {
+          "t": "26:00",
+          "label": "Redondeo, firma y cierre"
+        }
+      ],
+      "newDescription": "Cómo diligenciar el formulario 300 de IVA (DIAN) paso a paso, usando Excel y partiendo de un balance de comprobación y el detalle de operaciones.\n\nIdeal si buscas “cómo llenar el formulario 300”, “liquidar IVA Colombia” o un ejemplo claro con renglones y redondeos.\n\nEn el recorrido verás:\n• Periodos y estructura del formulario\n• Ingresos gravados, exclusiones y devoluciones\n• IVA generado vs IVA descontable\n• Compras a distintas tarifas\n• Redondeos y revisión final\n\n📄 Guía en el sitio:\nhttps://contabilizalo.com/como-liquidar-y-diligenciar-el-formulario-300-de-iva-paso-a-paso\n\nNota: verifica siempre la versión vigente del formulario y las tarifas del periodo en la DIAN.\n\n⏱️ Capítulos\n\n0:00 Liquidar IVA — presentación\n2:00 Periodos y marco del formulario\n4:00 Datos y pestaña detalle\n8:00 Ingresos, exclusiones y generados\n10:00 Balance de comprobación\n14:00 Casillas e IVA generado\n18:00 IVA descontable\n22:00 Renglones de compras / 71\n26:00 Redondeo, firma y cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#IVA #DIAN #Formulario300 #Contabilizalo\n"
+    },
+    {
+      "videoId": "0zlGzKh-SD0",
+      "newTitle": "Qué son las sociedades comerciales en Colombia",
+      "applyTitle": true,
+      "titleEvidence": "YT Search: «sociedades comerciales en colombia»",
+      "newTags": [
+        "sociedades comerciales",
+        "sociedades mercantiles",
+        "tipos de sociedad",
+        "sociedad de capital",
+        "sociedad por acciones simplificada",
+        "SAS colombia"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción"
+        },
+        {
+          "t": "1:30",
+          "label": "Tipos y panorama"
+        },
+        {
+          "t": "3:00",
+          "label": "Constitución de una sociedad"
+        },
+        {
+          "t": "4:30",
+          "label": "Socios y estructuras"
+        },
+        {
+          "t": "7:30",
+          "label": "Beneficios de la SAS"
+        },
+        {
+          "t": "9:00",
+          "label": "Formales e informales"
+        },
+        {
+          "t": "10:30",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Qué son las sociedades comerciales (mercantiles): diferencia entre sociedades de capital y de personas, constitución, número de socios y causales de liquidación — en lenguaje claro.\n\nTambién tocamos formas frecuentes en Colombia (incluida la SAS) y por qué la formalidad importa frente a negocios informales.\n\nPensado para estudiantes de contabilidad y para quienes están creando empresa.\n\n⏱️ Capítulos\n\n0:00 Introducción\n1:30 Tipos y panorama\n3:00 Constitución de una sociedad\n4:30 Socios y estructuras\n7:30 Beneficios de la SAS\n9:00 Formales e informales\n10:30 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #Sociedades #Contabilizalo\n"
+    },
+    {
+      "videoId": "EPcdRqyKivg",
+      "newTitle": "Integrar HTML con Excel (Script Lab) — Excel con superpoderes",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API (44% Search). No retitular hasta tener query.",
+      "newTags": [
+        "html con excel",
+        "script lab excel",
+        "excel html css",
+        "integrar html excel",
+        "excel avanzado",
+        "office add-ins"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción al vivo"
+        },
+        {
+          "t": "8:00",
+          "label": "Primeros pasos con Script Lab"
+        },
+        {
+          "t": "20:00",
+          "label": "HTML básico dentro de Excel"
+        },
+        {
+          "t": "35:00",
+          "label": "CSS e interfaz"
+        },
+        {
+          "t": "50:00",
+          "label": "Ejemplos prácticos"
+        },
+        {
+          "t": "1:00:00",
+          "label": "Tips y preguntas"
+        },
+        {
+          "t": "1:05:00",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Clase en vivo: cómo integrar HTML y CSS con Excel usando Script Lab para crear interfaces y contenido que interactúa con los datos del libro.\n\nSi Excel se te queda corto para pantallas o prototipos, esta sesión muestra el camino para combinar la hoja de cálculo con web básica.\n\nRecorrido aproximado:\n• Qué es Script Lab y cómo instalarlo/usarlo\n• HTML/CSS aplicado al entorno de Excel\n• Ideas prácticas y ejemplos\n• Tips de la sesión en vivo\n\n🔗 Contabilizalo y más Excel: https://contabilizalo.com\n\n⏱️ Capítulos\n\n0:00 Introducción al vivo\n8:00 Primeros pasos con Script Lab\n20:00 HTML básico dentro de Excel\n35:00 CSS e interfaz\n50:00 Ejemplos prácticos\n1:00:00 Tips y preguntas\n1:05:00 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Excel #HTML #ScriptLab #Contabilizalo\n"
+    },
+    {
+      "videoId": "QRnzxWO6uok",
+      "newTitle": "Curso de contabilidad gratis desde cero",
+      "applyTitle": true,
+      "titleEvidence": "YT Search: «curso contabilidad» / «curso de contabilidad desde cero»",
+      "newTags": [
+        "curso de contabilidad gratis",
+        "aprender contabilidad",
+        "contabilidad básica",
+        "curso contabilidad online",
+        "contabilidad colombia",
+        "taller de contabilidad"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Bienvenida al curso"
+        },
+        {
+          "t": "0:35",
+          "label": "Qué vas a aprender"
+        },
+        {
+          "t": "1:15",
+          "label": "Cómo seguir la serie"
+        }
+      ],
+      "newDescription": "Presentación del curso gratis de contabilidad de Contabilizalo: videos claros para aprender desde cero.\n\nLa ruta típica en el canal incluye: cuenta T, cuentas contables, clasificación de empresas, sociedades, asientos y temas tributarios/laborales.\n\nSi llegaste buscando “curso de contabilidad gratis” o “aprender contabilidad online”, empieza aquí y continúa con los siguientes números de la serie en el canal.\n\n⏱️ Capítulos\n\n0:00 Bienvenida al curso\n0:35 Qué vas a aprender\n1:15 Cómo seguir la serie\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #CursoGratis #Contabilizalo\n"
+    },
+    {
+      "videoId": "1VFhL052RzI",
+      "newTitle": "Qué pagos constituyen salario según la ley (Colombia)",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API (4% Search). Bajo impacto; no priorizar retítulo.",
+      "newTags": [
+        "qué constituye salario",
+        "pagos salariales colombia",
+        "salario según la ley",
+        "nómina colombia",
+        "factor prestacional",
+        "ley laboral colombia"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Qué es salario para la ley"
+        },
+        {
+          "t": "1:30",
+          "label": "Pagos que sí constituyen salario"
+        },
+        {
+          "t": "3:30",
+          "label": "Matices y pagos especiales"
+        },
+        {
+          "t": "5:30",
+          "label": "Por qué importa en nómina"
+        },
+        {
+          "t": "6:30",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Qué pagos constituyen salario según la ley laboral en Colombia y por qué es clave para liquidar nómina, prestaciones, seguridad social y retenciones.\n\nEntender el factor salarial evita errores al clasificar bonos, auxilios y pagos no salariales.\n\nComplementa con:\n• Curso nómina: https://contabilizalo.com/curso-nomina-y-laboral-gratis-en-video-online\n• Salario mínimo: https://contabilizalo.com/salario-minimo-colombia\n• Formatos: https://contabilizalo.com/descargas\n\nVerifica siempre la norma vigente y tu caso particular (puede haber matices según el pago).\n\n⏱️ Capítulos\n\n0:00 Qué es salario para la ley\n1:30 Pagos que sí constituyen salario\n3:30 Matices y pagos especiales\n5:30 Por qué importa en nómina\n6:30 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Nómina #Laboral #Salario #Contabilizalo\n"
+    },
+    {
+      "videoId": "p7v6RjcSKQs",
+      "newTitle": "Quiénes deben aplicar NIIF en Colombia (grupos 1, 2 y 3)",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API. Mantener título actual hasta tener query.",
+      "newTags": [
+        "niif colombia",
+        "quiénes aplican niif",
+        "grupos niif 1 2 3",
+        "niif para pymes",
+        "normas internacionales contabilidad",
+        "contabilidad colombia"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Introducción NIIF en Colombia"
+        },
+        {
+          "t": "3:00",
+          "label": "Marco general"
+        },
+        {
+          "t": "8:00",
+          "label": "Criterios de clasificación"
+        },
+        {
+          "t": "12:00",
+          "label": "Grupo 1"
+        },
+        {
+          "t": "15:00",
+          "label": "Grupo 2"
+        },
+        {
+          "t": "17:00",
+          "label": "Grupo 3 / PYMES"
+        },
+        {
+          "t": "20:00",
+          "label": "Cómo ubicar tu grupo"
+        },
+        {
+          "t": "23:00",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Quiénes deben aplicar NIIF en Colombia y cómo se dividen los grupos 1, 2 y 3: criterios para saber en qué grupo estás y qué marco te aplica.\n\nSi buscas “NIIF Colombia”, “grupos NIIF” o “NIIF para PYMES”, este video ordena el panorama sin jerga innecesaria.\n\nVerás:\n• Por qué existen grupos\n• Diferencias generales entre 1, 2 y 3\n• Pistas prácticas para clasificar la entidad\n\nNota: la clasificación puede depender de normas y decretos vigentes; confirma con tu contador el grupo exacto.\n\n⏱️ Capítulos\n\n0:00 Introducción NIIF en Colombia\n3:00 Marco general\n8:00 Criterios de clasificación\n12:00 Grupo 1\n15:00 Grupo 2\n17:00 Grupo 3 / PYMES\n20:00 Cómo ubicar tu grupo\n23:00 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#NIIF #Contabilidad #Contabilizalo\n"
+    },
+    {
+      "videoId": "qyS7R_yhV1Q",
+      "newTitle": "Provisión de cartera: qué es y tipos (contabilidad)",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API pese a 81% Search. No retitular a ciegas; limpia numeración «61-» solo con OK tuyo.",
+      "newTags": [
+        "provisión de cartera",
+        "tipos de provisión de cartera",
+        "deterioro de cartera",
+        "cuentas por cobrar",
+        "contabilidad cartera",
+        "provisiones contables"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Cuentas por cobrar y riesgo"
+        },
+        {
+          "t": "1:30",
+          "label": "Cuenta de provisión"
+        },
+        {
+          "t": "3:00",
+          "label": "Métodos y porcentajes"
+        },
+        {
+          "t": "6:00",
+          "label": "Ejemplo de cálculo"
+        },
+        {
+          "t": "8:00",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Qué es la provisión de cartera (deterioro de cuentas por cobrar), por qué se reconoce y qué enfoques/tipos se usan en la práctica contable.\n\nIncluye la lógica de la cuenta de provisión, criterios porcentuales y un ejemplo de cálculo para aterrizar el asiento.\n\nÚtil para estudiantes y para contabilidades de pymes con clientes a crédito.\n\n⏱️ Capítulos\n\n0:00 Cuentas por cobrar y riesgo\n1:30 Cuenta de provisión\n3:00 Métodos y porcentajes\n6:00 Ejemplo de cálculo\n8:00 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #Cartera #Provisión #Contabilizalo\n"
+    },
+    {
+      "videoId": "WRcYWbKafTg",
+      "newTitle": "Cuentas contables: qué son y cómo se clasifican",
+      "applyTitle": false,
+      "titleEvidence": "SIN término Search API (2% Search). Bajo impacto.",
+      "newTags": [
+        "cuentas contables",
+        "qué son las cuentas contables",
+        "clasificación cuentas contables",
+        "plan de cuentas",
+        "PUC colombia",
+        "contabilidad básica"
+      ],
+      "chapters": [
+        {
+          "t": "0:00",
+          "label": "Qué es una cuenta contable"
+        },
+        {
+          "t": "1:30",
+          "label": "Clases del plan de cuentas"
+        },
+        {
+          "t": "4:30",
+          "label": "Activo, pasivo y patrimonio"
+        },
+        {
+          "t": "7:30",
+          "label": "Ingresos y gastos"
+        },
+        {
+          "t": "10:30",
+          "label": "Subcuentas y estructura"
+        },
+        {
+          "t": "13:00",
+          "label": "Cierre"
+        }
+      ],
+      "newDescription": "Qué son las cuentas contables y cómo se clasifican dentro del plan de cuentas: la base para entender asientos, balances y el lenguaje del PUC.\n\nEn el video:\n• Definición de cuenta contable\n• Clases / estructura del plan\n• Activo, pasivo, patrimonio, ingresos y gastos\n• Nivel de cuenta y subcuenta\n\nParte del curso Contabilizalo — combina bien con el video de la cuenta T.\n\n⏱️ Capítulos\n\n0:00 Qué es una cuenta contable\n1:30 Clases del plan de cuentas\n4:30 Activo, pasivo y patrimonio\n7:30 Ingresos y gastos\n10:30 Subcuentas y estructura\n13:00 Cierre\n\n🔗 Contabilizalo: https://contabilizalo.com\n📥 Formatos y descargas: https://contabilizalo.com/descargas\n\n#Contabilidad #CuentasContables #Contabilizalo\n"
+    }
+  ]
+}

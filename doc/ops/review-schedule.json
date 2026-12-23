@@ -1,0 +1,121 @@
+{
+  "project": "contabilizalo",
+  "timezone": "America/Bogota",
+  "goal": {
+    "id": "adsense-web-6m-2026-12",
+    "title": "Meta AdSense web $40 en 6 meses",
+    "start": "2026-12-15",
+    "end": "2027-06-15",
+    "target_usd": 40,
+    "range_usd": [35, 45],
+    "scope": "site_adsense_only",
+    "doc": "doc/ops/meta-adsense-6m.md"
+  },
+  "weekly_ritual": {
+    "summary": "Contabilizalo — ritual métricas (15 min)",
+    "description": "Meta AdSense web $40 (15-dic → 15-jun). Solo sitio, no YouTube.\n\n1) python scripts/metrics/run_all.py --project contabilizalo --with-adsense --baseline 2026-12-15\n2) python scripts/metrics/ritual.py --write\n3) Revisar tmp/metrics/.../ritual.md + report.md + Looker (clics, earnings 7d)\n\nDocs: doc/ops/plan-medicion.md · doc/ops/meta-adsense-6m.md",
+    "byweekday": "MO",
+    "time_start": "09:00",
+    "duration_minutes": 15,
+    "from": "2026-12-22",
+    "until": "2027-06-15"
+  },
+  "milestones": [
+    {
+      "date": "2026-12-29",
+      "summary": "Contabilizalo — revisión +14d oleadas",
+      "kind": "checkpoint",
+      "time_start": "09:00",
+      "duration_minutes": 25,
+      "description": "Sondeo +14d post-oleada/canónica.\n\nMirar: Δ watch_paths GSC, AdSense 7d, cliffs.\nComandos: run_all --with-adsense --baseline 2026-12-15 + ritual.py\nMeta: doc/ops/meta-adsense-6m.md"
+    },
+    {
+      "date": "2027-01-12",
+      "summary": "Contabilizalo — revisión +28d oleadas / SMMLV",
+      "kind": "checkpoint",
+      "time_start": "09:00",
+      "duration_minutes": 30,
+      "description": "Sondeo +28d. Enero = ventana SMMLV.\nSemáforo: mes ene rumbo ≥ $5–6 AdSense web.\nrun_all + ritual; actualizar backlog-crecimiento.md"
+    },
+    {
+      "date": "2027-01-26",
+      "summary": "Contabilizalo — revisión mensual AdSense",
+      "kind": "monthly",
+      "time_start": "09:00",
+      "duration_minutes": 40,
+      "description": "Mensual: analyze_adsense_history.py --publish-doc + run_all + ritual.\nComparar acumulado desde 2026-12-15 vs track $40."
+    },
+    {
+      "date": "2027-02-09",
+      "summary": "Contabilizalo — revisión quincenal",
+      "kind": "biweekly",
+      "time_start": "09:00",
+      "duration_minutes": 20,
+      "description": "Tools UVT en GSC; units in-article. run_all + ritual."
+    },
+    {
+      "date": "2027-02-23",
+      "summary": "Contabilizalo — revisión mensual AdSense",
+      "kind": "monthly",
+      "time_start": "09:00",
+      "duration_minutes": 40,
+      "description": "Mensual + decidir oleada 3 si CTR bajo. Run-rate objetivo ≥ $6/mes.\nanalyze_adsense_history.py --publish-doc"
+    },
+    {
+      "date": "2027-03-16",
+      "summary": "Contabilizalo — MITAD de meta AdSense ($40)",
+      "kind": "mid_goal",
+      "time_start": "09:00",
+      "duration_minutes": 45,
+      "description": "Mitad de ventana. Acumulado esperado ~$15–20 si vas en track.\nAjustar P0 en backlog-crecimiento.md. Ventana renta/topes."
+    },
+    {
+      "date": "2027-03-30",
+      "summary": "Contabilizalo — revisión quincenal (renta)",
+      "kind": "biweekly",
+      "time_start": "09:00",
+      "duration_minutes": 20,
+      "description": "Tráfico renta PN / topes. run_all + ritual."
+    },
+    {
+      "date": "2027-04-13",
+      "summary": "Contabilizalo — revisión mensual (renta plazos)",
+      "kind": "monthly",
+      "time_start": "09:00",
+      "duration_minutes": 40,
+      "description": "Mensual en temporada renta. Run-rate objetivo ≥ $7–8/mes.\nanalyze_adsense_history.py --publish-doc"
+    },
+    {
+      "date": "2027-04-27",
+      "summary": "Contabilizalo — revisión quincenal",
+      "kind": "biweekly",
+      "time_start": "09:00",
+      "duration_minutes": 20,
+      "description": "Δ vs baseline recovery. run_all + ritual."
+    },
+    {
+      "date": "2027-05-18",
+      "summary": "Contabilizalo — revisión mensual AdSense",
+      "kind": "monthly",
+      "time_start": "09:00",
+      "duration_minutes": 35,
+      "description": "Mayo suele enfriar (histórico). No paniquear por un mes flojo.\nanalyze_adsense_history.py --publish-doc"
+    },
+    {
+      "date": "2027-06-01",
+      "summary": "Contabilizalo — pre-cierre meta 6m",
+      "kind": "pre_close",
+      "time_start": "09:00",
+      "duration_minutes": 30,
+      "description": "Proyectar acumulado a 2027-06-15. Ajustes de último tramo."
+    },
+    {
+      "date": "2027-06-15",
+      "summary": "Contabilizalo — CIERRE meta AdSense web $40",
+      "kind": "goal_close",
+      "time_start": "09:00",
+      "duration_minutes": 45,
+      "description": "Cierre: total earnings web 2026-12-15→2027-06-15 vs meta $40 (rango $35–45).\nanalyze_adsense_history.py --publish-doc + anotar resultado en meta-adsense-6m.md"
+    }
+  ]
+}

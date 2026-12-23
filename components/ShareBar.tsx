@@ -22,9 +22,17 @@ export default function ShareBar(props: ShareBarProps) {
     let started = false;
 
     const loadPanel = () => {
-      void import('@/components/ShareBarPanel').then((mod) => {
-        if (!cancelled) setPanel(() => mod.default);
-      });
+      const run = (attempt: number) => {
+        void import('@/components/ShareBarPanel')
+          .then((mod) => {
+            if (!cancelled) setPanel(() => mod.default);
+          })
+          .catch(() => {
+            if (cancelled || attempt >= 1) return;
+            timeoutId = window.setTimeout(() => run(attempt + 1), 400);
+          });
+      };
+      run(0);
     };
 
     const schedule = () => {

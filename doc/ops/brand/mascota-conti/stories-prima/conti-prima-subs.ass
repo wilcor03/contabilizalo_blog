@@ -1,0 +1,24 @@
+[Script Info]
+Title: Conti prima story info
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+; Primary = color activo (amarillo TikTok), Secondary = texto base blanco
+; Outline negro grueso para contraste en navy
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial Black,68,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,6,0,2,50,50,430,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.50,TikTok,,0,0,0,,{\fad(150,150)}{\k28}¿Cuándo {\k22}te {\k24}la {\k30}pagan?
+Dialogue: 0,0:00:02.50,0:00:04.80,TikTok,,0,0,0,,{\fad(120,120)}{\k30}30 {\k22}de {\k28}junio {\k26}· {\k36}1a {\k32}cuota
+Dialogue: 0,0:00:04.80,0:00:07.20,TikTok,,0,0,0,,{\fad(120,120)}{\k30}20 {\k22}de {\k36}diciembre {\k26}· {\k36}2a {\k32}cuota
+Dialogue: 0,0:00:07.20,0:00:08.60,TikTok,,0,0,0,,{\fad(120,120)}{\k26}Conti {\k22}te {\k22}lo {\k28}deja {\k34}fácil
+Dialogue: 0,0:00:08.60,0:00:09.70,TikTok,,0,0,0,,{\fad(100,100)}{\k28}Trabajas {\k24}el {\k36}semestre
+Dialogue: 0,0:00:09.70,0:00:10.80,TikTok,,0,0,0,,{\fad(100,100)}{\k26}Te {\k40}corresponde {\k24}por {\k26}ley
+Dialogue: 0,0:00:10.80,0:00:11.70,TikTok,,0,0,0,,{\fad(100,100)}{\k24}Se {\k36}calcula {\k22}así
+Dialogue: 0,0:00:11.70,0:00:12.40,TikTok,,0,0,0,,{\fad(100,150)}{\k28}Y {\k26}te {\k30}llega {\k22}a {\k26}ti

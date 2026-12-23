@@ -25,6 +25,7 @@ Bitácora para agentes. **No confundir** con `/consultas` (indicadores / pocket)
 | ✓ | `calendario-tributario` | Hecho (v1 web) | NIT + perfiles → vencimientos DIAN 2026; waitlist alertas/app |
 | ✓ | `retencion-asientos` | Hecho (v1) | Asientos IVA/retefuente/reteIVA + ICA Bogotá opcional; CSV |
 | ✓ | `puc-online` | Hecho (fase 1) | Hub `/herramientas/puc` + buscador; URLs por cuenta = fase 2 |
+| ✓ | `calculadora-soat-moto` | Hecho | SOAT moto, ciclomotor y motocarro; total con prima, ADRES y RUNT |
 | 6 | `rut-guia` | Media-Alta | Volumen orgánico; cuidado: no sustituir MUISCA |
 | 7 | `mora-dian` | Media | Complemento UVT/calendario; calculadora con disclaimer |
 | 8 | `formularios-empresa` | Media | Alto valor percibido; más complejidad legal/UX |
@@ -308,5 +309,6 @@ Para **cada** herramienta al publicar:
 | 2026-12-09 | `calendario-tributario` | `/herramientas/calendario-tributario` | V1: NIT+perfiles, datos PDF DIAN 2026; waitlist alertas (`/api/calendario-alertas-waitlist`). Pendiente: Excel + app membresía |
 | 2026-12-10 | `puc-online` | `/herramientas/puc` | Fase 1: buscador + catálogo Dec. 2650 pedagógico + CTA Excel |
 | 2026-12-10 | `retencion-asientos` | `/herramientas/retencion-fuente-asientos` | V1: asientos IVA/retefuente/reteIVA; ICA+reteICA Bogotá opcional; ICA neto; CSV. Fase 2: matrices régimen |
+| 2026-12-23 | `calculadora-soat-moto` | `/herramientas/calculadora-soat-moto` | Tabla 1: moto, ciclomotor, motocarro, tricimoto y cuadriciclo. 2026 vigente (Circular 022 de 2025 + RUNT $2.400). 2027 en proyecto (Circular Externa 22 de 2026). Sin PDF. Núcleo `calculateSoatMoto`. |
 
 **Siguiente:** `rut-guia` · o Excel calendario / refinamiento asientos (Excel formateado Pro).

@@ -1,8 +1,9 @@
 # Ficha — Salario mínimo / auxilio 2027
 
 **URLs:** `/salario-minimo-2027` · `/auxilio-transporte-2027` · hub `/salario-minimo-colombia`  
-**Revisión:** 2026-12-15  
-**Estado cifras:** **anunciado** (concertación) — **pendiente decreto** en Diario Oficial.
+**Revisión:** 2026-12-16  
+**Estado cifras:** **anunciado** (concertación) — **pendiente decreto** en Diario Oficial.  
+**Flip listo:** [`pendiente-decreto-uvt-smmlv-2027.md`](./pendiente-decreto-uvt-smmlv-2027.md).
 
 ## Cifras (anuncio 15-dic-2026)
 
@@ -34,7 +35,8 @@ Queries recurrentes: «cuánto es el salario mínimo…», «salario mínimo [a�
 
 ## Cuando salga el decreto
 
-1. Pasar status a `vigente` + citar número de decreto.
-2. Quitar/ajustar banner “pendiente decreto”.
-3. Actualizar Excel (`build-nomina-v2`, liquidación, vacaciones) + artículos hub descargas.
+1. Flip interno en `lib/laborIndicators.ts`: `SMMLV_2027_STATUS = 'vigente'` + `SMMLV_2027_DECREE`.
+2. Smoke de landings 2027 (copy “vigente” al lector; sin detalles de código).
+3. Actualizar Excel (`build-nomina-v2`, liquidación, vacaciones) + hub descargas.
 4. Sustituir OG/hero si cambian cifras.
+5. Alerta operativa: [`pendiente-decreto-uvt-smmlv-2027.md`](./pendiente-decreto-uvt-smmlv-2027.md).

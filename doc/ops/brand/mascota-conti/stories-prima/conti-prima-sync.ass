@@ -1,0 +1,25 @@
+[Script Info]
+Title: Conti sync
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: TikTok,Arial Black,64,&H0000E5FF,&H00FFFFFF,&H00000000,&H96000000,-1,0,0,0,100,100,0,0,1,6,0,2,50,50,440,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:01.80,TikTok,,0,0,0,,{\fad(100,100)}{\k36}Conti {\k36}te {\k36}lo {\k36}deja {\k36}fácil
+Dialogue: 0,0:00:01.80,0:00:03.40,TikTok,,0,0,0,,{\fad(100,100)}{\k53}Trabajas {\k53}el {\k53}semestre
+Dialogue: 0,0:00:03.40,0:00:05.20,TikTok,,0,0,0,,{\fad(100,100)}{\k45}Te {\k45}corresponde {\k45}por {\k45}ley
+Dialogue: 0,0:00:05.20,0:00:07.20,TikTok,,0,0,0,,{\fad(100,100)}{\k40}Se {\k40}calcula {\k40}con {\k40}la {\k40}fórmula
+Dialogue: 0,0:00:07.20,0:00:09.20,TikTok,,0,0,0,,{\fad(100,100)}{\k25}Te {\k25}la {\k25}pagan {\k25}30 {\k25}jun {\k25}y {\k25}20 {\k25}dic
+Dialogue: 0,0:00:09.20,0:00:11.80,TikTok,,0,0,0,,{\fad(100,100)}{\k43}Y {\k43}el {\k43}dinero {\k43}llega {\k43}a {\k43}ti
+Dialogue: 0,0:00:12.04,0:00:13.64,TikTok,,0,0,0,,{\fad(100,100)}{\k53}Mira {\k53}un {\k53}ejemplo
+Dialogue: 0,0:00:13.64,0:00:15.64,TikTok,,0,0,0,,{\fad(100,100)}{\k66}Base: {\k66}2 {\k66}millones
+Dialogue: 0,0:00:15.64,0:00:17.64,TikTok,,0,0,0,,{\fad(100,100)}{\k66}Por {\k66}180 {\k66}días
+Dialogue: 0,0:00:17.64,0:00:19.64,TikTok,,0,0,0,,{\fad(100,100)}{\k100}Entre {\k100}360
+Dialogue: 0,0:00:19.64,0:00:22.03,TikTok,,0,0,0,,{\fad(100,100)}{\k59}Cerca {\k59}de {\k59}1 {\k59}millón

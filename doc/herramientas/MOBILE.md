@@ -27,6 +27,7 @@ Todas las herramientas deben poder vivir en **web (AdSense/SEO)** y luego en **a
 | Calendario DIAN | `queryCalendar({ nitRaw, profiles })` |
 | PUC online | `searchPuc({ query, classId, pymeOnly, level, limit })` · `getPucAccount(code)` · `getPucChildren(code)` |
 | Asientos impuestos | `buildTaxJournal(input)` → montos + líneas + CSV |
+| SOAT moto | `calculateSoatMoto({ kind, cilindrajeRaw, year })` |
 
 ## Al crear una herramienta nueva
 

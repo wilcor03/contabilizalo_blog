@@ -86,6 +86,15 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     badge: 'Gratis',
     ready: true,
   },
+  {
+    id: 'calculadora-soat-moto',
+    href: '/herramientas/calculadora-soat-moto',
+    title: 'Cuánto debo pagar por el SOAT de moto',
+    description:
+      'Compara el SOAT 2026 y 2027 de moto, ciclomotor, motocarro, tricimoto o cuadriciclo. Total con prima, ADRES y RUNT.',
+    badge: '2026–2027',
+    ready: true,
+  },
 ] as const;
 
 export const HERRAMIENTAS_NAV_LINKS = [

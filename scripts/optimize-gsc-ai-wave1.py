@@ -71,7 +71,7 @@ inventario. Se registra aumentando la cantidad disponible y ajustando el costo s
 <p><strong>Entrada</strong>: el stock vuelve a bodega. <strong>Salida</strong>: se reduce el stock
 (venta, consumo, merma). No las mezcles en la misma fila del kardex.</p>
 <h3>¿Qué plantilla recomiendan?</h3>
-<p>La v2 del hub de descargas (kardex) o ADMIX si manejas varios productos e informes.</p>
+<p>La v2 de la sección de descargas (kardex) o ADMIX si manejas varios productos e informes.</p>
 """.strip(),
     },
     "26-como-contabilizar-un-prestamo-a-un-empleado": {
@@ -133,7 +133,7 @@ o en <a href="/descargas">/descargas</a>.</p>
 <p>No. El <strong>arqueo</strong> verifica el efectivo vs el libro. El <strong>reembolso</strong>
 es el asiento que repone lo gastado para dejar el fondo en su valor fijo.</p>
 <h3>¿Dónde está la plantilla?</h3>
-<p>En el hub de descargas Contabilizalo (versión recomendada arriba en el modal).</p>
+<p>En la sección de descargas de Contabilizalo (versión recomendada arriba en el modal).</p>
 """.strip(),
     },
     "43-todo-sobre-contabilizacion-y-pago-de-la-seguridad-social-y-operadores-de-pila": {
