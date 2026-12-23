@@ -102,6 +102,7 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
   const [duration, setDuration] = useState(0);
   const [apiError, setApiError] = useState(false);
   const [thumbBroken, setThumbBroken] = useState(false);
+  const [thumbIndex, setThumbIndex] = useState(0);
 
   const stopPoll = () => {
     if (pollRef.current != null) {
@@ -122,6 +123,11 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
       }
     }, 400);
   }, []);
+
+  useEffect(() => {
+    setThumbBroken(false);
+    setThumbIndex(0);
+  }, [videoId]);
 
   useEffect(() => {
     if (!videoId) return;
@@ -234,31 +240,43 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
 
   const label = title || 'Video de YouTube';
   const seekId = `yt-seek-${reactId.replace(/:/g, '')}`;
-  // mqdefault ≈ 320×180, liviana; evita pantalla negra al cargar / en pausa.
-  const thumbSrc = `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`;
+  // maxresdefault es 1280×720. mqdefault (320×180) se ve pixelada al estirarla al reproductor.
+  const thumbNames = ['maxresdefault', 'sddefault', 'hqdefault', 'mqdefault'] as const;
+  const thumbSrc = `https://i.ytimg.com/vi/${videoId}/${thumbNames[thumbIndex]}.jpg`;
   const showPoster = !playing;
+  const onThumbError = () => {
+    if (thumbIndex < thumbNames.length - 1) setThumbIndex((index) => index + 1);
+    else setThumbBroken(true);
+  };
+  const onThumbLoad = (event: { currentTarget: HTMLImageElement }) => {
+    // YouTube a veces responde maxres con un placeholder chico en vez de 404.
+    if (event.currentTarget.naturalWidth > 0 && event.currentTarget.naturalWidth < 640) {
+      onThumbError();
+    }
+  };
 
   if (apiError) {
     return (
       <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-slate-900 ring-1 ring-gray-200">
-        {!thumbBroken ? (
-          // eslint-disable-next-line @next/next/no-img-element -- CDN YouTube; poster liviano
-          <img
-            src={thumbSrc}
-            alt=""
-            width={320}
-            height={180}
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-            onError={() => setThumbBroken(true)}
-          />
-        ) : (
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-slate-800 via-sky-900 to-slate-900"
-            aria-hidden
-          />
-        )}
+            {!thumbBroken ? (
+              // eslint-disable-next-line @next/next/no-img-element -- CDN YouTube; poster del video
+              <img
+                src={thumbSrc}
+                alt=""
+                width={1280}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover"
+                onError={onThumbError}
+                onLoad={onThumbLoad}
+              />
+            ) : (
+              <div
+                className="absolute inset-0 bg-gradient-to-br from-slate-800 via-sky-900 to-slate-900"
+                aria-hidden
+              />
+            )}
         <iframe
           className="absolute inset-0 h-full w-full border-0"
           src={`https://www.youtube.com/embed/${videoId}?controls=1&fs=1&playsinline=1&rel=0`}
@@ -293,16 +311,17 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
             aria-label={ready ? `Reproducir: ${label}` : `Cargando video: ${label}`}
           >
             {!thumbBroken ? (
-              // eslint-disable-next-line @next/next/no-img-element -- CDN YouTube; poster liviano
+              // eslint-disable-next-line @next/next/no-img-element -- CDN YouTube; poster del video
               <img
                 src={thumbSrc}
                 alt=""
-                width={320}
-                height={180}
+                width={1280}
+                height={720}
                 loading="lazy"
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
-                onError={() => setThumbBroken(true)}
+                onError={onThumbError}
+                onLoad={onThumbLoad}
               />
             ) : (
               <div
