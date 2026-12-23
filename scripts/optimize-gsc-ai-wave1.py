@@ -10,39 +10,6 @@ ROOT = Path(__file__).resolve().parents[1]
 POSTS = ROOT / "public" / "data" / "posts.json"
 
 UPDATES = {
-    "rangos-en-excel-filas-y-columnas": {
-        "title": "Rangos, filas y columnas en Excel: qué son y cómo usarlos",
-        "seoTitle": "Rangos en Excel: filas, columnas y celdas (con ejemplo)",
-        "seoDescription": (
-            "Aprende qué es un rango en Excel, cómo se nombran filas y columnas y un ejemplo "
-            "práctico. Video + tip Contabilizalo para contabilidad y reportes."
-        )[:160],
-        "seoKeywords": [
-            "rangos en excel",
-            "filas y columnas excel",
-            "qué es un rango en excel",
-            "celdas excel",
-            "excel contabilidad",
-        ],
-        "lead": """
-<p><strong>Respuesta rápida:</strong> en Excel, una <strong>fila</strong> es horizontal (1, 2, 3…),
-una <strong>columna</strong> es vertical (A, B, C…) y un <strong>rango</strong> es un bloque de
-celdas (por ejemplo <code>A1:B10</code>). Dominar rangos acelera filtros, totales y reportes
-contables.</p>
-<p>Abajo tienes la explicación paso a paso y el video. Si buscas plantillas listas
-(nómina, kardex, caja), ve a <a href="/descargas">/descargas</a> o a las
-<a href="/herramientas">herramientas</a> Contabilizalo.</p>
-""".strip(),
-        "faq": """
-<h2>Preguntas frecuentes</h2>
-<h3>¿Qué es un rango en Excel?</h3>
-<p>Es un conjunto de celdas seleccionadas o referenciadas juntas, por ejemplo
-<code>C3:C20</code> o <code>A1:D15</code>.</p>
-<h3>¿Cómo se escribe una referencia de rango?</h3>
-<p>Celda inicial, dos puntos y celda final (<code>A1:B2</code>). También puedes nombrar el rango
-para reutilizarlo en fórmulas.</p>
-""".strip(),
-    },
     "como-registrar-una-devolucion-en-entrada-en-kardex": {
         "title": "Devolución en entrada en kardex: cómo registrarla en Excel",
         "seoTitle": "Devolución en entrada kardex Excel — ejemplo práctico",

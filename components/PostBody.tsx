@@ -92,10 +92,10 @@ export default function PostBody({ html, videos, downloadableFiles, postSlug }: 
 
       {videos && videos.length > 0 ? (
         <section id="video-guia" className="mt-10 scroll-mt-24">
-          <h2 className="section-title--ruled mb-4">Video: cómo diligenciarlo</h2>
+          <h2 className="section-title--ruled mb-4">Video</h2>
           <p className="mb-5 text-base text-slate-600">
-            Mira el video y luego descarga el formato arriba (o el bloque de al final). Usa la
-            barra del reproductor para pausar, adelantar o poner en pantalla completa.
+            El artículo explica el tema. El video muestra el mismo ejemplo en Excel. Usa la barra
+            del reproductor para pausar, adelantar o poner en pantalla completa.
           </p>
           <div className="space-y-6">
             {videos.map((video) => (
