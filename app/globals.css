@@ -513,6 +513,10 @@
     @apply container-blog relative flex min-h-[4rem] items-center justify-between gap-3 overflow-visible py-3 md:min-h-[4.5rem] md:gap-5 md:py-3.5;
   }
 
+  .site-header__shell--wide {
+    @apply max-w-7xl;
+  }
+
   .site-header__logo {
     @apply flex shrink-0 items-center gap-2.5 self-center rounded-2xl px-1.5 py-1.5 leading-none
            transition hover:bg-sky-50/80 md:gap-3;
@@ -542,7 +546,7 @@
 
   /* Menú agrupado: sin overflow que recorte los paneles absolutos */
   .site-header__nav-desktop {
-    @apply hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-2 overflow-visible md:flex md:gap-3;
+    @apply hidden min-w-0 flex-1 flex-nowrap items-center justify-end gap-2 overflow-visible lg:flex lg:gap-3;
   }
 
   .site-header__nav-row {
@@ -592,6 +596,56 @@
 
   .site-header__cta--active {
     @apply ring-2 ring-sky-300 ring-offset-1;
+  }
+
+  @media (min-width: 1024px) {
+    .site-header__shell {
+      gap: 0.75rem;
+    }
+
+    .site-header__nav-desktop {
+      gap: 0.35rem;
+    }
+
+    .site-header__nav-row {
+      gap: 0.15rem;
+    }
+
+    .site-header__nav-link,
+    .site-header__more {
+      padding: 0.45rem 0.55rem;
+      font-size: 0.8125rem;
+    }
+
+    .site-header__product,
+    .site-header__cta {
+      padding: 0.45rem 0.7rem;
+      font-size: 0.8125rem;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .site-header__logo-mark {
+      font-size: 1.05rem;
+    }
+
+    .site-header__logo-tld {
+      font-size: 0.8rem;
+    }
+
+    .site-header__nav-link,
+    .site-header__more {
+      padding-left: 0.4rem;
+      padding-right: 0.4rem;
+      font-size: 0.78rem;
+    }
+
+    .site-header__product,
+    .site-header__cta {
+      padding-left: 0.55rem;
+      padding-right: 0.55rem;
+      font-size: 0.78rem;
+    }
   }
 
   .site-header__more {
@@ -753,4 +807,236 @@
     transform: translate(-12%, 10%) scale(1.12);
     opacity: 0.55;
   }
+}
+
+/* —— Landing de cursos Udemy —— */
+.course-landing__hero {
+  @apply relative overflow-hidden text-white;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(56, 189, 248, 0.32), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 20%, rgba(16, 185, 129, 0.18), transparent 50%),
+    linear-gradient(145deg, #0c4a6e 0%, #0f172a 48%, #042f2e 100%);
+}
+
+.course-landing__hero-grid {
+  @apply grid items-center gap-8 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr];
+}
+
+.course-landing__eyebrow {
+  @apply font-display text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200;
+}
+
+.course-landing__eyebrow a {
+  @apply text-sky-100 underline-offset-2 hover:underline;
+}
+
+.course-landing__title {
+  @apply mt-4 font-display text-4xl font-black tracking-tight text-white sm:text-5xl;
+}
+
+.course-landing__lead {
+  @apply mt-4 max-w-xl text-base leading-relaxed text-sky-50/90;
+}
+
+.course-landing__hero-actions {
+  @apply mt-7 flex flex-wrap gap-3;
+}
+
+.course-landing__cta {
+  @apply inline-flex items-center rounded-xl bg-amber-400 px-4 py-2.5 font-display text-sm font-bold text-slate-900 transition hover:bg-amber-300;
+}
+
+.course-landing__ghost {
+  @apply inline-flex items-center rounded-xl border border-white/30 px-4 py-2.5 font-display text-sm font-semibold text-white transition hover:bg-white/10;
+}
+
+.course-landing__note {
+  @apply mt-5 max-w-xl text-sm leading-relaxed text-sky-100/80;
+}
+
+.course-landing__hero-image {
+  @apply h-auto w-full rounded-2xl border border-white/15 shadow-2xl;
+}
+
+.course-landing__grid {
+  @apply grid gap-6 lg:grid-cols-2;
+}
+
+.course-card {
+  @apply overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
+
+.course-card--featured {
+  @apply lg:grid lg:grid-cols-2;
+}
+
+.course-card__media {
+  @apply block aspect-[16/9] overflow-hidden bg-slate-900;
+}
+
+.course-card__image {
+  @apply h-full w-full object-cover object-left;
+}
+
+.course-card__body {
+  @apply p-5 sm:p-6;
+}
+
+.course-card__topline {
+  @apply flex flex-wrap items-center gap-2;
+}
+
+.course-card__eyebrow {
+  @apply font-display text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700;
+}
+
+.course-badge {
+  @apply inline-flex items-center rounded-full px-2.5 py-0.5 font-display text-[11px] font-extrabold uppercase tracking-[0.12em];
+}
+
+.course-badge--free {
+  @apply bg-orange-500 text-white;
+}
+
+.course-landing__eyebrow .course-badge {
+  @apply ml-2 align-middle;
+}
+
+.course-card__title {
+  @apply mt-2 font-display text-2xl font-extrabold text-slate-900;
+}
+
+.course-card__promise {
+  @apply mt-3 text-sm leading-relaxed text-slate-600 sm:text-base;
+}
+
+.course-card__meta,
+.course-card__price,
+.course-detail__meta {
+  @apply mt-3 text-sm text-slate-500;
+}
+
+.course-detail__meta {
+  @apply text-sky-100/85;
+}
+
+.course-card__actions {
+  @apply mt-5 flex flex-wrap gap-3;
+}
+
+.course-card__cta {
+  @apply inline-flex items-center rounded-xl bg-brand-700 px-4 py-2.5 font-display text-sm font-bold text-white transition hover:bg-brand-800;
+}
+
+.course-card__ghost {
+  @apply inline-flex items-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-display text-sm font-semibold text-slate-800 transition hover:border-brand-500;
+}
+
+.course-detail__split {
+  @apply grid gap-8 lg:grid-cols-2;
+}
+
+.course-detail__list {
+  @apply mt-4 space-y-3 text-slate-700;
+}
+
+.course-detail__list li {
+  @apply rounded-xl border border-slate-200 bg-white px-4 py-3;
+}
+
+.course-detail__syllabus {
+  @apply mt-8 space-y-4;
+}
+
+.course-detail__syllabus li {
+  @apply flex gap-4 rounded-2xl border border-slate-200 bg-white p-4;
+}
+
+.course-detail__syllabus span {
+  @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sky-100 font-display text-sm font-bold text-brand-800;
+}
+
+.course-detail__syllabus h3 {
+  @apply font-display text-lg font-bold text-slate-900;
+}
+
+.course-detail__syllabus p {
+  @apply mt-1 text-sm leading-relaxed text-slate-600;
+}
+
+.course-detail__close {
+  @apply mt-8 flex flex-wrap gap-3;
+}
+
+.course-detail__official {
+  @apply mt-3 text-sm text-sky-100/80;
+}
+
+.course-detail__crumb {
+  @apply pt-6 text-sm text-slate-500;
+}
+
+.course-detail__crumb ol {
+  @apply flex flex-wrap items-center gap-1.5;
+}
+
+.course-detail__crumb a {
+  @apply text-brand-700 hover:underline;
+}
+
+.course-detail__related {
+  @apply mt-6 grid gap-4 lg:grid-cols-3;
+}
+
+.course-detail__related li {
+  @apply rounded-2xl border border-slate-200 bg-white p-4;
+}
+
+.course-detail__related a {
+  @apply font-display text-base font-bold text-brand-800 hover:underline;
+}
+
+.course-detail__related p {
+  @apply mt-2 text-sm leading-relaxed text-slate-600;
+}
+
+.course-faq__list {
+  @apply mt-6 space-y-3;
+}
+
+.course-faq__item {
+  @apply rounded-2xl border border-slate-200 bg-white px-4 py-3;
+}
+
+.course-faq__item summary {
+  @apply cursor-pointer font-display text-base font-bold text-slate-900;
+}
+
+.course-faq__item p {
+  @apply mt-2 text-sm leading-relaxed text-slate-600;
+}
+
+.course-article-cta {
+  @apply mt-10 rounded-2xl border border-sky-200 bg-sky-50 p-5;
+}
+
+.course-article-cta__eyebrow {
+  @apply font-display text-[11px] font-bold uppercase tracking-[0.14em] text-brand-700;
+}
+
+.course-article-cta__title {
+  @apply mt-2 font-display text-xl font-extrabold text-slate-900;
+}
+
+.course-article-cta__title a {
+  @apply hover:underline;
+}
+
+.course-article-cta__text,
+.course-article-cta__note {
+  @apply mt-2 text-sm leading-relaxed text-slate-600;
+}
+
+.course-article-cta .course-card__cta {
+  @apply mt-4;
 }

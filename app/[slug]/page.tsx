@@ -18,6 +18,7 @@ import ArticleNav from '@/components/ArticleNav';
 import CategoryArticleList from '@/components/CategoryArticleList';
 import DownloadsCategoryRail from '@/components/DownloadsCategoryRail';
 import AdmixArticleCta from '@/components/AdmixArticleCta';
+import CourseArticleCta from '@/components/CourseArticleCta';
 import { AdSenseBanner, AdSenseMultiplex, AdSenseSidebar } from '@/components/AdSense';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { DESCARGAS_CATEGORY_SLUG } from '@/lib/downloadCategory';
@@ -198,6 +199,8 @@ export default async function PostPage({ params }: PostPageProps) {
           )}
 
           {showAdmixCta ? <AdmixArticleCta /> : null}
+
+          <CourseArticleCta slug={params.slug} />
 
           {slotArticleBottom ? <AdSenseBanner adSlot={slotArticleBottom} /> : null}
 

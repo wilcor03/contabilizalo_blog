@@ -129,6 +129,12 @@ const nextConfig = {
         destination: '/admix',
         permanent: true,
       },
+      // Enlace antiguo y mal escrito en descripciones de YouTube
+      {
+        source: '/cursos/certficados',
+        destination: '/cursos/certificados',
+        permanent: true,
+      },
     ];
   },
 

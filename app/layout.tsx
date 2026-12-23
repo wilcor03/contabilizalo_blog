@@ -140,7 +140,7 @@ export default async function RootLayout({
 function SiteHeader({ categories }: { categories: Category[] }) {
   return (
     <header className="site-header">
-      <div className="site-header__shell">
+      <div className="site-header__shell site-header__shell--wide">
         <a href="/" className="site-header__logo" aria-label="ConTabilizalo.com — Inicio">
           <span className="site-header__logo-badge" aria-hidden>
             C
@@ -208,6 +208,15 @@ function SiteFooter({ categories }: { categories: Category[] }) {
                   title="Plantilla Excel ADMIX — FREE y PRO"
                 >
                   ADMIX FREE / PRO
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/cursos/certificados"
+                  className="text-gray-400 transition-colors hover:text-white"
+                  title="Cursos de contabilidad y Excel en Udemy"
+                >
+                  Cursos en Udemy
                 </a>
               </li>
               <li>

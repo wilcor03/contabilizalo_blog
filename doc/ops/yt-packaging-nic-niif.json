@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "channel": "UCHsu6s6tHBJFhtmYzKgnEFg",
+  "note": "Video 7UECb-V96Rc. Título alineado a búsquedas históricas del propio video. Descripción sin enlaces rotos de la tienda 2015.",
+  "videos": [
+    {
+      "videoId": "7UECb-V96Rc",
+      "newTitle": "Qué son las NIIF y qué son las NIC",
+      "applyTitle": true,
+      "titleEvidence": "YT Search lifetime del video: «que son las niif» 5.963 vistas; «que son las nic» 120. El título anterior tiene la errata «Internacionanes» y empieza por NIC, aunque la búsqueda dominante es NIIF.",
+      "newTags": [
+        "qué son las niif",
+        "qué son las nic",
+        "niif",
+        "nic",
+        "significado de niif",
+        "normas internacionales de información financiera",
+        "normas internacionales de contabilidad",
+        "niif para pymes",
+        "iasb",
+        "contabilizalo"
+      ],
+      "chapters": [
+        { "t": "0:00", "label": "Qué significan las NIC y las NIIF" },
+        { "t": "0:54", "label": "Del IASC al IASB" },
+        { "t": "1:59", "label": "NIIF plenas y NIIF para Pymes" },
+        { "t": "3:09", "label": "Reconocimiento, medición y presentación" },
+        { "t": "5:21", "label": "NIIF y normas locales" },
+        { "t": "6:34", "label": "Ejemplo de la vida útil" },
+        { "t": "8:20", "label": "Dónde seguir leyendo" }
+      ],
+      "newDescription": "Qué son las NIIF y qué son las NIC. En esta clase de Contabilizalo se explica el significado de las dos siglas, de dónde salieron y un ejemplo sencillo de la vida útil de un edificio.\n\nNIIF quiere decir Normas Internacionales de Información Financiera. NIC quiere decir Normas Internacionales de Contabilidad. En inglés las verás como IFRS e IAS.\n\nEn el video:\n• Qué significa cada sigla\n• El paso del comité de 1973 al IASB en 2001\n• NIIF completas y NIIF para Pymes\n• Cuándo se anota un hecho, con qué valor se mide y cómo se presenta\n• Por qué la vida útil de un activo depende del tiempo de uso\n\nLa clase es de 2015. Las siglas, la historia y el ejemplo siguen sirviendo. Lo que cambió después en Colombia está explicado, con notas, en el artículo:\nhttps://contabilizalo.com/que-son-las-nic-niif-normas-internacionales-de-informacion-financiera\n\nSi tu empresa aplica NIIF para Pymes, los grupos y lo que hay que saber hoy están aquí:\nhttps://contabilizalo.com/niif\n\nLa presentación de la clase se descarga en el artículo.\n\n⏱️ Capítulos\n0:00 Qué significan las NIC y las NIIF\n0:54 Del IASC al IASB\n1:59 NIIF plenas y NIIF para Pymes\n3:09 Reconocimiento, medición y presentación\n5:21 NIIF y normas locales\n6:34 Ejemplo de la vida útil\n8:20 Dónde seguir leyendo\n\nContabilizalo: https://contabilizalo.com\nFormatos y descargas: https://contabilizalo.com/descargas\nFacebook: https://www.facebook.com/ConTabilizaloCom\n\n#NIIF #NIC #Contabilidad #Contabilizalo\n"
+    }
+  ]
+}

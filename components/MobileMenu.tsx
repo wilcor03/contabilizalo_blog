@@ -88,6 +88,14 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
                 ADMIX
               </a>
               <a
+                href="/cursos/certificados"
+                className="mobile-menu__link mobile-menu__link--home"
+                onClick={close}
+                title="Cursos de contabilidad y Excel en Udemy"
+              >
+                Cursos
+              </a>
+              <a
                 href="/descargas"
                 className="mobile-menu__link mobile-menu__link--home"
                 onClick={close}
@@ -193,7 +201,7 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
 
   return (
     <>
-      <div className="md:hidden">
+      <div className="lg:hidden">
         <button
           type="button"
           className="mobile-menu__btn"

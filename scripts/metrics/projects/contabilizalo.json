@@ -48,7 +48,14 @@
     "/reforma-tributaria-colombia",
     "/iva-compras-shein-temu-colombia",
     "/documento-soporte-dian",
-    "/formulario-220-certificado-ingresos-retenciones"
+    "/formulario-220-certificado-ingresos-retenciones",
+    "/cursos/certificados",
+    "/cursos/contabilidad-excel-macros",
+    "/cursos/power-pivot-dax-gratis",
+    "/cursos/macros-vba-excel",
+    "/cursos/grabadora-macros-excel",
+    "/cursos/web-scraping-excel",
+    "/cursos/excel-power-query-power-pivot"
   ],
   "baselines": {
     "oleada1": "2026-12-15",

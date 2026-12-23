@@ -27,7 +27,8 @@ function isPathActive(pathname: string, href: string) {
 }
 
 /**
- * Navegación escritorio: Inicio · Excel ▾ · Contabilidad ▾ · Consultas ▾ · Herramientas ▾ · Descargas · Más ▾
+ * Navegación escritorio: Excel ▾ · Contabilidad ▾ · Consultas ▾ · Herramientas ▾ · ADMIX · Cursos · Descargas · Más ▾
+ * El logo lleva al inicio, así la barra no repite ese enlace.
  */
 export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavDesktopProps) {
   const pathname = usePathname() ?? '/';
@@ -95,11 +96,6 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
     setOpenId(null);
   }, [pathname]);
 
-  const linkClass = (href: string) => {
-    const active = isPathActive(pathname, href);
-    return `site-header__nav-link shrink-0${active ? ' site-header__nav-link--active' : ''}`;
-  };
-
   const groupActive = (items: NavCategory[]) =>
     items.some((c) => isPathActive(pathname, catHref(c)));
 
@@ -165,10 +161,6 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
   return (
     <div className="site-header__nav-desktop">
       <nav ref={navRef} className="site-header__nav-row" aria-label="Navegación principal">
-        <Link href="/" className={linkClass('/')} title="Ir al inicio del blog">
-          Inicio
-        </Link>
-
         {groups.map((group) => {
           const isOpen = openId === group.id;
           const active = groupActive(group.items ?? []);
@@ -366,6 +358,18 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
           title="ADMIX — plantilla Excel de inventarios FREE y PRO"
         >
           ADMIX
+        </Link>
+
+        <Link
+          href="/cursos/certificados"
+          className={`site-header__product${
+            pathname === '/cursos/certificados' || pathname.startsWith('/cursos/')
+              ? ' site-header__product--active'
+              : ''
+          }`}
+          title="Cursos de contabilidad y Excel en Udemy"
+        >
+          Cursos
         </Link>
 
         <Link
