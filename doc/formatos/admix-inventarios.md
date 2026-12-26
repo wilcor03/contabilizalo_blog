@@ -36,7 +36,7 @@
 | **ADMIX PRO** | **Próximamente** (landing) | CxC/CxP, más registros, UI nueva, reportes cartera/rotación; WhatsApp queda como canal de interés |
 | **ADMIX NET** | Visión | Escritorio modular (inventario, nómina, contabilidad) |
 
-Redirects YT/legacy → `/admix`: `descarga-gratis-plantilla-excel-avanzada-control-inventario`, `/apps/plantilla-excel-inventarios-pro`.
+La URL indexada `descarga-gratis-plantilla-excel-avanzada-control-inventario` vuelve a servir el artículo y enlaza a `/admix` y a la guía del hub. Redirect YT/legacy → `/admix`: `/apps/plantilla-excel-inventarios-pro`.
 
 ## Normativa / referencias (revisión 2026-12-09)
 

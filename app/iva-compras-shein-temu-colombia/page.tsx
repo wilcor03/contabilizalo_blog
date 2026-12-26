@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
-import ConsultaGuideShell, { GUIA_REVIEWED_AT } from '@/components/ConsultaGuideShell';
+import ConsultaGuideShell from '@/components/ConsultaGuideShell';
 import { getSiteUrl } from '@/lib/siteUrl';
 
 const PATH = '/iva-compras-shein-temu-colombia';
+const REVIEWED_AT = '2026-12-26';
 const PAGE_TITLE = 'IVA en compras de Shein, Temu y tiendas del exterior';
 const PAGE_DESCRIPTION =
-  'Si compras en Shein o Temu desde China, un pedido de hasta USD 200 ya puede pagar IVA del 19% en Colombia. El tope de USD 200 quita el arancel, no el IVA. Guía clara con la norma vigente.';
+  'Shein o Temu desde China ya puede cobrar IVA aunque el pedido sea de hasta USD 200. Desde el 1 de enero de 2027 se deroga la exclusión que aún queda.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -38,12 +39,12 @@ const FAQ = [
     a: 'No. Hasta USD 200, mirando el valor de la mercancía sin el envío, el paquete puede entrar sin arancel. El IVA se decide aparte. Solo puede no cobrarse si el país de origen tiene un tratado que obligue a no cobrarlo y la compra no es para revender.',
   },
   {
-    q: '¿La reforma ya obliga a pagar IVA desde enero de 2027?',
-    a: 'Todavía no. Al 22 de diciembre de 2026 el Congreso aprobó la reforma, pero falta la sanción y la publicación. El texto aprobado quitaría, desde el 1 de enero de 2027, la excepción de IVA que hoy pueden usar algunos envíos. Eso aún no es ley.',
+    q: '¿Desde enero de 2027 cambia el IVA de estos envíos?',
+    a: 'Sí. La Ley 2646 de 2026 deroga, desde el 1 de enero de 2027, el literal j) del artículo 428. Hasta el 31 de diciembre de 2026 sigue la regla de hoy. El cambio afecta sobre todo a los envíos que hoy pueden entrar sin IVA por un tratado.',
   },
   {
     q: '¿Shein o Temu ya tienen que cobrar el IVA al pagar?',
-    a: 'Hoy no hay una ley sancionada que les obligue a retener ese IVA en el pago. En el texto aprobado, esa obligación de las plataformas empezaría 12 meses después de la resolución de la DIAN. Hay que confirmarlo cuando se publique la ley.',
+    a: 'Todavía no en el pago. El artículo 437-6 obliga a las plataformas a retener el 100% del IVA, pero esa obligación es exigible 12 meses después de la resolución de la DIAN. Mientras tanto, el IVA se causa en la importación.',
   },
 ];
 
@@ -52,14 +53,15 @@ export default function IvaComprasSheinTemuPage() {
     <ConsultaGuideShell
       path={PATH}
       crumb="IVA Shein y Temu"
-      eyebrow="Compras del exterior · regla vigente"
+      eyebrow="Compras del exterior · regla de hoy y cambio de 2027"
       title={PAGE_TITLE}
       description={PAGE_DESCRIPTION}
+      reviewedAt={REVIEWED_AT}
       lead={
         <p>
           El precio de la aplicación no siempre es lo que pagas al recibir el paquete. Hay dos
           cobros distintos: el arancel y el IVA. En Shein y Temu, lo que más cambia la cuenta es
-          de dónde sale el envío. Revisión: {GUIA_REVIEWED_AT}.
+          de dónde sale el envío. Revisión: {REVIEWED_AT}.
         </p>
       }
       answer={
@@ -197,26 +199,25 @@ export default function IvaComprasSheinTemuPage() {
       afterAd={
         <>
           <section className="mt-10">
-            <h2 className="section-title--ruled">Qué cambiaría si se sanciona la reforma</h2>
+            <h2 className="section-title--ruled">Qué cambia desde el 1 de enero de 2027</h2>
             <p className="mt-3 text-base text-slate-600">
-              El Congreso ya aprobó un texto, pero al 22 de diciembre de 2026{' '}
-              <strong>todavía no es ley</strong>. Si se sanciona como está, desde el 1 de enero
-              de 2027 desaparecería la excepción de IVA de algunos envíos de hasta USD 200.
-              Eso afectaría sobre todo a los paquetes que hoy pueden entrar sin IVA por un
-              tratado. Los envíos desde China ya causan IVA con la regla vigente.
+              La Ley 2646 de 2026 ya está sancionada. Hasta el 31 de diciembre de 2026 sigue la
+              regla de esta guía. Desde el <strong>1 de enero de 2027</strong> se deroga el
+              literal j) del artículo 428. Desaparece la exclusión de IVA de algunos envíos de
+              hasta USD 200. Eso afecta sobre todo a los paquetes que hoy pueden entrar sin IVA
+              por un tratado. Los envíos desde China ya causan IVA con la regla vigente.
             </p>
             <p className="mt-3 text-base text-slate-600">
-              Para el contador: el texto conciliado derogaría el literal j) del artículo 428
-              desde el 1 de enero de 2027. El texto aprobado en el Senado crea además el
-              artículo 437-6, para que las plataformas retengan el 100% del IVA al momento del
-              pago. Esa retención sería exigible 12 meses después de la resolución de la DIAN.
-              Mientras tanto, si la derogatoria llega a regir, el IVA se cobraría en la
-              importación. Hay que confirmar el mecanismo en el texto sancionado. No des por
-              hecho que la aplicación cobrará el IVA el 1 de enero.
+              El artículo 122 crea el artículo 437-6: las plataformas retienen el 100% del IVA
+              al momento del pago. Esa retención es exigible 12 meses después de la resolución
+              de la DIAN. Mientras tanto, el IVA se causa y se recauda en la importación. No des
+              por hecho que la aplicación cobrará el IVA el 1 de enero.
             </p>
             <p className="mt-3 text-base text-slate-600">
-              El arancel del 0% hasta USD 200 es una regla aparte y este cambio de IVA no la
-              reemplaza. El estado del trámite está en{' '}
+              El arancel del 0% hasta USD 200 es una regla aparte. El artículo 124 faculta al
+              Gobierno, dentro de los tres meses siguientes a la ley, para revisar ese arancel
+              en envíos de países sin tratado. Esa facultad no deroga sola el arancel el 1 de
+              enero. El estado de la ley está en{' '}
               <a
                 href="/reforma-tributaria-colombia"
                 className="font-medium text-brand-700 hover:underline"
@@ -244,7 +245,7 @@ export default function IvaComprasSheinTemuPage() {
         <p>
           Guía de consulta. Fuentes: artículo 428 literal j) del Estatuto Tributario, Concepto
           DIAN 1470 de 2026, Decreto 1090 de 2020 y Decreto 1165 de 2019, artículos 14, 253,
-          254 y 261. Revisión: {GUIA_REVIEWED_AT}.
+          254 y 261. Ley 2646 de 2026, artículos 122, 124 y 166. Revisión: {REVIEWED_AT}.
         </p>
       }
     />

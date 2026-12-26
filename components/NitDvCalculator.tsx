@@ -18,10 +18,10 @@ export default function NitDvCalculator() {
           Calculadora
         </p>
         <p className="mt-1 font-display text-lg font-bold tracking-tight sm:text-xl">
-          Introduce tu cédula o NIT sin el dígito de verificación
+          Escribe la cédula o el NIT y obtén el dígito de verificación
         </p>
         <p className="mt-1 text-sm text-sky-100/95">
-          Es el número de la casilla 5 del RUT. No escribas el DV (casilla 6).
+          Es el número de la casilla 5 del RUT. Si pegas el NIT con el dígito, lo revisamos.
         </p>
       </div>
 
@@ -30,7 +30,8 @@ export default function NitDvCalculator() {
           Cédula o NIT (sin dígito de verificación)
         </label>
         <p className="mt-1.5 text-sm text-slate-600">
-          Pega o escribe solo el número. Si trae puntos o guion, los limpiamos solos.
+          Pega o escribe el número. Si ya trae el dígito después del guion, lo separamos y te
+          decimos si coincide.
         </p>
         <input
           id="nit-body"
@@ -44,7 +45,7 @@ export default function NitDvCalculator() {
           aria-describedby="nit-dv-hint nit-dv-result"
         />
         <p id="nit-dv-hint" className="mt-2 text-xs font-medium text-brand-800">
-          Ejemplo: si en el RUT ves 900.123.456-8, aquí solo pones 900123456.
+          Ejemplo: 900123456 da el dígito 8. También puedes pegar 900.123.456-8 para revisarlo.
         </p>
 
         <div
@@ -73,6 +74,13 @@ export default function NitDvCalculator() {
               <p className="mt-2 font-mono text-lg font-semibold text-brand-900">
                 {result.formatted}
               </p>
+              {result.typedDv != null ? (
+                <p className="mt-2 text-sm font-medium text-slate-700">
+                  {result.matchesTypedDv
+                    ? `El dígito ${result.typedDv} que venía después del guion coincide.`
+                    : `El dígito después del guion era ${result.typedDv}. El que corresponde es ${result.dv}.`}
+                </p>
+              ) : null}
               <button
                 type="button"
                 className="mt-4 inline-flex items-center rounded-lg bg-brand-600 px-3 py-2 text-sm font-semibold text-white transition hover:bg-brand-700"
@@ -127,7 +135,7 @@ export default function NitDvCalculator() {
 
         {result.ok ? (
           <ShareBar
-            title="Dígito de verificación del NIT"
+            title="Dígito de verificación del NIT: cómo calcularlo"
             url="/herramientas/digito-verificacion-nit"
             lead="Envía esta calculadora"
             text={`El dígito de verificación de ${result.formatted} es ${result.dv}. Calcúlalo aquí:`}

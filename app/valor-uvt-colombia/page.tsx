@@ -148,8 +148,8 @@ export default function ValorUvtColombiaPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href="/guias/contabilidad-excel-tributaria" className="hover:text-brand-600">
+                Contabilidad, Excel y Tributaria
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -529,8 +529,8 @@ export default function ValorUvtColombiaPage() {
               Descargas Excel
             </a>
             {' · '}
-            <a href="/consultas" className="font-medium text-brand-700 hover:underline">
-              Todas las consultas
+            <a href="/guias/contabilidad-excel-tributaria" className="font-medium text-brand-700 hover:underline">
+              Mapa de contabilidad
             </a>
           </p>
 

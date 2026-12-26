@@ -180,8 +180,8 @@ export function convertUvt(params: {
 }
 
 /** Atajos frecuentes (montos en UVT; COP = uvt × valor del año en UI). */
-export function defaultUvtShortcuts(): UvtShortcut[] {
-  return [
+export function defaultUvtShortcuts(yearKey: UvtYearKey = '2026'): UvtShortcut[] {
+  const base: UvtShortcut[] = [
     { id: '1', label: '1 UVT', uvt: 1, hint: 'Unidad básica' },
     {
       id: '10',
@@ -189,18 +189,34 @@ export function defaultUvtShortcuts(): UvtShortcut[] {
       uvt: 10,
       hint: 'Art. 639 ET (aprox.; DIAN redondea)',
     },
+  ];
+
+  if (yearKey === '2027') {
+    return [
+      ...base,
+      {
+        id: '100',
+        label: '100 UVT',
+        uvt: 100,
+        hint: 'Conversión de ejemplo con la UVT 2027',
+      },
+    ];
+  }
+
+  return [
+    ...base,
     {
       id: '1400',
       label: '1.400 UVT',
       uvt: 1400,
-      hint: 'Tope ingresos / compras renta PN',
+      hint: 'Tope de ingresos de la declaración que se presenta en 2027',
       href: '/quien-declara-renta-colombia',
     },
     {
       id: '4500',
       label: '4.500 UVT',
       uvt: 4500,
-      hint: 'Tope patrimonio bruto renta PN',
+      hint: 'Tope de patrimonio de la declaración que se presenta en 2027',
       href: '/quien-declara-renta-colombia',
     },
   ];

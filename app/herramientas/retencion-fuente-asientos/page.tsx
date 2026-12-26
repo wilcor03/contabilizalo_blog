@@ -4,24 +4,61 @@ import CatalogDownloadCta from '@/components/CatalogDownloadCta';
 import RetencionAsientosApp from '@/components/RetencionAsientosApp';
 import { adsenseSlots } from '@/lib/adsenseSlots';
 import { resolveCatalogDownloads } from '@/lib/catalogDownload';
-import { TAX_JOURNAL_META } from '@/lib/herramientas/retencion-asientos';
+import { formatPesos } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-const PAGE_TITLE = 'Contabilización de IVA, retefuente y reteICA (asientos)';
+const PAGE_TITLE = 'Contabilización de la retención en la fuente con IVA';
 const PAGE_DESCRIPTION =
-  'Sugiere asientos contables con IVA, retención en la fuente, reteIVA e ICA/reteICA Bogotá (opcional). Montos, cuentas PUC y CSV gratis. Orientativo.';
+  'Contabiliza una compra o una venta con IVA y retención en la fuente. El ejemplo muestra débitos, créditos y el neto a pagar. Incluye reteIVA.';
+
+const BASE = 1_000_000;
+const IVA = 190_000;
+const RETE = 25_000;
+const NETO = BASE + IVA - RETE;
+
+const FAQ = [
+  {
+    q: '¿Cómo se contabiliza la retención en la fuente en una compra?',
+    a: `El comprador que practica la retención debita la base y el IVA descontable. Acredita la retención en la cuenta 2365 y el neto al proveedor. En el ejemplo de ${formatPesos(BASE)} más IVA del 19% y retefuente del 2,5%, la retención es ${formatPesos(RETE)} y el neto a pagar es ${formatPesos(NETO)}.`,
+  },
+  {
+    q: '¿Cómo se contabiliza la retención en la fuente en una venta?',
+    a: `El vendedor acredita el ingreso y el IVA generado. Debita el neto que le van a pagar y la retención que le practicaron, en la cuenta 135515. Esa retención queda a su favor para cruzarla en la declaración de renta.`,
+  },
+  {
+    q: '¿La retención en la fuente se calcula sobre el IVA?',
+    a: 'La retención de renta se calcula sobre la base, sin el IVA, cuando el impuesto está discriminado en la factura. La reteIVA es otra retención: se calcula sobre el IVA, y la tarifa general es el 15% de ese impuesto.',
+  },
+  {
+    q: '¿Cómo se contabiliza el IVA en una compra?',
+    a: 'Si el comprador es responsable de IVA, el impuesto de la compra gravada va al débito de la cuenta 135530, IVA descontable. El valor antes de IVA va al gasto, al costo o al inventario.',
+  },
+  {
+    q: '¿Cómo se contabiliza el pago de la retención a la DIAN?',
+    a: 'Cuando el agente retenedor paga, debita la cuenta 2365, retención en la fuente por pagar, y acredita bancos. Ese asiento es posterior al de la compra. La herramienta arma el asiento de la compra o de la venta.',
+  },
+  {
+    q: '¿El ICA se contabiliza igual en todo el país?',
+    a: 'El ICA es un impuesto territorial. En la herramienta, el bloque de ICA y reteICA es opcional y está pensado para Bogotá. La tarifa depende de la actividad y se consulta en la Secretaría Distrital de Hacienda.',
+  },
+  {
+    q: '¿Puedo usar estos porcentajes en mi declaración?',
+    a: 'Los porcentajes de la herramienta son editables y sirven para aprender el asiento. La tarifa, la base mínima y la calidad de agente retenedor se confirman en la norma y en el RUT de cada parte.',
+  },
+];
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
-    'asiento iva',
     'contabilización retención en la fuente',
+    'asiento contable retención en la fuente',
+    'cómo contabilizar la retención en la fuente',
+    'contabilización de una compra con IVA y retención en la fuente',
+    'contabilización de una venta con IVA y retención en la fuente',
+    'asiento contable IVA',
+    'contabilización reteIVA',
     'asiento retefuente',
-    'reteiva contabilización',
-    'reteica bogotá',
-    'asiento ica bogotá',
-    'iva descontable asiento',
   ],
   alternates: { canonical: `${getSiteUrl()}/herramientas/retencion-fuente-asientos` },
   openGraph: {
@@ -32,7 +69,60 @@ export const metadata: Metadata = {
     url: `${getSiteUrl()}/herramientas/retencion-fuente-asientos`,
     images: [{ url: '/og-default.jpg', width: 1200, height: 630, alt: PAGE_TITLE }],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${PAGE_TITLE} | Contabilizalo.com`,
+    description: PAGE_DESCRIPTION,
+  },
 };
+
+function JournalTable({
+  rows,
+}: {
+  rows: readonly { cuenta: string; nombre: string; debito: number; credito: number }[];
+}) {
+  const debito = rows.reduce((sum, row) => sum + row.debito, 0);
+  const credito = rows.reduce((sum, row) => sum + row.credito, 0);
+  return (
+    <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+      <table className="w-full text-left text-xs sm:text-sm">
+        <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500 sm:text-xs">
+          <tr>
+            <th className="px-2 py-2 sm:px-4 sm:py-3">Cuenta</th>
+            <th className="px-2 py-2 sm:px-4 sm:py-3">Nombre</th>
+            <th className="px-2 py-2 text-right sm:px-4 sm:py-3">Débito</th>
+            <th className="px-2 py-2 text-right sm:px-4 sm:py-3">Crédito</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.cuenta} className="border-t border-slate-100">
+              <td className="px-2 py-2 font-medium text-slate-900 sm:px-4 sm:py-2.5">{row.cuenta}</td>
+              <td className="px-2 py-2 text-slate-600 sm:px-4 sm:py-2.5">{row.nombre}</td>
+              <td className="whitespace-nowrap px-2 py-2 text-right sm:px-4 sm:py-2.5">
+                {row.debito ? formatPesos(row.debito) : '—'}
+              </td>
+              <td className="whitespace-nowrap px-2 py-2 text-right sm:px-4 sm:py-2.5">
+                {row.credito ? formatPesos(row.credito) : '—'}
+              </td>
+            </tr>
+          ))}
+          <tr className="border-t border-slate-200 bg-slate-50 font-semibold">
+            <td className="px-2 py-2 sm:px-4 sm:py-2.5" colSpan={2}>
+              Totales
+            </td>
+            <td className="whitespace-nowrap px-2 py-2 text-right sm:px-4 sm:py-2.5">
+              {formatPesos(debito)}
+            </td>
+            <td className="whitespace-nowrap px-2 py-2 text-right sm:px-4 sm:py-2.5">
+              {formatPesos(credito)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function RetencionFuenteAsientosPage() {
   const slotTop = adsenseSlots.articleTop();
@@ -46,48 +136,39 @@ export default function RetencionFuenteAsientosPage() {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: PAGE_TITLE,
+      alternateName: [
+        'Contabilización retención en la fuente',
+        'Asiento contable retención en la fuente',
+        'Asiento de IVA y retefuente',
+      ],
       url: `${base}/herramientas/retencion-fuente-asientos`,
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Any',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'COP' },
       description: PAGE_DESCRIPTION,
       inLanguage: 'es-CO',
+      isAccessibleForFree: true,
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
+      mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${base}/` },
+        { '@type': 'ListItem', position: 2, name: 'Herramientas', item: `${base}/herramientas` },
         {
-          '@type': 'Question',
-          name: '¿Cómo se contabiliza el IVA en una compra?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'En el asiento pedagógico del comprador: se debita el gasto o inventario por la base, se debita el IVA descontable y se acreditan el neto a pagar al proveedor y las retenciones practicadas (retefuente, reteIVA, reteICA si aplican).',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '¿El ICA es nacional?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. El ICA es territorial. En esta herramienta el bloque ICA/reteICA es opcional y está orientado a Bogotá; debes usar la tarifa CIIU oficial de la Secretaría Distrital de Hacienda.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '¿Qué es el ICA neto?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Es la diferencia entre el ICA causado sobre la base y la reteICA que te practicaron (o que practicaste). Ayuda a ver el saldo a cruzar contra el impuesto por pagar.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: '¿Estas tarifas son oficiales DIAN?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. Son presets editables con fines didácticos. Confirma sujetos, bases mínimas y porcentajes vigentes en la norma y en tu caso concreto.',
-          },
+          '@type': 'ListItem',
+          position: 3,
+          name: PAGE_TITLE,
+          item: `${base}/herramientas/retencion-fuente-asientos`,
         },
       ],
     },
@@ -114,19 +195,18 @@ export default function RetencionFuenteAsientosPage() {
               </a>
             </li>
             <li aria-hidden="true">/</li>
-            <li className="text-gray-600">Asientos con impuestos</li>
+            <li className="text-gray-600">Retención en la fuente</li>
           </ol>
         </nav>
 
         <header className="mx-auto mb-8 max-w-3xl">
-          <p className="eyebrow">Herramienta gratis</p>
-          <h1 className="page-title mt-4">
-            Contabilización de IVA, retefuente y reteICA: asientos sugeridos
-          </h1>
+          <p className="eyebrow">Herramienta gratis · para aprender el asiento</p>
+          <h1 className="page-title mt-4">Contabilización de la retención en la fuente con IVA</h1>
           <p className="page-lead">
-            Arma el asiento de una compra o venta con IVA, retención en la fuente y reteIVA. Si
-            operas en Bogotá, activa ICA y reteICA (tarifas editables) y mira el ICA neto. Revisión{' '}
-            {TAX_JOURNAL_META.reviewedAt}.
+            En una compra de {formatPesos(BASE)} más IVA del 19%, con retención del 2,5%, el
+            comprador registra {formatPesos(RETE)} de retención y paga {formatPesos(NETO)} al
+            proveedor. La herramienta arma ese asiento, el de la venta, y deja ver reteIVA y
+            reteICA cuando aplican.
           </p>
         </header>
 
@@ -137,7 +217,7 @@ export default function RetencionFuenteAsientosPage() {
             <CatalogDownloadCta
               items={excelDownloads}
               heading="Tabla de retención en la fuente (Excel)"
-              lead="Complementa el asiento con la tabla de tarifas / UVT para contrastar el % de retefuente que usaste."
+              lead="La tarifa del asiento sale del concepto. La tabla trae las bases y los porcentajes para contrastar el 2,5% del ejemplo."
               className="mt-8"
             />
           ) : null}
@@ -149,30 +229,104 @@ export default function RetencionFuenteAsientosPage() {
           ) : null}
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="section-title--ruled">Qué hace esta herramienta</h2>
+            <h2 className="section-title--ruled">Qué se registra en el asiento</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              Parte de una <strong>base gravable</strong>, aplica el <strong>IVA</strong> que indiques
-              y, si las marcas, calcula <strong>retefuente</strong> (sobre la base),{' '}
-              <strong>reteIVA</strong> (sobre el IVA) y, en modo Bogotá, <strong>ICA</strong> y{' '}
-              <strong>reteICA</strong>. Luego propone un asiento con cuentas tipo PUC comerciantes y
-              permite exportar CSV.
+              La retención en la fuente es un anticipo del impuesto. Quien compra y actúa como
+              agente retenedor descuenta ese valor al pagar y lo declara. Quien vende recibe
+              menos plata y deja la retención como un saldo a favor.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              El ICA <strong>no es nacional</strong>: por defecto el flujo es solo DIAN (IVA +
-              retenciones nacionales). Bogotá es un complemento explícito para quien necesita ver
-              reteICA e ICA neto.
+              El asiento separa tres cifras: la base, el IVA y la retención. La base es el
+              valor antes de IVA. Sobre esa base se calcula la retefuente. El IVA tiene su
+              propia cuenta, y la reteIVA, cuando procede, se calcula sobre el IVA.
             </p>
           </section>
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="section-title--ruled">Cómo usarla</h2>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 text-base text-slate-600">
-              <li>Elige vista comprador o vendedor.</li>
-              <li>Escribe la base (antes de IVA) y la tarifa de IVA.</li>
-              <li>Activa retefuente / reteIVA y ajusta los % (presets solo orientativos).</li>
-              <li>Si aplica Bogotá: activa ICA y/o reteICA y pon la tarifa por mil de tu CIIU.</li>
-              <li>Revisa el cuadre, el ICA neto y descarga el CSV si lo necesitas en Excel.</li>
-            </ol>
+            <h2 className="section-title--ruled">
+              Ejemplo: compra con IVA y retención en la fuente
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Compra de {formatPesos(BASE)}, IVA del 19% ({formatPesos(IVA)}) y retención del
+              2,5% sobre la base ({formatPesos(RETE)}). El 2,5% es la tarifa de compras
+              generales cuando el vendedor declara renta. La base mínima de esas compras es 10
+              UVT. Este ejemplo la supera, así que la retención sí entra al asiento.
+            </p>
+            <JournalTable
+              rows={[
+                {
+                  cuenta: '5195',
+                  nombre: 'Gasto, costo o inventario',
+                  debito: BASE,
+                  credito: 0,
+                },
+                {
+                  cuenta: '135530',
+                  nombre: 'IVA descontable',
+                  debito: IVA,
+                  credito: 0,
+                },
+                {
+                  cuenta: '2365',
+                  nombre: 'Retención en la fuente por pagar',
+                  debito: 0,
+                  credito: RETE,
+                },
+                {
+                  cuenta: '2205',
+                  nombre: 'Proveedores, neto a pagar',
+                  debito: 0,
+                  credito: NETO,
+                },
+              ]}
+            />
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Los débitos y los créditos suman {formatPesos(BASE + IVA)}. El proveedor recibe{' '}
+              {formatPesos(NETO)}. Los {formatPesos(RETE)} quedan en la 2365 hasta que el
+              agente los pague a la DIAN.
+            </p>
+          </section>
+
+          <section className="mt-10 max-w-3xl">
+            <h2 className="section-title--ruled">
+              El mismo caso, visto desde el vendedor
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              El vendedor registra la venta completa. La retención no baja el ingreso: baja lo
+              que el cliente le debe y queda como anticipo de renta.
+            </p>
+            <JournalTable
+              rows={[
+                {
+                  cuenta: '1305',
+                  nombre: 'Clientes, neto a cobrar',
+                  debito: NETO,
+                  credito: 0,
+                },
+                {
+                  cuenta: '135515',
+                  nombre: 'Retención en la fuente a favor',
+                  debito: RETE,
+                  credito: 0,
+                },
+                {
+                  cuenta: '4135',
+                  nombre: 'Ingreso por la venta',
+                  debito: 0,
+                  credito: BASE,
+                },
+                {
+                  cuenta: '2408',
+                  nombre: 'IVA generado',
+                  debito: 0,
+                  credito: IVA,
+                },
+              ]}
+            />
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              En la herramienta, la vista vendedor arma este asiento. Si activas reteIVA o
+              reteICA, esas retenciones también quedan al débito, como saldo a favor.
+            </p>
           </section>
 
           {slotMid ? (
@@ -182,60 +336,148 @@ export default function RetencionFuenteAsientosPage() {
           ) : null}
 
           <section className="mt-10 max-w-3xl">
+            <h2 className="section-title--ruled">Cómo usar la herramienta</h2>
+            <ol className="mt-4 list-decimal space-y-2 pl-5 text-base text-slate-600">
+              <li>Elige si el asiento es del comprador o del vendedor.</li>
+              <li>Escribe la base, antes de IVA, y la tarifa de IVA.</li>
+              <li>Activa la retefuente y escribe el porcentaje del concepto.</li>
+              <li>Activa reteIVA solo si quien compra es agente de retención de IVA.</li>
+              <li>Si la operación es en Bogotá, puedes activar ICA y reteICA.</li>
+              <li>Revisa que débitos y créditos cuadren, y descarga el CSV si lo vas a pasar a Excel.</li>
+            </ol>
+          </section>
+
+          <section className="mt-10 max-w-3xl">
+            <h2 className="section-title--ruled">Marco jurídico de la retención y del IVA</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              La retención de renta se practica sobre el pago o abono en cuenta. Cuando la
+              factura discrimina el IVA, ese impuesto se resta de la base, porque el vendedor
+              lo recauda y lo declara aparte. La base mínima de compras generales es 10 UVT,
+              según el Decreto 572 de 2025, que modificó el artículo 1.2.4.9.1 del Decreto 1625
+              de 2016. Esa base volvió a regir desde el 1 de julio de 2026.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              La retención de IVA está en el artículo 437-1 del Estatuto Tributario. El
+              artículo dice:{' '}
+              <em className="italic">
+                «En aquellos pagos en los que no exista una retención en la fuente especial
+                establecida mediante decreto reglamentario, será aplicable la tarifa del quince
+                por ciento (15%)»
+              </em>
+              . Esa tarifa se aplica sobre el IVA facturado. En el ejemplo, el 15% de{' '}
+              {formatPesos(IVA)} serían {formatPesos(28_500)}.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              El agente de retención de IVA está en el artículo 437-2. Entre agentes de
+              retención de IVA, y por debajo de la cuantía mínima, la retención de IVA no se
+              practica. Por eso la herramienta deja la reteIVA apagada hasta que la actives.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Las cuentas 2365, 135515, 2408 y 135530 son las del PUC de comerciantes que usa
+              el ejemplo. El auxiliar exacto puede cambiar en el plan de cuentas de cada
+              empresa. El nombre de la cuenta es lo que debe coincidir con el hecho económico.
+            </p>
+          </section>
+
+          <section className="mt-10 max-w-3xl">
+            <h2 className="section-title--ruled">ICA y reteICA en Bogotá</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              El ICA lo cobra el municipio o el distrito. En Bogotá, la reteICA la practica
+              quien paga, según la tarifa de la actividad del vendedor. En el asiento del
+              comprador aparece la reteICA por pagar. El gasto de ICA del vendedor es un
+              asiento de él, no del comprador.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              El ICA neto de la herramienta es el ICA de la operación menos la reteICA. Sirve
+              para ver qué parte del impuesto queda por pagar después del anticipo.
+            </p>
+          </section>
+
+          <section className="mt-10 max-w-3xl">
+            <h2 className="section-title--ruled">Para seguir aprendiendo a contabilizar</h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              El asiento se entiende mejor cuando ya se distingue el débito del crédito. La
+              clase{' '}
+              <a
+                href="/curso-gratis/contabilidad-basica/que-son-asientos-contables"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                cómo se arma un asiento contable
+              </a>{' '}
+              explica ese orden. La compra entre responsables de IVA está en{' '}
+              <a
+                href="/curso-gratis/contabilidad-basica/regimen-comun-compra-a-regimen-comun"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                compra entre responsables de IVA
+              </a>
+              . El curso completo, gratis, empieza en{' '}
+              <a
+                href="/curso-gratis/contabilidad-basica"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                contabilidad, Excel y tributaria
+              </a>
+              .
+            </p>
+            <p className="mt-4">
+              <a href="/curso-gratis/contabilidad-basica" className="btn-primary">
+                Empezar el curso de contabilidad
+              </a>
+            </p>
+          </section>
+
+          <section className="mt-10 max-w-3xl">
             <h2 className="section-title--ruled">Preguntas frecuentes</h2>
-            <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
-              ¿Cómo se contabiliza el IVA en una compra?
-            </h3>
-            <p className="mt-2 text-base text-slate-600">
-              Débito a gasto/inventario (base), débito a IVA descontable, crédito al proveedor por el
-              neto y créditos a las retenciones que practicaste.
-            </p>
-            <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
-              ¿El ICA es nacional?
-            </h3>
-            <p className="mt-2 text-base text-slate-600">
-              No. Es territorial. Aquí el bloque ICA/reteICA es opcional y pensado para Bogotá;
-              consulta la tarifa oficial por actividad.
-            </p>
-            <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
-              ¿Qué es el ICA neto?
-            </h3>
-            <p className="mt-2 text-base text-slate-600">
-              ICA causado menos reteICA de la operación. Orientativo para cruzar anticipos contra el
-              impuesto por pagar.
-            </p>
-            <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
-              ¿Puedo usar estos % en mi declaración?
-            </h3>
-            <p className="mt-2 text-base text-slate-600">
-              Solo como guía de aprendizaje. Valida sujetos, bases mínimas UVT y tarifas vigentes
-              (DIAN / distrito) con tu contador.
-            </p>
+            {FAQ.map((item) => (
+              <div key={item.q}>
+                <h3 className="mt-5 font-display text-base font-semibold text-slate-900">{item.q}</h3>
+                <p className="mt-2 text-base text-slate-600">{item.a}</p>
+              </div>
+            ))}
           </section>
 
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
+            <a href="/retencion-en-la-fuente" className="font-medium text-brand-700 hover:underline">
+              Retención en la fuente
+            </a>
+            {' · '}
+            <a
+              href="/contabilizacion-de-compra-de-inventario"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Compra de mercancías
+            </a>
+            {' · '}
+            <a
+              href="/contabilizacion-de-arrendamiento"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Arrendamiento
+            </a>
+            {' · '}
+            <a
+              href="/como-declarar-la-retencion-en-la-fuente-paso-a-paso-formulario-350-dian"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Formulario 350
+            </a>
+            {' · '}
             <a href="/herramientas/puc" className="font-medium text-brand-700 hover:underline">
               PUC online
-            </a>
-            {' · '}
-            <a
-              href="/herramientas/convertidor-uvt"
-              className="font-medium text-brand-700 hover:underline"
-            >
-              Convertidor UVT
-            </a>
-            {' · '}
-            <a
-              href="/herramientas/calendario-tributario"
-              className="font-medium text-brand-700 hover:underline"
-            >
-              Calendario DIAN
             </a>
             {' · '}
             <a href="/herramientas" className="font-medium text-brand-700 hover:underline">
               Todas las herramientas
             </a>
+          </p>
+
+          <p className="mt-6 text-xs leading-relaxed text-slate-500">
+            Herramienta educativa. No es asesoría contable ni tributaria. Fuentes: Estatuto
+            Tributario, artículos 437-1 y 437-2; Decreto 1625 de 2016, artículo 1.2.4.9.1;
+            Decreto 572 de 2025, base mínima de compras de 10 UVT. Las cuentas del ejemplo
+            siguen el PUC de comerciantes.
           </p>
 
           {slotBottom ? (

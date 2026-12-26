@@ -2,6 +2,60 @@
 
 Registro cronológico. Entradas más recientes arriba.
 
+## 2026-12-26
+
+### Tabla de retención — descarga 2027
+
+- `tabla-retencion-en-la-fuente-excel` pasa a la tabla de pagos de 2027, en UVT. La UVT 2027 sigue sin resolución oficial, así que el archivo no publica pesos de 2027.
+- Versión recomendada: v3.0 `ConTabilizalo_TABLA_RETENCION_FUENTE_V3.xlsx`. La v2.0 queda para el cierre de pagos de 2026.
+- El año SEO del artículo pasa a 2027. Se quitó `HELD_FORMAT_YEAR`.
+- Script: `scripts/build-tabla-retencion-v3.py`.
+
+### IVA de licores — artículo con más contexto
+
+- `formato-iva-licores-excel` explica la regla del 5% y el 19%, la cerveza, el impuesto al consumo y el ejemplo de la botella.
+- El nombre visible pasa de «cuenta» a «cálculo», para no confundirlo con una cuenta contable.
+
+### Reforma — seis descargables de práctica
+
+- `tabla-renta-personas-excel`: tabla en UVT, declaración de 2027, ejemplo y dividendos.
+- `formato-iva-licores-excel`: precio, IVA al 5% y al 19%.
+- `lista-impuesto-patrimonio-excel`, `lista-seguridad-social-contratistas-excel`, `lista-normalizacion-tributaria-excel` y `lista-cierre-proceso-dian-excel`: listas de revisión. No liquidan el formulario oficial.
+- Script: `scripts/build-reforma-descargas-v1.py`.
+
+### Tabla de retención — aviso 2027 y año del artículo
+
+- El artículo `/tabla-retencion-en-la-fuente-excel` avisa que el Excel en pesos es para pagos de 2026 y enlaza `/tabla-retencion-laboral`.
+- El año SEO de ese artículo queda en 2026 hasta reconstruir el archivo con la UVT 2027 y la tabla nueva del artículo 383. Así el 1 de enero el título de la descarga no compite con la guía de 2027.
+
+## 2026-12-25
+
+### Contratos laboral e independiente — formatos nuevos v1.0
+
+- `formato-contrato-laboral-word`: Word `ConTabilizalo_CONTRATO_LABORAL_V1.docx` con minutas indefinido, fijo y obra o labor.
+- `formato-contrato-trabajador-independiente-word`: Word `ConTabilizalo_CONTRATO_INDEPENDIENTE_V1.docx` de prestación de servicios.
+- Revisión normativa: CST, Ley 2466 de 2025, Decretos 1985 y 1986 de 2026, Ley 2277 de 2022 art. 89 y Decreto 1072 de 2015.
+- Fichas: [contrato-laboral.md](./contrato-laboral.md) y [contrato-independiente.md](./contrato-independiente.md).
+
+### Colilla de pago de nómina — formato nuevo v1.0
+
+- `formato-colilla-de-pago-nomina-excel`: plantilla `ConTabilizalo_COLILLA_PAGO_V1.xlsx`.
+- Colilla imprimible, periodo de hasta 12 trabajadores y aportes del empleador informativos.
+- No es nómina electrónica. Ficha: [colilla-pago.md](./colilla-pago.md).
+
+### Libro diario y libro mayor — formatos nuevos v1.0
+
+- `formato-libro-diario-excel-gratis`: plantilla `ConTabilizalo_LIBRO_DIARIO_V1.xlsx` con cuadre por asiento.
+- `formato-libro-mayor-excel-gratis`: plantilla `ConTabilizalo_LIBRO_MAYOR_V1.xlsx` con movimientos, resumen y mayor de una cuenta.
+- Los dos archivos son de estudio y práctica. No reemplazan los libros del comerciante ni el software contable.
+- Fichas: [libro-diario.md](./libro-diario.md) y [libro-mayor.md](./libro-mayor.md).
+
+### ADMIX — la URL indexada vuelve a servir el artículo
+
+- `descarga-gratis-plantilla-excel-avanzada-control-inventario` deja de redirigir a `/admix`. El artículo responde la búsqueda de plantilla de inventario con entradas, salidas y macros, y enlaza a `/admix` y a la guía `plantilla-admix-inventarios-excel-gratis`.
+- Se conservan descarga, video, taller y la landing `/admix`.
+- Redirect que se mantiene: `/apps/plantilla-excel-inventarios-pro` → `/admix`.
+
 ## 2026-12-22
 
 ### Documento soporte DIAN — Excel de apoyo v1.0
@@ -60,7 +114,7 @@ Registro cronológico. Entradas más recientes arriba.
 - VBA del FREE **bloqueado** en publish (`scripts/admix_vba_lock.py` / `ADMIX_VBA_PASSWORD`); Refresh All OK.
 - `/admix#lista-pro` + `POST /api/admix-pro-waitlist` capturan leads del lanzamiento PRO.
 - Categoría/artículos Inventarios → CTA a `/admix`.
-- Redirect 301: `descarga-gratis-plantilla-excel-avanzada-control-inventario` y `/apps/plantilla-excel-inventarios-pro` → `/admix`.
+- Redirect 301 vigente entonces: `descarga-gratis-plantilla-excel-avanzada-control-inventario` y `/apps/plantilla-excel-inventarios-pro` → `/admix`. El artículo de la primera URL se restauró el 25 de diciembre de 2026.
 
 ## 2026-12-09
 

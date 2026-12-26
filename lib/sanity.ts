@@ -76,6 +76,11 @@ export interface VideoEmbed {
   _key: string;
   title: string;
   youtubeUrl: string;
+  /** El video ya tiene id, pero sigue privado o programado. */
+  awaitingPublic?: boolean;
+  placeholderUrl?: string;
+  placeholderAlt?: string;
+  publishLabel?: string;
 }
 
 export interface DownloadableFile {
@@ -115,13 +120,23 @@ export interface Post {
   author?: Author;
   featuredImage?: SanityImageField;
   bodyHtml?: string;
+  /** Notas cortas bajo el video de la clase. El artículo público sigue en bodyHtml. */
+  courseNotesHtml?: string;
+  /** Cuerpo de la clase para el alumno. */
+  courseBodyHtml?: string;
+  courseTitle?: string;
+  courseSeoTitle?: string;
+  courseSeoDescription?: string;
   videos?: VideoEmbed[];
   downloadableFiles?: DownloadableFile[];
   relatedPosts?: Post[];
 }
 
 /** Post mínimo para navegación temario (orden cronológico en categoría). */
-export type PostNavLite = Pick<Post, '_id' | 'title' | 'slug'>;
+export type PostNavLite = Pick<Post, '_id' | 'title' | 'slug' | 'courseTitle'> & {
+  /** True si el post tiene al menos un video de YouTube. */
+  hasVideo?: boolean;
+};
 
 // ---------------------------------------------------------------------------
 // GROQ queries
@@ -142,6 +157,11 @@ const POST_FIELDS = `
   "author": author->{_id, name},
   featuredImage,
   bodyHtml,
+  courseNotesHtml,
+  courseBodyHtml,
+  courseTitle,
+  courseSeoTitle,
+  courseSeoDescription,
   videos,
   downloadableFiles,
   "relatedPosts": relatedPosts[]->{_id, title, slug, featuredImage}
@@ -165,16 +185,26 @@ export async function getAllPostSlugs(): Promise<{ slug: string }[]> {
   );
 }
 
+/** El parámetro de ruta puede llegar percent-encoded cuando el slug tiene tilde. */
+export function decodeRouteSlug(slug: string): string {
+  try {
+    return decodeURIComponent(slug);
+  } catch {
+    return slug;
+  }
+}
+
 /** Obtiene un post completo por slug. */
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  const decoded = decodeRouteSlug(slug);
   if (useLocalBlogData()) {
     const { getPostBySlugLocal } = await import('./local-blog-data');
-    return getPostBySlugLocal(slug);
+    return getPostBySlugLocal(decoded);
   }
   return sanityFetch(
     null,
     `*[_type == "post" && slug.current == $slug && status == "publish"][0]{ ${POST_FIELDS} }`,
-    { slug },
+    { slug: decoded },
     { next: { revalidate: 60 } }
   );
 }
@@ -241,6 +271,45 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
   );
 }
 
+/** Posts publicados, en el mismo orden de la lista de slugs. Omite los que no existan. */
+export async function getPublishedPostsBySlugs(slugs: string[]): Promise<Post[]> {
+  if (!slugs.length) return [];
+  if (useLocalBlogData()) {
+    const { getPublishedPostsBySlugsLocal } = await import('./local-blog-data');
+    return getPublishedPostsBySlugsLocal(slugs);
+  }
+  const posts = await sanityFetch<Post[]>(
+    [],
+    `*[_type == "post" && status == "publish" && slug.current in $slugs]{
+      ${POST_FIELDS}
+    }`,
+    { slugs },
+    { next: { revalidate: 300 } }
+  );
+  const bySlug = new Map(
+    posts.filter((post) => post.slug?.current).map((post) => [post.slug.current, post])
+  );
+  return slugs.map((slug) => bySlug.get(slug)).filter((post): post is Post => Boolean(post));
+}
+
+/** Posts publicados cuyos slugs están en la lista. El orden no se garantiza. */
+export async function getPostsBySlugs(slugs: string[]): Promise<PostNavLite[]> {
+  if (!slugs.length) return [];
+  if (useLocalBlogData()) {
+    const { getPostsBySlugsLocal } = await import('./local-blog-data');
+    return getPostsBySlugsLocal(slugs);
+  }
+  return sanityFetch(
+    [],
+    `*[_type == "post" && status == "publish" && slug.current in $slugs]{
+      _id, title, slug, courseTitle,
+      "hasVideo": count(videos[defined(youtubeUrl) && youtubeUrl != ""]) > 0
+    }`,
+    { slugs },
+    { next: { revalidate: 300 } }
+  );
+}
+
 /** Posts publicados de una categoría, orden temario: más antiguos primero (publishedAt asc). */
 export async function getPostsInCategoryChronological(
   categorySlug: string
@@ -253,7 +322,8 @@ export async function getPostsInCategoryChronological(
     [],
     `*[_type == "post" && status == "publish" && category->slug.current == $categorySlug]
      | order(publishedAt asc, title asc) {
-       _id, title, slug
+       _id, title, slug, courseTitle,
+       "hasVideo": count(videos[defined(youtubeUrl) && youtubeUrl != ""]) > 0
      }`,
     { categorySlug },
     { next: { revalidate: 300 } }
@@ -266,7 +336,8 @@ export async function getAdjacentPostsInCategory(
   categorySlug: string
 ): Promise<{ prev: PostNavLite | null; next: PostNavLite | null }> {
   const list = await getPostsInCategoryChronological(categorySlug);
-  const idx = list.findIndex((p) => p.slug?.current === currentSlug);
+  const decoded = decodeRouteSlug(currentSlug);
+  const idx = list.findIndex((p) => p.slug?.current === decoded);
   if (idx === -1) return { prev: null, next: null };
   return {
     prev: idx > 0 ? list[idx - 1]! : null,
@@ -402,7 +473,14 @@ const CATEGORY_SITEMAP_PER_PAGE = 12;
 export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string; page: number }[]> {
   if (useLocalBlogData()) {
     const { getCategoryPaginatedSitemapPagesLocal } = await import('./local-blog-data');
-    return getCategoryPaginatedSitemapPagesLocal(CATEGORY_SITEMAP_PER_PAGE);
+    const pages = await getCategoryPaginatedSitemapPagesLocal(CATEGORY_SITEMAP_PER_PAGE);
+    return pages.filter(
+      (item) =>
+        item.slug !== 'contabilidad-basica' &&
+        item.slug !== 'guias-contabilidad' &&
+        item.slug !== 'curso-contabilidad-avanzada-gratis-colombia' &&
+        item.slug !== 'curso-nomina-y-laboral-gratis-en-video-online'
+    );
   }
   const rows = await sanityFetch(
     [] as { slug: string; total: number }[],
@@ -421,5 +499,11 @@ export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string
       out.push({ slug: row.slug, page });
     }
   }
-  return out;
+  return out.filter(
+    (item) =>
+      item.slug !== 'contabilidad-basica' &&
+      item.slug !== 'guias-contabilidad' &&
+      item.slug !== 'curso-contabilidad-avanzada-gratis-colombia' &&
+      item.slug !== 'curso-nomina-y-laboral-gratis-en-video-online'
+  );
 }

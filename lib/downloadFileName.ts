@@ -10,6 +10,7 @@ const EXT_BY_TYPE: Record<string, string> = {
   word: 'docx',
   ppt: 'pptx',
   txt: 'txt',
+  xml: 'xml',
 };
 
 /** Convierte un título a UPPER_SNAKE_CASE (sin acentos). */

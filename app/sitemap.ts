@@ -5,6 +5,22 @@ import {
   getCategoryPaginatedSitemapPages,
 } from '@/lib/sanity';
 import { getSiteUrl } from '@/lib/siteUrl';
+import {
+  CONTABILIDAD_BASICA_MAP_PATH,
+  CONTABILIDAD_BASICA_SLUG,
+  courseLessonOrder,
+  courseLessonPath,
+} from '@/lib/contabilidadBasicaCourse';
+import {
+  NOMINA_LABORAL_COURSE_PATH,
+  nominaLaboralLessonOrder,
+  nominaLaboralLessonPath,
+} from '@/lib/nominaLaboralCourse';
+import {
+  EXCEL_MAP_PATH,
+  excelCategoryRedirect,
+  isExcelCategorySlug,
+} from '@/lib/excelCourses';
 
 /**
  * Sitemap automático (Next.js MetadataRoute).
@@ -29,19 +45,39 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  const categoryUrls: MetadataRoute.Sitemap = safeCategories.map((cat) => ({
-    url: `${siteUrl}/categoria/${cat.slug.current}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.7,
-  }));
+  const categoryUrls: MetadataRoute.Sitemap = safeCategories
+    .filter(
+      (cat) =>
+        cat.slug.current !== 'guias-contabilidad' &&
+        cat.slug.current !== 'curso-contabilidad-avanzada-gratis-colombia' &&
+        !excelCategoryRedirect(cat.slug.current)
+    )
+    .map((cat) => ({
+      url:
+        cat.slug.current === CONTABILIDAD_BASICA_SLUG
+          ? `${siteUrl}${CONTABILIDAD_BASICA_MAP_PATH}`
+          : `${siteUrl}/categoria/${cat.slug.current}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    }));
 
-  const categoryPagedUrls: MetadataRoute.Sitemap = categoryPages.map(({ slug, page }) => ({
-    url: `${siteUrl}/categoria/${slug}?page=${page}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly',
-    priority: 0.55,
-  }));
+  const categoryPagedUrls: MetadataRoute.Sitemap = categoryPages
+    .filter(
+      ({ slug }) =>
+        slug !== 'guias-contabilidad' &&
+        slug !== 'curso-contabilidad-avanzada-gratis-colombia' &&
+        slug !== 'curso-nomina-y-laboral-gratis-en-video-online' &&
+        slug !== CONTABILIDAD_BASICA_SLUG &&
+        !isExcelCategorySlug(slug) &&
+        !excelCategoryRedirect(slug)
+    )
+    .map(({ slug, page }) => ({
+      url: `${siteUrl}/categoria/${slug}?page=${page}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.55,
+    }));
 
   return [
     {
@@ -62,6 +98,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    {
+      url: `${siteUrl}${EXCEL_MAP_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    {
+      url: `${siteUrl}/curso-gratis/contabilidad-basica`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    ...courseLessonOrder().map((slug) => ({
+      url: `${siteUrl}${courseLessonPath(slug)}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+    {
+      url: `${siteUrl}${NOMINA_LABORAL_COURSE_PATH}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.85,
+    },
+    ...nominaLaboralLessonOrder().map((slug) => ({
+      url: `${siteUrl}${nominaLaboralLessonPath(slug)}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
     {
       url: `${siteUrl}/cursos/certificados`,
       lastModified: new Date(),
@@ -135,6 +201,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     },
     {
+      url: `${siteUrl}/herramientas/calculadora-4x1000`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
       url: `${siteUrl}/herramientas/calculadora-prima-servicios`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
@@ -142,6 +214,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/herramientas/calculadora-soat-moto`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/herramientas/impuesto-vehicular`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
@@ -226,9 +304,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/quien-declara-renta-colombia`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.85,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.88,
+    },
+    {
+      url: `${siteUrl}/nuevos-obligados-declarar-renta`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
     },
     {
       url: `${siteUrl}/valor-uvt-colombia`,
@@ -250,13 +334,43 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/reforma-tributaria-colombia`,
-      lastModified: new Date('2026-12-22'),
+      lastModified: new Date('2026-12-26'),
       changeFrequency: 'weekly',
       priority: 0.88,
     },
     {
+      url: `${siteUrl}/reforma-tributaria-2027`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.88,
+    },
+    {
+      url: `${siteUrl}/tabla-retencion-laboral`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.87,
+    },
+    {
+      url: `${siteUrl}/alivio-sanciones-dian-2027`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.87,
+    },
+    {
+      url: `${siteUrl}/aportes-salud-trabajador`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.87,
+    },
+    {
+      url: `${siteUrl}/exoneracion-parafiscales`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.87,
+    },
+    {
       url: `${siteUrl}/iva-compras-shein-temu-colombia`,
-      lastModified: new Date('2026-12-22'),
+      lastModified: new Date('2026-12-26'),
       changeFrequency: 'weekly',
       priority: 0.86,
     },
@@ -271,6 +385,66 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date('2026-12-22'),
       changeFrequency: 'monthly',
       priority: 0.84,
+    },
+    {
+      url: `${siteUrl}/iva-licores`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/iva-celulares-computadores`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/impuesto-al-patrimonio`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/4x1000-cuentas-propias`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/tabla-renta-personas`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/dividendos-personas-naturales`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/sobretasa-renta-empresas`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/seguridad-social-contratistas`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/normalizacion-tributaria-2027`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
+    },
+    {
+      url: `${siteUrl}/mutuo-acuerdo-dian-2027`,
+      lastModified: new Date('2026-12-26'),
+      changeFrequency: 'weekly',
+      priority: 0.86,
     },
     ...categoryUrls,
     ...categoryPagedUrls,

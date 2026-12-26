@@ -1,10 +1,8 @@
 import { COURSES_LANDING_PATH, coursePath } from '@/lib/udemyCourses';
 
 const ARTICLE_COURSE: Record<string, string> = {
-  'curso-de-contabilidad-gratis': 'contabilidad-excel-macros',
   'curso-de-contabilidad-gratis-en-colombia': 'contabilidad-excel-macros',
   'metodologia-curso-de-contabilidad-gratis-en-colombia': 'contabilidad-excel-macros',
-  'que-es-la-contabilidad': 'contabilidad-excel-macros',
   'como-crear-un-macro-en-excel-grabadora-de-macros': 'grabadora-macros-excel',
   'que-es-la-grabadora-de-macros-y-seguridad': 'grabadora-macros-excel',
   'grabadora-de-macros-y-seguridad-de-macros': 'grabadora-macros-excel',
@@ -20,6 +18,7 @@ const ARTICLE_COURSE: Record<string, string> = {
   'taller-completo-de-excel': 'excel-power-query-power-pivot',
   'clase-4-dashboards-en-excel-vs-dashboard-en-power-bi': 'excel-power-query-power-pivot',
   'curso-de-excel-gratis': COURSES_LANDING_PATH,
+  'curso-de-contabilidad-gratis': COURSES_LANDING_PATH,
 };
 
 export function courseHrefForArticle(slug: string): string | null {

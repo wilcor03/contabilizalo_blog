@@ -1,5 +1,8 @@
 import type { Category } from '@/lib/sanity';
 import { categoryNavLabel } from '@/lib/navLabels';
+import { publicCategoryHref } from '@/lib/contabilidadBasicaCourse';
+import { EXCEL_NAV_LINKS } from '@/lib/navLabels';
+import { isUnlistedPublicCategory } from '@/lib/excelCourses';
 
 interface CategoryNavProps {
   categories: Category[];
@@ -39,12 +42,26 @@ export default function CategoryNav({ categories, activeSlug }: CategoryNavProps
           >
             Descargas
           </a>
-          {categories?.map((cat) => {
+          {EXCEL_NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              title={link.title}
+              className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors
+              ${activeSlug === 'curso-de-excel-gratis' && link.href === '/guias/excel'
+                ? 'bg-brand-600 text-white'
+                : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+              }`}
+            >
+              {link.title}
+            </a>
+          ))}
+          {categories?.filter((cat) => !isUnlistedPublicCategory(cat.slug?.current)).map((cat) => {
             const label = categoryNavLabel(cat);
             return (
               <a
                 key={cat._id}
-                href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
+                href={publicCategoryHref(cat.slug?.current) ?? '#'}
                 title={label}
                 className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-colors
                 ${activeSlug === cat.slug?.current

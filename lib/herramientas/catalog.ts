@@ -17,19 +17,28 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'digito-verificacion-nit',
     href: '/herramientas/digito-verificacion-nit',
-    title: 'Cómo calcular el DV del NIT (RUT)',
+    title: 'Dígito de verificación del NIT',
     description:
-      'Calculadora del dígito de verificación del NIT / casilla 6 del RUT. Algoritmo DIAN.',
+      'Calcula el dígito de verificación del NIT o de la cédula. Casilla 5 y casilla 6 del RUT.',
     badge: 'Gratis',
     ready: true,
   },
   {
     id: 'uvt-convertidor',
     href: '/herramientas/convertidor-uvt',
-    title: 'Convertidor UVT',
+    title: 'Convertir UVT a pesos',
     description:
-      'Pasa UVT a pesos y pesos a UVT. Sanción mínima y topes frecuentes del año.',
-    badge: '2026',
+      'Pasa UVT a pesos. La UVT 2026 es la oficial para la declaración de 2027. La UVT 2027 se muestra como proyecto.',
+    badge: '2027',
+    ready: true,
+  },
+  {
+    id: 'calculadora-4x1000',
+    href: '/herramientas/calculadora-4x1000',
+    title: 'Calculadora del 4x1000 2027',
+    description:
+      'Calcula el 4x1000 de un monto, la exención de 350 UVT y el tope de 65 UVT del depósito de bajo monto.',
+    badge: '2027',
     ready: true,
   },
   {
@@ -53,9 +62,9 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'topes-renta-uvt',
     href: '/herramientas/topes-renta-uvt',
-    title: 'Topes renta en UVT',
+    title: 'Topes para declarar renta en UVT',
     description:
-      'Compara tus ingresos y patrimonio con 1.400 / 4.500 UVT del año gravable.',
+      'Compara ingresos, patrimonio, tarjeta, compras y consignaciones con los topes de 2025 o 2026.',
     badge: 'Nuevo',
     ready: true,
   },
@@ -71,9 +80,9 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'retencion-asientos',
     href: '/herramientas/retencion-fuente-asientos',
-    title: 'Asientos IVA, retefuente y reteICA',
+    title: 'Contabilización de la retención en la fuente',
     description:
-      'Sugiere la contabilización de IVA, retefuente, reteIVA e ICA Bogotá (opcional). Exporta CSV.',
+      'Arma el asiento de una compra o venta con IVA y retención en la fuente. Incluye reteIVA y reteICA de Bogotá.',
     badge: 'Gratis',
     ready: true,
   },
@@ -93,6 +102,15 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     description:
       'Compara el SOAT 2026 y 2027 de moto, ciclomotor, motocarro, tricimoto o cuadriciclo. Total con prima, ADRES y RUNT.',
     badge: '2026–2027',
+    ready: true,
+  },
+  {
+    id: 'impuesto-vehicular',
+    href: '/herramientas/impuesto-vehicular',
+    title: 'Impuesto vehicular: dónde pagar',
+    description:
+      'Busca la ciudad de matrícula y abre el portal oficial del departamento o de Bogotá. Fechas y alivios solo si la fuente ya los publicó.',
+    badge: '2027',
     ready: true,
   },
 ] as const;

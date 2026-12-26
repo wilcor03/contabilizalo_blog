@@ -6,6 +6,7 @@ import {
   convertUvt,
   defaultUvtShortcuts,
   getUvtValue,
+  roundEt868,
   type UvtMode,
   type UvtYearKey,
 } from '@/lib/herramientas/uvt';
@@ -28,7 +29,7 @@ export default function UvtConverter() {
   const [raw, setRaw] = useState('1');
   const uvtValue = getUvtValue(config, year);
   const yearMeta = config.years.find((o) => o.key === year)!;
-  const shortcuts = defaultUvtShortcuts();
+  const shortcuts = defaultUvtShortcuts(year);
 
   const result = useMemo(
     () => convertUvt({ config, yearKey: year, mode, amountRaw: raw }),
@@ -112,6 +113,19 @@ export default function UvtConverter() {
                 ? formatPesos(result.output)
                 : `${formatUvt(result.output)} UVT`}
             </p>
+            {mode === 'uvt-to-cop' ? (
+              <p className="mt-2 text-sm text-slate-600">
+                Aproximado del artículo 868: {formatPesos(roundEt868(result.output))}
+                {roundEt868(result.output) === result.output
+                  ? '. Coincide con el valor exacto.'
+                  : '. El valor de arriba es la multiplicación, sin aproximar.'}
+              </p>
+            ) : (
+              <p className="mt-2 text-sm text-slate-600">
+                {formatPesos(result.input)} ÷ {formatPesos(uvtValue)} = {formatUvt(result.output)}{' '}
+                UVT.
+              </p>
+            )}
           </>
         ) : (
           <p className="text-sm text-amber-800">{result.message}</p>
@@ -120,7 +134,7 @@ export default function UvtConverter() {
 
       {result.ok ? (
         <ShareBar
-          title="Convertidor UVT Colombia"
+          title="Convertir UVT a pesos colombianos"
           url="/herramientas/convertidor-uvt"
           lead="Envía este resultado"
           text={
@@ -136,6 +150,7 @@ export default function UvtConverter() {
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {shortcuts.map((s) => {
             const cop = s.uvt * uvtValue;
+            const approx = roundEt868(cop);
             return (
               <li key={s.id}>
                 <button
@@ -150,12 +165,20 @@ export default function UvtConverter() {
                   <span className="mt-0.5 block font-mono text-sm text-brand-800">
                     {formatPesos(cop)}
                   </span>
-                  <span className="mt-1 block text-xs text-slate-500">{s.hint}</span>
+                  <span className="mt-1 block text-xs text-slate-500">
+                    {approx === cop ? s.hint : `${s.hint}. Art. 868: ${formatPesos(approx)}`}
+                  </span>
                 </button>
               </li>
             );
           })}
         </ul>
+        {year === '2027' ? (
+          <p className="mt-3 text-xs text-slate-500">
+            La UVT 2027 de este botón es el proyecto de la DIAN. Los topes nuevos de la
+            declaración se quedan en UVT hasta que exista la resolución.
+          </p>
+        ) : null}
         <p className="mt-3 text-xs text-slate-500">
           Topes de renta:{' '}
           <a href="/quien-declara-renta-colombia" className="font-medium text-brand-700 hover:underline">

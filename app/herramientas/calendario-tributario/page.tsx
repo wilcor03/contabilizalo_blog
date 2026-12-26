@@ -186,6 +186,20 @@ export default function CalendarioTributarioPage() {
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
             <a
+              href="/que-es-el-calendario-tributario-y-como-entenderlo"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Qué es el calendario tributario
+            </a>
+            {' · '}
+            <a
+              href="/como-declarar-la-retencion-en-la-fuente-paso-a-paso-formulario-350-dian"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Formulario 350
+            </a>
+            {' · '}
+            <a
               href="/herramientas/digito-verificacion-nit"
               className="font-medium text-brand-700 hover:underline"
             >

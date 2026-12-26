@@ -1,5 +1,6 @@
 import type { Post } from '@/lib/sanity';
 import { categoryNavLabel } from '@/lib/navLabels';
+import { publicCategoryHref } from '@/lib/contabilidadBasicaCourse';
 import OptimizedImage from './OptimizedImage';
 
 interface PostCardProps {
@@ -46,10 +47,12 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
       <div className="flex flex-1 flex-col p-5">
         {post.category && (
           <a
-            href={`/categoria/${post.category.slug.current}`}
+            href={publicCategoryHref(post.category.slug.current) ?? `/categoria/${post.category.slug.current}`}
             className="eyebrow mb-3 hover:border-brand-300 hover:bg-sky-100"
           >
-            {categoryNavLabel(post.category)}
+            {post.category.slug.current === 'guias-contabilidad'
+              ? 'Contabilidad, Excel y Tributaria'
+              : categoryNavLabel(post.category)}
           </a>
         )}
         <h2 className="mb-2 font-display text-lg font-bold leading-snug tracking-tight text-slate-900">

@@ -3,13 +3,14 @@ import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { getAllCategories, type Category } from '@/lib/sanity';
 import MobileMenu from '@/components/MobileMenu';
+import SiteFooter from '@/components/SiteFooter';
 import SiteHeaderNavDesktop from '@/components/SiteHeaderNavDesktop';
 import AdSenseScript from '@/components/AdSenseScript';
 import GoogleAnalytics from '@/components/GoogleAnalytics';
-import { htmlToPlainText } from '@/lib/sanitizeHtml';
 import { getSiteUrl } from '@/lib/siteUrl';
 import { SITE_DEFAULT_DESCRIPTION } from '@/lib/siteDefaultDescription';
 import { categoryNavLabel } from '@/lib/navLabels';
+import { isUnlistedPublicCategory } from '@/lib/excelCourses';
 
 /**
  * Display vía next/font. Body (Source Sans 3) por <link>: evita fallos del
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
       { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
     ],
     shortcut: '/favicon.ico',
-    apple: '/favicon.png',
+    apple: '/apple-touch-icon.png',
   },
   openGraph: {
     type: 'website',
@@ -87,9 +88,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const categories = await getAllCategories();
-  const navCategories = [...categories].sort((a, b) =>
-    categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es')
-  );
+  const navCategories = [...categories]
+    .filter((category) => !isUnlistedPublicCategory(category.slug?.current))
+    .sort((a, b) => categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es'));
 
   return (
     <html lang="es" className={`${fontDisplay.variable}`}>
@@ -149,113 +150,5 @@ function SiteHeader({ categories }: { categories: Category[] }) {
         </div>
       </div>
     </header>
-  );
-}
-
-function SiteFooter({ categories }: { categories: Category[] }) {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="mt-16 bg-gray-900 text-gray-400">
-      <div className="container-blog py-12">
-        <div className="mb-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-          <div>
-            <h3 className="mb-3 text-base font-semibold tracking-tight text-white">
-              Contabilizalo.com
-            </h3>
-            <p className="text-sm leading-relaxed text-gray-400">
-              Blog educativo de contabilidad, tributaria, NIIF y Excel para Colombia y Latinoamérica.
-              Creador de <a href="/admix" className="text-sky-300 transition-colors hover:text-white">ADMIX</a>,
-              plantilla de inventarios en Excel.
-            </p>
-          </div>
-          <div>
-            <h3 className="mb-3 text-base font-semibold tracking-tight text-white">Categorías</h3>
-            <ul className="space-y-1.5 text-sm">
-              {categories.map((cat) => {
-                const tip =
-                  cat.description?.trim() ?
-                    htmlToPlainText(cat.description).slice(0, 200)
-                  : undefined;
-                const label = categoryNavLabel(cat);
-                return (
-                  <li key={cat._id}>
-                    <a
-                      href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
-                      className="text-gray-400 transition-colors hover:text-white"
-                      title={tip || label}
-                    >
-                      {label}
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          <div>
-            <h3 className="mb-3 text-base font-semibold tracking-tight text-white">Enlaces</h3>
-            <ul className="space-y-1.5 text-sm">
-              <li>
-                <a
-                  href="/admix"
-                  className="font-medium text-sky-300 transition-colors hover:text-white"
-                  title="Plantilla Excel ADMIX — FREE y PRO"
-                >
-                  ADMIX FREE / PRO
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/cursos/certificados"
-                  className="text-gray-400 transition-colors hover:text-white"
-                  title="Cursos de contabilidad y Excel en Udemy"
-                >
-                  Cursos en Udemy
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/herramientas"
-                  className="text-gray-400 transition-colors hover:text-white"
-                >
-                  Herramientas
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/consultas"
-                  className="text-gray-400 transition-colors hover:text-white"
-                >
-                  Consultas
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/descargas"
-                  className="text-gray-400 transition-colors hover:text-white"
-                >
-                  Descargas / Plantillas Excel
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/conta/quienes-somos"
-                  className="text-gray-400 transition-colors hover:text-white"
-                >
-                  Quiénes somos
-                </a>
-              </li>
-              <li>
-                <a href="/sitemap.xml" className="text-gray-400 transition-colors hover:text-white">
-                  Sitemap
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
-          <p>© {year} Contabilizalo.com — Todos los derechos reservados</p>
-        </div>
-      </div>
-    </footer>
   );
 }

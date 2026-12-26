@@ -53,6 +53,7 @@ export default function CatalogDownloadCta({
         {items.map((item) => {
           const hasVersions = Boolean(item.versions?.length);
           const glyph = FILE_GLYPH[item.fileType] ?? 'FILE';
+          const courseGlyph = FILE_GLYPH[item.courseFile?.fileType || ''] ?? 'FILE';
           return (
             <li key={item.key}>
               <DownloadButton
@@ -80,6 +81,36 @@ export default function CatalogDownloadCta({
                   Descargar gratis →
                 </span>
               </DownloadButton>
+              {item.courseFile ? (
+                <div className="mt-3 rounded-xl border border-slate-200 bg-white px-4 py-3">
+                  <p className="text-sm text-slate-600">
+                    Si sigues la clase, descarga el archivo del curso. Es el que usa el video.
+                  </p>
+                  <DownloadButton
+                    href={item.courseFile.fileUrl}
+                    title={item.courseFile.title}
+                    linkTitle={item.courseFile.linkTitle}
+                    fileType={item.courseFile.fileType}
+                    className="mt-2 flex w-full items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-left transition hover:border-brand-400"
+                  >
+                    <span
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-200 text-[10px] font-bold text-slate-700"
+                      aria-hidden
+                    >
+                      {courseGlyph}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium text-slate-800">
+                        {item.courseFile.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-slate-500">Archivo de la clase</span>
+                    </span>
+                    <span className="shrink-0 text-sm font-semibold text-brand-700">
+                      Descargar →
+                    </span>
+                  </DownloadButton>
+                </div>
+              ) : null}
             </li>
           );
         })}

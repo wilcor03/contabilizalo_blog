@@ -3,21 +3,22 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { CONSULTAS_NAV_LINKS } from '@/lib/consultasNav';
 import { HERRAMIENTAS_NAV_LINKS } from '@/lib/herramientas/catalog';
 import {
   categoryNavBlurb,
   categoryNavLabel,
+  EXCEL_NAV_LINKS,
   splitCategoriesForNav,
   type NavCategory,
 } from '@/lib/navLabels';
+import { publicCategoryHref } from '@/lib/contabilidadBasicaCourse';
 
 interface SiteHeaderNavDesktopProps {
   categories: NavCategory[];
 }
 
 function catHref(cat: NavCategory) {
-  return cat.slug?.current ? `/categoria/${cat.slug.current}` : '#';
+  return publicCategoryHref(cat.slug?.current) ?? '#';
 }
 
 function isPathActive(pathname: string, href: string) {
@@ -34,7 +35,6 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
   const pathname = usePathname() ?? '/';
   const split = splitCategoriesForNav(Array.isArray(categories) ? categories : []);
   const groups = Array.isArray(split?.groups) ? split.groups : [];
-  const more = Array.isArray(split?.more) ? split.more : [];
   const [openId, setOpenId] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -161,6 +161,71 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
   return (
     <div className="site-header__nav-desktop">
       <nav ref={navRef} className="site-header__nav-row" aria-label="Navegación principal">
+        {(() => {
+          const excelOpen = openId === 'excel';
+          const excelActive =
+            EXCEL_NAV_LINKS.some((link) => isPathActive(pathname, link.href)) ||
+            pathname.startsWith('/curso-gratis/excel') ||
+            pathname.startsWith('/guias/excel');
+          const panelId = `${baseId}-excel`;
+          return (
+            <div
+              className={`nav-dropdown${excelOpen ? ' nav-dropdown--open' : ''}`}
+              onMouseEnter={() => openMenu('excel')}
+              onMouseLeave={scheduleClose}
+            >
+              <button
+                type="button"
+                className={`site-header__more${excelActive || excelOpen ? ' site-header__nav-link--active' : ''}`}
+                aria-expanded={excelOpen}
+                aria-haspopup="menu"
+                aria-controls={panelId}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  openMenu('excel');
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openMenu('excel');
+                    focusFirstItem(panelId);
+                  }
+                }}
+              >
+                Excel
+              </button>
+              {excelOpen ? (
+                <div
+                  id={panelId}
+                  className="nav-dropdown__panel"
+                  role="menu"
+                  aria-label="Excel"
+                  onKeyDown={(e) => onPanelKeyDown(e, panelId)}
+                >
+                  <p className="nav-dropdown__head">Excel</p>
+                  {EXCEL_NAV_LINKS.map((link) => {
+                    const active = isPathActive(pathname, link.href);
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        title={link.title}
+                        role="menuitem"
+                        className={`nav-dropdown__item${active ? ' nav-dropdown__item--active' : ''}`}
+                        onClick={() => setOpenId(null)}
+                      >
+                        <span className="nav-dropdown__item-title">{link.title}</span>
+                        <span className="nav-dropdown__item-desc">{link.description}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              ) : null}
+            </div>
+          );
+        })()}
+
         {groups.map((group) => {
           const isOpen = openId === group.id;
           const active = groupActive(group.items ?? []);
@@ -208,74 +273,6 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
             </div>
           );
         })}
-
-        {(() => {
-          const consultasOpen = openId === 'consultas';
-          const consultasActive = CONSULTAS_NAV_LINKS.some((l) =>
-            isPathActive(pathname, l.href)
-          );
-          const panelId = `${baseId}-consultas`;
-          return (
-            <div
-              className={`nav-dropdown${consultasOpen ? ' nav-dropdown--open' : ''}`}
-              onMouseEnter={() => openMenu('consultas')}
-              onMouseLeave={scheduleClose}
-            >
-              <button
-                type="button"
-                className={`site-header__more${
-                  consultasActive || consultasOpen ? ' site-header__nav-link--active' : ''
-                }`}
-                aria-expanded={consultasOpen}
-                aria-haspopup="menu"
-                aria-controls={panelId}
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  openMenu('consultas');
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    openMenu('consultas');
-                    focusFirstItem(panelId);
-                  }
-                }}
-              >
-                Consultas
-              </button>
-              {consultasOpen ? (
-                <div
-                  id={panelId}
-                  className="nav-dropdown__panel"
-                  role="menu"
-                  aria-label="Consultas e información útil"
-                  onKeyDown={(e) => onPanelKeyDown(e, panelId)}
-                >
-                  <p className="nav-dropdown__head">Información útil</p>
-                  {CONSULTAS_NAV_LINKS.map((link) => {
-                    const active = isPathActive(pathname, link.href);
-                    return (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        title={link.title}
-                        role="menuitem"
-                        className={`nav-dropdown__item${
-                          active ? ' nav-dropdown__item--active' : ''
-                        }`}
-                        onClick={() => setOpenId(null)}
-                      >
-                        <span className="nav-dropdown__item-title">{link.title}</span>
-                        <span className="nav-dropdown__item-desc">{link.description}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          );
-        })()}
 
         {(() => {
           const herramientasOpen = openId === 'herramientas';
@@ -386,47 +383,6 @@ export default function SiteHeaderNavDesktop({ categories = [] }: SiteHeaderNavD
           Descargas
         </Link>
 
-        {more.length > 0 ? (
-          <div
-            className={`nav-dropdown${openId === 'more' ? ' nav-dropdown--open' : ''}`}
-            onMouseEnter={() => openMenu('more')}
-            onMouseLeave={scheduleClose}
-          >
-            <button
-              type="button"
-              className={`site-header__more${openId === 'more' ? ' site-header__nav-link--active' : ''}`}
-              aria-expanded={openId === 'more'}
-              aria-haspopup="menu"
-              aria-controls={`${baseId}-more`}
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                openMenu('more');
-              }}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  openMenu('more');
-                  focusFirstItem(`${baseId}-more`);
-                }
-              }}
-            >
-              Más
-            </button>
-            {openId === 'more' ? (
-              <div
-                id={`${baseId}-more`}
-                className="nav-dropdown__panel nav-dropdown__panel--end"
-                role="menu"
-                aria-label="Más categorías"
-                onKeyDown={(e) => onPanelKeyDown(e, `${baseId}-more`)}
-              >
-                <p className="nav-dropdown__head">Más categorías</p>
-                {renderItems(more)}
-              </div>
-            ) : null}
-          </div>
-        ) : null}
       </nav>
     </div>
   );

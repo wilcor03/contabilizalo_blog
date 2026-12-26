@@ -127,7 +127,8 @@ export default function DownloadButton({
   const shareAfterDownload = downloaded ? (
     <ShareBar
       title={title}
-      lead="Enviar este formato por WhatsApp"
+      lead="Enviar este formato"
+      mode="download"
       className="mt-4"
     />
   ) : null;
@@ -199,6 +200,7 @@ export default function DownloadButton({
       `${v.label} ${v.badge || ''}`
     )
   );
+  const courseClassChooser = sortedVersions.some((v) => v.label === 'Archivo de la clase');
 
   const versionsModal =
     open && mounted && hasVersions ? (
@@ -226,7 +228,9 @@ export default function DownloadButton({
               <p className="mt-1 text-sm text-slate-600">
                 {cityChooser
                   ? 'Cada PDF es de una cámara distinta. Descarga solo el de tu ciudad o jurisdicción.'
-                  : 'Te recomendamos la versión más reciente. La clásica queda abajo por si la necesitas.'}
+                  : courseClassChooser
+                    ? 'La versión recomendada es la actual. Si sigues la clase, el archivo del video está abajo.'
+                    : 'Te recomendamos la versión más reciente. La clásica queda abajo por si la necesitas.'}
               </p>
             </div>
 
@@ -248,11 +252,16 @@ export default function DownloadButton({
                       key={v.id}
                       className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3"
                     >
-                      <p className="text-xs text-slate-500">
-                        <span className="font-medium text-slate-600">v{v.version}</span>
-                        {' · '}
-                        {v.label}
-                      </p>
+                      <div>
+                        <p className="text-xs text-slate-500">
+                          <span className="font-medium text-slate-600">v{v.version}</span>
+                          {' · '}
+                          {v.label}
+                        </p>
+                        {v.label === 'Archivo de la clase' && v.description ? (
+                          <p className="mt-0.5 text-xs text-slate-500">{v.description}</p>
+                        ) : null}
+                      </div>
                       <button
                         type="button"
                         className="rounded-md px-2 py-1 text-xs font-medium text-slate-500 underline-offset-2 hover:bg-slate-50 hover:text-slate-700 hover:underline disabled:opacity-60"

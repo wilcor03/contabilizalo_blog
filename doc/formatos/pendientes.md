@@ -11,7 +11,7 @@ Al optimizar uno: crear `doc/formatos/<id>.md` desde `_plantilla.md`, script `sc
 
 | Prioridad | id | Notas para el próximo agente |
 | --- | --- | --- |
-| Alta (normativa) | `tabla-retencion-fuente` | Cuando DIAN publique **resolución definitiva UVT 2027**, re-correr `build-tabla-retencion-v2.py` y promover hoja proyección → vigente. Ver ficha. |
+| Alta (normativa) | `tabla-retencion-fuente` | La v3 ya trae la tabla de 2027 en UVT. Cuando DIAN publique la **resolución definitiva UVT 2027**, pasar esos rangos a pesos. Ver ficha. |
 | — | Macros | **No reescribir VBA.** 2026-12-09: v2 = mismo archivo funcional republicado; sin guías vacías. Solo tocar si hay bug real reportado. |
 | Hecho (2026-12-09) | `admix-inventarios` | **FREE 2.0.0** + landing ventas `/admix` (FREE descarga / PRO próximamente). Modal «Cómo usar» = videos de la plantilla. YT legacy → redirect `/admix`. Ficha `admix-inventarios.md`. |
 | — | `conciliacion-ejemplo`, `conciliacion-diligenciado` | Diferenciar SEO vs `conciliacion-01` maduro |

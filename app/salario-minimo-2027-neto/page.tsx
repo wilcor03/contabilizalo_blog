@@ -112,8 +112,8 @@ export default function SalarioMinimo2027NetoPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href="/categoria/curso-nomina-y-laboral-gratis-en-video-online" className="hover:text-brand-600">
+                Laboral
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -220,7 +220,14 @@ export default function SalarioMinimo2027NetoPage() {
               <li>
                 Sube el básico y, si aplica, el auxilio desde el 1-ene-2027 (según el anuncio).
               </li>
-              <li>Los % de salud y pensión del trabajador no cambian por el aumento del mínimo.</li>
+              <li>
+                En el salario mínimo, el trabajador sigue aportando 4% de salud y 4% de pensión.
+                Por encima de 3 SMMLV, la salud del trabajador sube desde el 1 de enero de 2027.{' '}
+                <a href="/aportes-salud-trabajador" className="font-medium text-brand-700 hover:underline">
+                  Aportes a salud 2027
+                </a>
+                .
+              </li>
               <li>
                 El auxilio no es “salario” para varios efectos, pero sí suele entrar en prima y
                 cesantías.

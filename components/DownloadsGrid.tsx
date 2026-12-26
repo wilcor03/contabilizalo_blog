@@ -9,6 +9,7 @@ import {
   seoDownloadTitle,
 } from '@/lib/downloadSeo';
 import { findCatalogEntryByFileUrl } from '@/lib/downloadsCatalog';
+import { withFormatYear } from '@/lib/formatYear';
 import DownloadButton, { type DownloadVersionOption } from '@/components/DownloadButton';
 import { AdSenseMultiplex } from '@/components/AdSense';
 
@@ -43,7 +44,7 @@ function DownloadCard({ file }: { file: DownloadResource }) {
     description: v.description,
     fileUrl: v.fileUrl,
     title,
-    linkTitle: v.linkTitle,
+    linkTitle: v.linkTitle ? withFormatYear(v.linkTitle, file.postSlug) : v.linkTitle,
     fileType: v.fileType || file.fileType,
     recommended: v.recommended,
     badge: v.badge,

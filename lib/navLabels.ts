@@ -20,33 +20,41 @@ export const INVENTARIOS_EXCEL_SLUG = 'curso-control-inventarios-en-excel';
 const NAV_LABEL_BY_SLUG: Record<string, string> = {
   'curso-de-excel-gratis': 'Aprende Excel',
   'curso-de-excel-avanzado-gratis': 'Excel avanzado',
+  'guias-de-excel': 'Guías de Excel',
   'excel-macros-relax-online': 'Macros básicas de Excel',
   'curso-control-inventarios-en-excel': 'Inventarios en Excel',
-  'curso-contabilidad-avanzada-gratis-colombia': 'Contabilidad intermedia - avanzada',
-  'envivo-excel-masters-pro-01': 'Excel Masters Pro',
+  'contabilidad-basica': 'Contabilidad, Excel y Tributaria',
+  'curso-contabilidad-avanzada-gratis-colombia': 'Contabilidad, Excel y Tributaria',
+  'envivo-excel-masters-pro-01': 'Sesiones en vivo',
   [DESCARGAS_CATEGORY_SLUG]: 'Descargas',
   [INFORMACION_UTIL_CATEGORY_SLUG]: 'Información útil',
 };
 
 /** Grupos del menú principal (desplegables). */
+export const EXCEL_NAV_LINKS = [
+  {
+    href: '/guias/excel',
+    title: 'Excel',
+    description: 'Cursos, guías de funciones, macros y plantillas.',
+  },
+  {
+    href: '/categoria/curso-control-inventarios-en-excel',
+    title: 'Inventarios en Excel',
+    description: 'Kardex, entradas, salidas y valoración del inventario.',
+  },
+] as const;
+
 export const NAV_GROUPS = [
   {
     id: 'excel',
     label: 'Excel',
-    slugs: [
-      'curso-de-excel-gratis',
-      'curso-de-excel-avanzado-gratis',
-      'excel-macros-relax-online',
-      'curso-control-inventarios-en-excel',
-      'envivo-excel-masters-pro-01',
-    ],
+    slugs: [],
   },
   {
     id: 'contabilidad',
     label: 'Contabilidad',
     slugs: [
       'contabilidad-basica',
-      'curso-contabilidad-avanzada-gratis-colombia',
       'niif-para-pymes',
       'curso-nomina-y-laboral-gratis-en-video-online',
     ],
@@ -57,6 +65,8 @@ export const NAV_GROUPS = [
 const HIDE_FROM_MORE = new Set([
   DESCARGAS_CATEGORY_SLUG,
   INFORMACION_UTIL_CATEGORY_SLUG,
+  'guias-contabilidad',
+  'curso-contabilidad-avanzada-gratis-colombia',
 ]);
 
 export function categoryNavLabel(category: Pick<NavCategory, 'title' | 'slug'>): string {
@@ -74,7 +84,14 @@ export function splitCategoriesForNav(categories?: NavCategory[] | null): {
   groups: { id: string; label: string; items: NavCategory[] }[];
   more: NavCategory[];
 } {
-  const list = Array.isArray(categories) ? categories.filter(Boolean) : [];
+  const list = Array.isArray(categories)
+    ? categories.filter(
+        (c) =>
+          c &&
+          c.slug?.current !== 'guias-contabilidad' &&
+          c.slug?.current !== 'curso-contabilidad-avanzada-gratis-colombia'
+      )
+    : [];
   const bySlug = new Map(
     list.filter((c) => c.slug?.current).map((c) => [c.slug!.current as string, c])
   );
@@ -94,26 +111,20 @@ export function splitCategoriesForNav(categories?: NavCategory[] | null): {
     })
     .filter((g) => g.items.length > 0);
 
-  HIDE_FROM_MORE.forEach((s) => used.add(s));
-
-  const more = list
-    .filter((c) => c.slug?.current && !used.has(c.slug.current))
-    .sort((a, b) => categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es'));
-
-  return { groups, more };
+  return { groups, more: [] as NavCategory[] };
 }
 
 /** Blurbs cortos para el desplegable del header (por slug de categoría). */
 export const NAV_ITEM_BLURB_BY_SLUG: Record<string, string> = {
   'curso-de-excel-gratis': 'Curso gratis desde cero, con videos y práctica.',
   'curso-de-excel-avanzado-gratis': 'Tablas dinámicas, funciones y casos reales.',
+  'guias-de-excel': 'Funciones, búsquedas y macros para una tarea concreta.',
   'excel-macros-relax-online': 'Automatiza tareas repetitivas con VBA paso a paso.',
   'curso-control-inventarios-en-excel': 'Kardex, stock y plantilla ADMIX con videos.',
-  'envivo-excel-masters-pro-01': 'Sesiones en vivo y material avanzado.',
-  'contabilidad-basica': 'Fundamentos contables en video, gratis.',
-  'curso-contabilidad-avanzada-gratis-colombia': 'Taller intermedio-avanzado con casos.',
+  'envivo-excel-masters-pro-01': 'Clases grabadas de Excel: tablas dinámicas y Power Query.',
+  'contabilidad-basica': 'Guías de contabilidad, Excel y tributaria, con ejemplo y formato.',
   'niif-para-pymes': 'NIIF para pymes explicadas con claridad.',
-  'curso-nomina-y-laboral-gratis-en-video-online': 'Nómina, prestaciones y práctica laboral.',
+  'curso-nomina-y-laboral-gratis-en-video-online': 'Guías de nómina, prestaciones y retención laboral.',
   emprendimiento: 'Crear empresa, RUES y guías prácticas.',
   'publicaciones-contabilizalo': 'Noticias y tablas tributarias actualizadas.',
   promociones: 'Ofertas y recursos especiales Contabilizalo.',

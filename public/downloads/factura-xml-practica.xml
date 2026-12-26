@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FacturaElectronica>
+  <Clave>CLAVE-DE-PRACTICA-0001</Clave>
+  <NumeroConsecutivo>FV-1001</NumeroConsecutivo>
+  <FechaEmision>2026-12-26T09:00:00</FechaEmision>
+  <Emisor>
+    <Nombre>Proveedor de practica</Nombre>
+    <Identificacion>
+      <Tipo>NIT</Tipo>
+      <Numero>900000000</Numero>
+    </Identificacion>
+    <NombreComercial>Proveedor de practica</NombreComercial>
+    <CorreoElectronico>facturas@ejemplo.com</CorreoElectronico>
+  </Emisor>
+  <Receptor>
+    <Nombre>Cliente de practica</Nombre>
+    <Identificacion>
+      <Tipo>NIT</Tipo>
+      <Numero>800000000</Numero>
+    </Identificacion>
+  </Receptor>
+  <DetalleServicio>
+    <LineaDetalle>
+      <NumeroLinea>1</NumeroLinea>
+      <Detalle>Servicio de practica</Detalle>
+      <Cantidad>1</Cantidad>
+      <PrecioUnitario>100000</PrecioUnitario>
+      <MontoTotal>100000</MontoTotal>
+    </LineaDetalle>
+    <LineaDetalle>
+      <NumeroLinea>2</NumeroLinea>
+      <Detalle>Segundo servicio de practica</Detalle>
+      <Cantidad>2</Cantidad>
+      <PrecioUnitario>25000</PrecioUnitario>
+      <MontoTotal>50000</MontoTotal>
+    </LineaDetalle>
+  </DetalleServicio>
+  <ResumenFactura>
+    <TotalVenta>150000</TotalVenta>
+    <TotalComprobante>150000</TotalComprobante>
+  </ResumenFactura>
+</FacturaElectronica>

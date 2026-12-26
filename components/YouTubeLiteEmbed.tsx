@@ -1,17 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-
-function extractYouTubeId(url: string): string | null {
-  const patterns = [
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/,
-  ];
-  for (const pattern of patterns) {
-    const match = url.match(pattern);
-    if (match?.[1]) return match[1];
-  }
-  return null;
-}
+import { extractYouTubeId } from '@/lib/youtubeId';
 
 function formatTime(totalSeconds: number): string {
   if (!Number.isFinite(totalSeconds) || totalSeconds < 0) return '0:00';
@@ -88,13 +78,32 @@ function loadYouTubeApi(): Promise<void> {
  * Reproductor YouTube con barra propia siempre visible:
  * play/pausa, −10s / +10s, seek y pantalla completa.
  */
-export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: string }) {
+export default function YouTubeLiteEmbed({
+  url,
+  title,
+  onEnded,
+  active = true,
+  autoPlay = false,
+  priorityPoster = false,
+}: {
+  url: string;
+  title?: string;
+  onEnded?: () => void;
+  /** Si es falso, solo se muestra la miniatura. YouTube se carga al activar el reproductor. */
+  active?: boolean;
+  autoPlay?: boolean;
+  priorityPoster?: boolean;
+}) {
   const videoId = extractYouTubeId(url);
   const reactId = useId();
   const hostRef = useRef<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YTPlayer | null>(null);
   const pollRef = useRef<number | null>(null);
+  const onEndedRef = useRef(onEnded);
+  onEndedRef.current = onEnded;
+  const autoPlayRef = useRef(autoPlay);
+  autoPlayRef.current = autoPlay;
 
   const [ready, setReady] = useState(false);
   const [playing, setPlaying] = useState(false);
@@ -130,7 +139,7 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
   }, [videoId]);
 
   useEffect(() => {
-    if (!videoId) return;
+    if (!videoId || !active) return;
     let cancelled = false;
     const host = hostRef.current;
     if (!host) return;
@@ -171,6 +180,13 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
                 /* ignore */
               }
               startPoll(e.target);
+              if (autoPlayRef.current) {
+                try {
+                  e.target.playVideo();
+                } catch {
+                  /* el navegador puede bloquear la reproducción */
+                }
+              }
             },
             onStateChange: (e) => {
               const playingState = window.YT?.PlayerState?.PLAYING ?? 1;
@@ -178,6 +194,7 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
               const endedState = window.YT?.PlayerState?.ENDED ?? 0;
               if (e.data === playingState) setPlaying(true);
               if (e.data === pausedState || e.data === endedState) setPlaying(false);
+              if (e.data === endedState) onEndedRef.current?.();
             },
           },
         });
@@ -196,7 +213,16 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
       }
       playerRef.current = null;
     };
-  }, [videoId, startPoll]);
+  }, [videoId, startPoll, active]);
+
+  useEffect(() => {
+    if (!autoPlay || !ready) return;
+    try {
+      playerRef.current?.playVideo();
+    } catch {
+      /* el navegador puede bloquear la reproducción */
+    }
+  }, [autoPlay, ready]);
 
   const togglePlay = () => {
     const p = playerRef.current;
@@ -308,7 +334,13 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
             }}
             disabled={!ready}
             className="absolute inset-0 z-[1] block w-full overflow-hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-inset disabled:cursor-wait"
-            aria-label={ready ? `Reproducir: ${label}` : `Cargando video: ${label}`}
+            aria-label={
+              !active
+                ? label
+                : ready
+                  ? `Reproducir: ${label}`
+                  : `Cargando video: ${label}`
+            }
           >
             {!thumbBroken ? (
               // eslint-disable-next-line @next/next/no-img-element -- CDN YouTube; poster del video
@@ -317,7 +349,8 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
                 alt=""
                 width={1280}
                 height={720}
-                loading="lazy"
+                loading={priorityPoster ? 'eager' : 'lazy'}
+                fetchPriority={priorityPoster ? 'high' : 'auto'}
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
                 onError={onThumbError}
@@ -338,7 +371,7 @@ export default function YouTubeLiteEmbed({ url, title }: { url: string; title?: 
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            {!ready ? (
+            {active && !ready ? (
               <span className="absolute bottom-3 left-3 rounded bg-black/55 px-2 py-1 text-xs text-white/90">
                 Cargando video…
               </span>

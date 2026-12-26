@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react';
 import { AdSenseBanner, AdSenseInArticle } from '@/components/AdSense';
+import GuideFigure from '@/components/GuideFigure';
 import PocketRelatedTools from '@/components/PocketRelatedTools';
 import ShareBar from '@/components/ShareBar';
 import { adsenseSlots } from '@/lib/adsenseSlots';
+import { reformaGuideImage, reformaGuideImageJsonLd } from '@/lib/reformaGuideImages';
 import { getSiteUrl } from '@/lib/siteUrl';
+import { consultaParent } from '@/lib/consultasNav';
 
 export const GUIA_REVIEWED_AT = '2026-12-22';
 
@@ -24,6 +27,7 @@ interface ConsultaGuideShellProps {
   note: ReactNode;
   beforeAd: ReactNode;
   afterAd?: ReactNode;
+  reviewedAt?: string;
 }
 
 export default function ConsultaGuideShell({
@@ -38,12 +42,16 @@ export default function ConsultaGuideShell({
   note,
   beforeAd,
   afterAd,
+  reviewedAt = GUIA_REVIEWED_AT,
 }: ConsultaGuideShellProps) {
   const slotTop = adsenseSlots.articleTop();
   const slotMid = adsenseSlots.articleInContent();
   const slotBottom = adsenseSlots.articleBottom();
   const base = getSiteUrl();
   const url = `${base}${path}`;
+  const parent = consultaParent(path);
+  const guideImage = reformaGuideImage(path);
+  const imageLd = reformaGuideImageJsonLd(path, base);
 
   const jsonLd = [
     {
@@ -53,10 +61,11 @@ export default function ConsultaGuideShell({
       description,
       url,
       inLanguage: 'es-CO',
-      datePublished: GUIA_REVIEWED_AT,
-      dateModified: GUIA_REVIEWED_AT,
+      datePublished: reviewedAt,
+      dateModified: reviewedAt,
       author: { '@type': 'Organization', name: 'Contabilizalo.com', url: base },
       publisher: { '@type': 'Organization', name: 'Contabilizalo.com', url: base },
+      ...(imageLd ? { image: imageLd } : {}),
     },
     {
       '@context': 'https://schema.org',
@@ -72,7 +81,7 @@ export default function ConsultaGuideShell({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Inicio', item: base },
-        { '@type': 'ListItem', position: 2, name: 'Consultas', item: `${base}/consultas` },
+        { '@type': 'ListItem', position: 2, name: parent.label, item: `${base}${parent.href}` },
         { '@type': 'ListItem', position: 3, name: crumb, item: url },
       ],
     },
@@ -94,8 +103,8 @@ export default function ConsultaGuideShell({
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href={parent.href} className="hover:text-brand-600">
+                {parent.label}
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -107,6 +116,7 @@ export default function ConsultaGuideShell({
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="page-title mt-4">{title}</h1>
           <div className="page-lead">{lead}</div>
+          {guideImage ? <GuideFigure image={guideImage} /> : null}
         </header>
 
         <div className="mx-auto max-w-3xl">
@@ -120,7 +130,7 @@ export default function ConsultaGuideShell({
 
           {beforeAd}
 
-          <ShareBar title={title} url={path} lead="Comparte esta consulta" />
+          <ShareBar title={title} url={path} lead="Compartir esta consulta" />
 
           {slotTop ? (
             <div className="mt-8">

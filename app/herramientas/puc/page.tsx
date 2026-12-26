@@ -248,6 +248,20 @@ export default function PucOnlinePage() {
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
             <a
+              href="/cuentas-contables-de-contabilidad"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Cuentas contables y PUC
+            </a>
+            {' · '}
+            <a
+              href="/metodo-de-inventario-peps"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Método PEPS
+            </a>
+            {' · '}
+            <a
               href="/formato-kardex-inventarios-excel-gratis"
               className="font-medium text-brand-700 hover:underline"
             >

@@ -7,7 +7,18 @@ import { SITE_DEFAULT_DESCRIPTION } from './siteDefaultDescription';
 import { categoryNavLabel } from './navLabels';
 import { withFormatYear } from './formatYear';
 import { DESCARGAS_CATEGORY_SLUG } from './downloadCategory';
+import {
+  CONTABILIDAD_BASICA_MAP_PATH,
+  CONTABILIDAD_BASICA_SLUG,
+  GUIAS_CONTABILIDAD_SLUG,
+  publicCategoryHref,
+  publicCategorySlug,
+} from './contabilidadBasicaCourse';
+import { NOMINA_LABORAL_SLUG } from './nominaLaboralCourse';
+import { getExcelCategoryLanding } from './excelCategoryLandings';
 import { findCatalogEntryByPostSlug } from './downloadsCatalog';
+import { extractYouTubeId } from './youtubeId';
+import { reformaCoverCredit } from './reformaGuideImages';
 
 export { SITE_DEFAULT_DESCRIPTION };
 
@@ -58,7 +69,7 @@ export function resolvePostMetaTitle(post: Post): string {
       }
     }
   }
-  return usesFormatYearSeo(post) ? withFormatYear(title) : title;
+  return usesFormatYearSeo(post) ? withFormatYear(title, post.slug?.current) : title;
 }
 
 /**
@@ -69,7 +80,7 @@ export function resolvePostMetaDescription(post: Post): string {
   let raw = post.seoDescription?.trim() ?? '';
   if (raw.length >= 50) {
     const desc = trimMetaDescription(raw);
-    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
+    return usesFormatYearSeo(post) ? withFormatYear(desc, post.slug?.current) : desc;
   }
 
   if (post.bodyHtml?.trim()) {
@@ -77,7 +88,7 @@ export function resolvePostMetaDescription(post: Post): string {
       const plain = htmlToPlainText(post.bodyHtml).trim();
       if (plain.length > 0) {
         const desc = trimMetaDescription(plain);
-        return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
+        return usesFormatYearSeo(post) ? withFormatYear(desc, post.slug?.current) : desc;
       }
     } catch {
       /* ignore */
@@ -86,7 +97,7 @@ export function resolvePostMetaDescription(post: Post): string {
 
   if (raw.length > 0) {
     const desc = trimMetaDescription(raw);
-    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
+    return usesFormatYearSeo(post) ? withFormatYear(desc, post.slug?.current) : desc;
   }
 
   const cat = post.category?.title?.trim();
@@ -94,12 +105,12 @@ export function resolvePostMetaDescription(post: Post): string {
     const desc = trimMetaDescription(
       `Guía y recursos sobre ${cat} en ${siteName}: ${post.title?.trim() || 'artículo'}.`
     );
-    return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
+    return usesFormatYearSeo(post) ? withFormatYear(desc, post.slug?.current) : desc;
   }
 
   const title = post.title?.trim() || siteName;
   const desc = trimMetaDescription(`${title}. ${SITE_DEFAULT_DESCRIPTION}`);
-  return usesFormatYearSeo(post) ? withFormatYear(desc) : desc;
+  return usesFormatYearSeo(post) ? withFormatYear(desc, post.slug?.current) : desc;
 }
 
 function defaultOgImageUrl(): string {
@@ -118,7 +129,7 @@ export function generatePostMetadata(post: Post): Metadata {
   const description = resolvePostMetaDescription(post);
   const keywords =
     usesFormatYearSeo(post) && post.seoKeywords?.length
-      ? post.seoKeywords.map((k) => withFormatYear(k))
+      ? post.seoKeywords.map((k) => withFormatYear(k, post.slug?.current))
       : post.seoKeywords;
 
   let ogImage: string | undefined;
@@ -169,8 +180,10 @@ export function generatePostMetadata(post: Post): Metadata {
 export function generateCategoryMetadata(category: Category): Metadata {
   const base = getSiteUrl();
   const slug = category.slug?.current;
-  const canonicalUrl = slug ? `${base}/categoria/${slug}` : base;
+  const canonicalPath = publicCategoryHref(slug);
+  const canonicalUrl = canonicalPath ? `${base}${canonicalPath}` : base;
   const displayTitle = categoryNavLabel(category);
+  const hidden = category.slug?.current === GUIAS_CONTABILIDAD_SLUG;
   const title = category.seoTitle || displayTitle;
   let raw = category.seoDescription?.trim() ?? '';
   if (!raw && category.description?.trim()) {
@@ -180,13 +193,14 @@ export function generateCategoryMetadata(category: Category): Metadata {
       raw = '';
     }
   }
-  const description = raw.slice(0, 320);
+  const description = trimMetaDescription(raw || SITE_DEFAULT_DESCRIPTION);
 
   return {
     title,
     description,
+    ...(hidden ? { robots: { index: false, follow: true } } : {}),
     alternates: {
-      canonical: canonicalUrl,
+      canonical: hidden ? `${base}${CONTABILIDAD_BASICA_MAP_PATH}` : canonicalUrl,
     },
     openGraph: {
       type: 'website',
@@ -225,6 +239,7 @@ export function generateArticleJsonLd(post: Post): object {
   const logoUrl = `${base.replace(/\/$/, '')}/logocontabilizalo-300x82.png`;
   const fallbackImageUrl = defaultOgImageUrl();
 
+  const featuredCredit = reformaCoverCredit(post.featuredImage?.url);
   const primaryImage = post.featuredImage?.url
     ? {
         '@type': 'ImageObject',
@@ -235,6 +250,14 @@ export function generateArticleJsonLd(post: Post): object {
         width: post.featuredImage.width || 1200,
         height: post.featuredImage.height || 630,
         encodingFormat: 'image/jpeg',
+        ...(featuredCredit
+          ? {
+              creditText: `${featuredCredit.photographer} / Pexels`,
+              copyrightNotice: `Pexels License. Photo by ${featuredCredit.photographer}`,
+              acquireLicensePage: 'https://www.pexels.com/license/',
+              creator: { '@type': 'Person', name: featuredCredit.photographer },
+            }
+          : {}),
       }
     : {
         '@type': 'ImageObject',
@@ -279,12 +302,15 @@ export function generateArticleJsonLd(post: Post): object {
   };
 
   if (post.category?.title) {
-    article.articleSection = post.category.title;
+    article.articleSection =
+      post.category.slug?.current === GUIAS_CONTABILIDAD_SLUG
+        ? 'Contabilidad, Excel y Tributaria'
+        : getExcelCategoryLanding(post.category.slug?.current)?.h1 || post.category.title;
   }
 
   const kwList =
     usesFormatYearSeo(post) && post.seoKeywords?.length
-      ? post.seoKeywords.map((k) => withFormatYear(k))
+      ? post.seoKeywords.map((k) => withFormatYear(k, post.slug?.current))
       : post.seoKeywords;
   const kw = kwList?.filter(Boolean).join(', ');
   if (kw) {
@@ -301,10 +327,18 @@ export function generateBreadcrumbJsonLd(post: Post): object {
   const base = getSiteUrl();
   const items: { name: string; item: string }[] = [{ name: 'Inicio', item: base }];
 
-  if (post.category?.slug?.current) {
+  const categorySlug = publicCategorySlug(post.category?.slug?.current);
+  if (categorySlug) {
+    const excelLanding = getExcelCategoryLanding(categorySlug);
+    const categoryName =
+      categorySlug === CONTABILIDAD_BASICA_SLUG
+        ? 'Contabilidad, Excel y Tributaria'
+        : excelLanding
+          ? excelLanding.h1
+          : post.category?.title || 'Categoría';
     items.push({
-      name: post.category.title,
-      item: `${base}/categoria/${post.category.slug.current}`,
+      name: categoryName,
+      item: `${base}${publicCategoryHref(categorySlug) ?? `/categoria/${categorySlug}`}`,
     });
   }
 
@@ -322,6 +356,70 @@ export function generateBreadcrumbJsonLd(post: Post): object {
       name: item.name,
       item: item.item,
     })),
+  };
+}
+
+function stripTags(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/** FAQPage a partir de las preguntas visibles bajo «Preguntas frecuentes». */
+export function generateFaqJsonLdFromHtml(html: string | undefined): object | null {
+  const block = (html ?? '').split(/<h2>\s*Preguntas frecuentes\s*<\/h2>/i)[1];
+  if (!block) return null;
+  const pairs = [...block.matchAll(/<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/gi)];
+  const mainEntity = pairs
+    .map((pair) => ({
+      '@type': 'Question',
+      name: stripTags(pair[1] ?? ''),
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: stripTags(pair[2] ?? ''),
+      },
+    }))
+    .filter((item) => item.name && item.acceptedAnswer.text);
+  if (mainEntity.length < 2) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity,
+  };
+}
+
+/** FAQPage a partir de las preguntas visibles de una guía de contabilidad básica. */
+export function generateGuideFaqJsonLd(post: Post): object | null {
+  const categorySlug = post.category?.slug?.current;
+  if (categorySlug !== GUIAS_CONTABILIDAD_SLUG && categorySlug !== NOMINA_LABORAL_SLUG) return null;
+  return generateFaqJsonLdFromHtml(post.bodyHtml);
+}
+
+/** ItemList de las guías públicas del mapa de contabilidad básica. */
+export function generateBasicaMapItemListJsonLd(
+  items: { name: string; url: string }[]
+): object {
+  const base = getSiteUrl();
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Contabilidad, Excel y Tributaria: guías por tema',
+    url: `${base}${CONTABILIDAD_BASICA_MAP_PATH}`,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: items.length,
+      itemListElement: items.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
   };
 }
 
@@ -373,7 +471,7 @@ export function generateOrganizationJsonLd(): object {
 export function generateCategoryBreadcrumbJsonLd(category: Category): object {
   const base = getSiteUrl();
   const slug = category.slug?.current;
-  const catUrl = slug ? `${base}/categoria/${slug}` : base;
+  const catUrl = `${base}${publicCategoryHref(slug) ?? (slug ? `/categoria/${slug}` : '')}` || base;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -392,4 +490,27 @@ export function generateCategoryBreadcrumbJsonLd(category: Category): object {
       },
     ],
   };
+}
+
+/** Video de una clase. La fecha solo entra si el artículo ya la tiene. */
+export function generateLessonVideoJsonLd(input: {
+  name: string;
+  description: string;
+  pageUrl: string;
+  youtubeUrl?: string;
+  publishedAt?: string;
+}): object | null {
+  const videoId = extractYouTubeId(input.youtubeUrl);
+  if (!videoId) return null;
+  const data: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: input.name,
+    description: input.description,
+    thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+    embedUrl: `https://www.youtube.com/embed/${videoId}`,
+    url: input.pageUrl,
+  };
+  if (input.publishedAt?.trim()) data.uploadDate = input.publishedAt;
+  return data;
 }

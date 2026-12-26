@@ -249,6 +249,13 @@ export default function CalculadoraPrimaServiciosPage() {
               >
                 cómo calcular la prima de servicios diciembre 2026
               </a>
+              {' · '}
+              <a
+                href="/cuando-y-como-se-paga-la-prima-de-servicios-plazos"
+                className="font-medium text-brand-700 hover:underline"
+              >
+                cuándo se paga la prima
+              </a>
               .
             </p>
           </section>

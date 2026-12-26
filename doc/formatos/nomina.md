@@ -75,7 +75,7 @@
 - [ ] Tramos FSP &gt;16 SMMLV.
 - [ ] Novedades: incapacidad, vacaciones disfrutadas, ingreso/retiro a mitad de periodo.
 - [ ] Base vacaciones: opción de excluir HE de forma explícita fila a fila.
-- [ ] Recibo/desprendible por empleado (hoja o área de impresión).
+- [ ] Recibo/desprendible por empleado dentro de esta nómina. La colilla imprimible ya existe aparte: [colilla-pago.md](./colilla-pago.md).
 - [ ] Confirmar si Decreto 159/2026 afecta cifra SMMLV publicada (fuentes mencionan debate jurídico; hoy usamos 1.750.905).
 
 ## Historial

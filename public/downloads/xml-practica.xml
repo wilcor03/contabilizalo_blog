@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<persona>
+  <nombre>Wilmer</nombre>
+  <apellido>Cordoba</apellido>
+  <ciudad>Bogota</ciudad>
+  <caracteristicas>
+    <estatura>174</estatura>
+    <peso>64 kg</peso>
+    <idioma>Espanol</idioma>
+  </caracteristicas>
+</persona>

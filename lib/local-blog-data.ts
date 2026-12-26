@@ -95,6 +95,30 @@ export async function getPostsByCategoryLocal(
   return filtered.slice(offset, offset + perPage);
 }
 
+export async function getPublishedPostsBySlugsLocal(slugs: string[]): Promise<Post[]> {
+  const wanted = new Set(slugs);
+  const posts = await readPosts();
+  const found = posts.filter(
+    (p) => p.status === 'publish' && p.slug?.current && wanted.has(p.slug.current)
+  );
+  const bySlug = new Map(found.map((p) => [p.slug.current, p]));
+  return slugs.map((slug) => bySlug.get(slug)).filter((p): p is Post => Boolean(p));
+}
+
+export async function getPostsBySlugsLocal(slugs: string[]): Promise<PostNavLite[]> {
+  const wanted = new Set(slugs);
+  const posts = await readPosts();
+  return posts
+    .filter((p) => p.status === 'publish' && p.slug?.current && wanted.has(p.slug.current))
+    .map((p) => ({
+      _id: p._id,
+      title: p.title,
+      courseTitle: p.courseTitle,
+      slug: p.slug,
+      hasVideo: Boolean(p.videos?.some((video) => Boolean(video?.youtubeUrl))),
+    }));
+}
+
 /** Misma categoría, orden temario (más antiguos primero), solo campos de navegación. */
 export async function getPostsInCategoryChronologicalLocal(
   categorySlug: string
@@ -111,7 +135,13 @@ export async function getPostsInCategoryChronologicalLocal(
       if (la !== lb) return la - lb;
       return (a.title ?? '').localeCompare(b.title ?? '', 'es');
     })
-    .map((p) => ({ _id: p._id, title: p.title, slug: p.slug }));
+    .map((p) => ({
+      _id: p._id,
+      title: p.title,
+      courseTitle: p.courseTitle,
+      slug: p.slug,
+      hasVideo: Boolean(p.videos?.some((video) => Boolean(video?.youtubeUrl))),
+    }));
 }
 
 export async function getAllPostSlugsLocal(): Promise<{ slug: string }[]> {

@@ -84,7 +84,7 @@ export default function RetencionAsientosApp() {
             IVA, retefuente, reteIVA e ICA Bogotá (opcional)
           </p>
           <p className="mt-1 text-sm text-sky-100/95">
-            Revisión {TAX_JOURNAL_META.reviewedAt} · tarifas editables · PUC pedagógico
+            Tarifas editables · PUC pedagógico · ejemplo de aprendizaje
           </p>
         </div>
 
@@ -391,29 +391,29 @@ export default function RetencionAsientosApp() {
               </button>
             </div>
             <div className="overflow-x-auto">
-              <table className="min-w-full text-left text-sm">
-                <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500 sm:text-xs">
                   <tr>
-                    <th className="px-4 py-2 font-semibold">Cuenta</th>
-                    <th className="px-4 py-2 font-semibold">Nombre</th>
-                    <th className="px-4 py-2 font-semibold text-right">Débito</th>
-                    <th className="px-4 py-2 font-semibold text-right">Crédito</th>
+                    <th className="px-2 py-2 font-semibold sm:px-4">Cuenta</th>
+                    <th className="px-2 py-2 font-semibold sm:px-4">Nombre</th>
+                    <th className="px-2 py-2 text-right font-semibold sm:px-4">Débito</th>
+                    <th className="px-2 py-2 text-right font-semibold sm:px-4">Crédito</th>
                   </tr>
                 </thead>
                 <tbody>
                   {result.journal.lines.map((l, i) => (
                     <tr key={`${l.account}-${i}`} className="border-t border-slate-100">
-                      <td className="px-4 py-2 font-mono text-brand-800">{l.account}</td>
-                      <td className="px-4 py-2 text-slate-700">
+                      <td className="px-2 py-2 font-mono text-brand-800 sm:px-4">{l.account}</td>
+                      <td className="px-2 py-2 text-slate-700 sm:px-4">
                         <span className="font-medium text-slate-900">{l.name}</span>
                         {l.memo ? (
                           <span className="mt-0.5 block text-xs text-slate-500">{l.memo}</span>
                         ) : null}
                       </td>
-                      <td className="px-4 py-2 text-right font-mono tabular-nums text-slate-800">
+                      <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums text-slate-800 sm:px-4">
                         {l.debit ? formatCop(l.debit) : '—'}
                       </td>
-                      <td className="px-4 py-2 text-right font-mono tabular-nums text-slate-800">
+                      <td className="whitespace-nowrap px-2 py-2 text-right font-mono tabular-nums text-slate-800 sm:px-4">
                         {l.credit ? formatCop(l.credit) : '—'}
                       </td>
                     </tr>

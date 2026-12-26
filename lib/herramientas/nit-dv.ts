@@ -29,6 +29,9 @@ export interface NitDvSuccess {
   dv: number;
   formatted: string;
   explain: NitDvExplain;
+  /** DV que venía después del guion, si la persona pegó el NIT completo. */
+  typedDv?: number;
+  matchesTypedDv?: boolean;
 }
 
 export interface NitDvFailure {
@@ -94,7 +97,10 @@ export function explainNitCheckDigit(nitBody: string): NitDvExplain | null {
  * Homologar en RN/Flutter llamando solo esta función (o las puras de arriba).
  */
 export function calculateNitDv(raw: string): NitDvResult {
-  const inputDigits = stripNitInput(raw);
+  const trimmed = String(raw || '').trim();
+  const withDv = trimmed.match(/^(.*)-(\d)\s*$/);
+  const inputDigits = stripNitInput(withDv ? withDv[1] : raw);
+  const typedDv = withDv ? Number(withDv[2]) : undefined;
   if (!inputDigits) {
     return {
       ok: false,
@@ -118,5 +124,7 @@ export function calculateNitDv(raw: string): NitDvResult {
     dv: explain.dv,
     formatted: formatNitWithDv(inputDigits, explain.dv),
     explain,
+    typedDv,
+    matchesTypedDv: typedDv == null ? undefined : typedDv === explain.dv,
   };
 }

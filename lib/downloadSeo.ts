@@ -14,8 +14,8 @@ export interface DownloadSeoMeta {
 function fromCatalog(entry: DownloadCatalogEntry): DownloadSeoMeta {
   return {
     label: entry.label,
-    linkTitle: withFormatYear(entry.linkTitle),
-    search: [entry.search, formatYearSearchToken()].filter(Boolean).join(' '),
+    linkTitle: withFormatYear(entry.linkTitle, entry.postSlug),
+    search: [entry.search, formatYearSearchToken(entry.postSlug)].filter(Boolean).join(' '),
   };
 }
 

@@ -102,9 +102,40 @@ const nextConfig = {
         destination: '/sitemap.xml',
         permanent: true,
       },
+      // Guías de la Ley 2646 publicadas primero con año en el slug. Nunca salieron a producción.
+      {
+        source: '/tabla-retencion-fuente-2027',
+        destination: '/tabla-retencion-laboral',
+        permanent: true,
+      },
+      {
+        source: '/quien-declara-renta-2027',
+        destination: '/quien-declara-renta-colombia',
+        permanent: true,
+      },
+      {
+        source: '/aportes-salud-2027',
+        destination: '/aportes-salud-trabajador',
+        permanent: true,
+      },
+      {
+        source: '/exoneracion-parafiscales-2027',
+        destination: '/exoneracion-parafiscales',
+        permanent: true,
+      },
       {
         source: '/conta/blog',
         destination: '/',
+        permanent: true,
+      },
+      {
+        source: '/categoria/contabilidad-basica',
+        destination: '/guias/contabilidad-excel-tributaria',
+        permanent: true,
+      },
+      {
+        source: '/contabilidad-basica/c',
+        destination: '/guias/contabilidad-excel-tributaria',
         permanent: true,
       },
       {
@@ -118,12 +149,37 @@ const nextConfig = {
         destination: '/consultas',
         permanent: true,
       },
-      // URLs antiguas en descripciones de YouTube / Excel → landing ADMIX
       {
-        source: '/descarga-gratis-plantilla-excel-avanzada-control-inventario',
-        destination: '/admix',
+        source: '/categoria/curso-contabilidad-avanzada-gratis-colombia',
+        destination: '/guias/contabilidad-excel-tributaria',
         permanent: true,
       },
+      {
+        source: '/curso-de-excel-gratis/c',
+        destination: '/categoria/curso-de-excel-gratis',
+        permanent: true,
+      },
+      {
+        source: '/curso-de-excel-avanzado-gratis/c',
+        destination: '/categoria/curso-de-excel-avanzado-gratis',
+        permanent: true,
+      },
+      {
+        source: '/excel-macros-relax-online/c',
+        destination: '/categoria/excel-macros-relax-online',
+        permanent: true,
+      },
+      {
+        source: '/envivo-excel-masters-pro-01/c',
+        destination: '/categoria/envivo-excel-masters-pro-01',
+        permanent: true,
+      },
+      {
+        source: '/curso-control-inventarios-en-excel/c',
+        destination: '/categoria/curso-control-inventarios-en-excel',
+        permanent: true,
+      },
+      // URL antigua de la app PRO en descripciones de YouTube / Excel → landing ADMIX
       {
         source: '/apps/plantilla-excel-inventarios-pro',
         destination: '/admix',

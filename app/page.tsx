@@ -1,14 +1,15 @@
 import type { Metadata } from 'next';
 import { AdSenseBanner } from '@/components/AdSense';
-import CategoryNav from '@/components/CategoryNav';
-import FeaturedPost from '@/components/FeaturedPost';
-import HomeCategorySummary from '@/components/HomeCategorySummary';
+import HomeCategorySummary, { HomePaths } from '@/components/HomeCategorySummary';
 import HomeHero from '@/components/HomeHero';
 import HomeIndicatorsStrip from '@/components/HomeIndicatorsStrip';
 import PostCard from '@/components/PostCard';
 import { adsenseSlots } from '@/lib/adsenseSlots';
-import { getAllCategories, getRecentPosts } from '@/lib/sanity';
+import { HOME_READING_SLUGS } from '@/lib/homeReading';
+import { getPublishedPostsBySlugs } from '@/lib/sanity';
+import { applyLaborTokensToPost } from '@/lib/laborIndicators';
 import { generateOrganizationJsonLd, generateWebSiteJsonLd } from '@/lib/seo';
+import { fetchTrmSnapshot } from '@/lib/trm';
 
 const HOME_DESCRIPTION =
   'Aprende contabilidad y Excel con cursos en vídeo, plantillas y artículos prácticos para Colombia y Latinoamérica.';
@@ -50,12 +51,13 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const [categories, posts] = await Promise.all([getAllCategories(), getRecentPosts(13)]);
-
-  const featured = posts[0];
-  const list = posts.slice(1);
-  const grid1 = list.slice(0, 6);
-  const grid2 = list.slice(6, 12);
+  const [reading, trm] = await Promise.all([
+    getPublishedPostsBySlugs([...HOME_READING_SLUGS]),
+    fetchTrmSnapshot(1),
+  ]);
+  const posts = reading.map((post) => applyLaborTokensToPost(post));
+  const grid1 = posts.slice(0, 3);
+  const grid2 = posts.slice(3, 6);
 
   const slotHomeFeatured = adsenseSlots.homeFeatured();
   const slotHomeTop = adsenseSlots.homeTop();
@@ -68,50 +70,48 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: webSiteLd }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organizationLd }} />
-    <div className="container-blog py-8 sm:py-12">
-      <HomeHero />
-      <HomeIndicatorsStrip />
-      <HomeCategorySummary categories={categories ?? []} />
+      <div className="container-blog py-8 sm:py-12">
+        <HomeHero />
+        <HomePaths />
 
-      {featured ? <FeaturedPost post={featured} /> : null}
+        {slotHomeFeatured ? <AdSenseBanner adSlot={slotHomeFeatured} /> : null}
 
-      {slotHomeFeatured ? <AdSenseBanner adSlot={slotHomeFeatured} /> : null}
+        <HomeIndicatorsStrip trmValor={trm.current?.valor ?? null} />
+        <HomeCategorySummary />
 
-      <div className="mb-8">
-        <CategoryNav categories={categories ?? []} />
-      </div>
-
-      {list.length > 0 ? (
-        <>
-          {slotHomeTop ? <AdSenseBanner adSlot={slotHomeTop} /> : null}
-
+        {posts.length > 0 ? (
           <section
             id="ultimos-articulos"
             className="mb-10"
             aria-labelledby="ultimos-articulos-heading"
           >
+            {slotHomeTop ? <AdSenseBanner adSlot={slotHomeTop} /> : null}
             <h2 id="ultimos-articulos-heading" className="home-section-title">
-              Últimos artículos
+              Para leer ahora
             </h2>
+            <p className="mt-2 mb-6 max-w-2xl text-sm text-slate-600 sm:text-base">
+              IVA de enero, cesantías, el cierre y las cuentas que más se consultan.
+            </p>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {grid1.map((post) => (
                 <PostCard key={post._id} post={post} compact />
               ))}
             </div>
 
-            {slotHomeMid ? <AdSenseBanner adSlot={slotHomeMid} /> : null}
+            {grid2.length > 0 && slotHomeMid ? <AdSenseBanner adSlot={slotHomeMid} /> : null}
 
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {grid2.map((post) => (
-                <PostCard key={post._id} post={post} compact />
-              ))}
-            </div>
+            {grid2.length > 0 ? (
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {grid2.map((post) => (
+                  <PostCard key={post._id} post={post} compact />
+                ))}
+              </div>
+            ) : null}
           </section>
-        </>
-      ) : (
-        <p className="text-center text-gray-500">No hay artículos publicados todavía.</p>
-      )}
-    </div>
+        ) : (
+          <p className="text-center text-gray-500">No hay artículos publicados todavía.</p>
+        )}
+      </div>
     </>
   );
 }

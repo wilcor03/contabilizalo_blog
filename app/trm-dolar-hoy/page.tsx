@@ -117,8 +117,8 @@ export default async function TrmDolarHoyPage() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href="/guias/contabilidad-excel-tributaria" className="hover:text-brand-600">
+                Contabilidad, Excel y Tributaria
               </a>
             </li>
             <li aria-hidden="true">/</li>

@@ -43,6 +43,11 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 | Documento soporte DIAN v1 | `scripts/build-documento-soporte-v1.py` → `public/downloads/ConTabilizalo_DOCUMENTO_SOPORTE_V1.xlsx` |
 | Nota crédito/débito v2 | `scripts/build-nota-credito-debito-v2.py` → `public/downloads/ConTabilizalo_NOTA_CREDITO_DEBITO_V2.xlsx` |
 | PUC v2 | `scripts/build-puc-v2.py` → `public/downloads/ConTabilizalo_PUC_V2.xlsx` |
+| Libro diario v1 | `scripts/build-libro-diario-v1.py` → `public/downloads/ConTabilizalo_LIBRO_DIARIO_V1.xlsx` |
+| Libro mayor v1 | `scripts/build-libro-mayor-v1.py` → `public/downloads/ConTabilizalo_LIBRO_MAYOR_V1.xlsx` |
+| Colilla de pago v1 | `scripts/build-colilla-pago-v1.py` → `public/downloads/ConTabilizalo_COLILLA_PAGO_V1.xlsx` |
+| Contrato laboral v1 | `scripts/build-contrato-laboral-v1.py` → `public/downloads/ConTabilizalo_CONTRATO_LABORAL_V1.docx` |
+| Contrato independiente v1 | `scripts/build-contrato-independiente-v1.py` → `public/downloads/ConTabilizalo_CONTRATO_INDEPENDIENTE_V1.docx` |
 | Tabla retención fuente v2 | `scripts/build-tabla-retencion-v2.py` → `public/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V2.xlsx` (+ Excel DIAN) |
 | ADMIX inventarios v2 (macros) | `scripts/build-admix-v2.py` → `public/downloads/ConTabilizalo_ADMIX_INVENTARIOS_V2.zip` |
 | Certificado retención v2 | `scripts/build-certificado-retencion-v2.py` → `public/downloads/ConTabilizalo_CERTIFICADO_RETENCION_V2.xlsx` |
@@ -50,7 +55,7 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 | Certificación independiente v2 | `scripts/build-certificacion-independiente-v2.py` → `public/downloads/ConTabilizalo_CERTIFICACION_INDEPENDIENTE_V2.xlsx` |
 | Proxy nombre de archivo | `app/api/download/route.ts` + `lib/downloadHref.ts` |
 | UI modal / botón | `components/DownloadButton.tsx` |
-| Artículos + rail lateral | categoría slug `descargas`, `components/DownloadsCategoryRail.tsx` |
+| Artículos + formatos cercanos | categoría slug `descargas`, `components/DownloadsCategoryRail.tsx` (3 o 4 cercanos y enlace a `/descargas`) |
 | Regla Cursor AdSense/SEO | `.cursor/rules/contabilizalo-adsense-seo.mdc` |
 | Portadas semánticas (banco gratis) | `scripts/generate-featured-covers.py` + `scripts/cover-stock-map.json` (`--scope blog\|descargas\|all`) |
 
@@ -75,10 +80,21 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 | `documento-soporte-dian` | **Alta** — registro + plantilla física; no transmite | [documento-soporte-dian.md](./documento-soporte-dian.md) |
 | `nota-credito-debito` | **Alta** — NC/ND contables | [nota-credito-debito.md](./nota-credito-debito.md) |
 | `puc` | **Alta** — catálogo +2.400 cuentas | [puc.md](./puc.md) |
+| `libro-diario` | **Alta** — registro cronológico de práctica | [libro-diario.md](./libro-diario.md) |
+| `libro-mayor` | **Alta** — saldo por cuenta | [libro-mayor.md](./libro-mayor.md) |
+| `colilla-pago` | **Alta** — comprobante imprimible del periodo | [colilla-pago.md](./colilla-pago.md) |
+| `contrato-laboral` | **Alta** — minutas indefinido, fijo y obra o labor | [contrato-laboral.md](./contrato-laboral.md) |
+| `contrato-independiente` | **Alta** — prestación de servicios | [contrato-independiente.md](./contrato-independiente.md) |
 | `tabla-retencion-fuente` | **Alta** — UVT + Dec. 572 + art. 383 | [tabla-retencion-fuente.md](./tabla-retencion-fuente.md) |
 | `certificado-retencion` | **Alta** — art. 381 ET | [certificado-retencion.md](./certificado-retencion.md) |
 | `carta-retencion` | **Alta** — checklist art. 329 | [carta-retencion.md](./carta-retencion.md) |
 | `certificacion-independiente` | **Alta** — carta art. 329 | [certificacion-independiente.md](./certificacion-independiente.md) |
+| `tabla-renta-2027` | **Alta** — tabla en UVT, práctica | [tabla-renta-2027.md](./tabla-renta-2027.md) |
+| `iva-licores` | **Media** — factura de práctica | [iva-licores.md](./iva-licores.md) |
+| `patrimonio-2026` | **Media** — lista, no liquida el 420 | [patrimonio-2026.md](./patrimonio-2026.md) |
+| `contratistas-seguridad` | **Media** — provisional hasta la PILA | [contratistas-seguridad.md](./contratistas-seguridad.md) |
+| `normalizacion-2027` | **Media** — lista, sin cálculo de omisión | [normalizacion-2027.md](./normalizacion-2027.md) |
+| `cierre-proceso-dian` | **Media** — lista de cierre | [cierre-proceso-dian.md](./cierre-proceso-dian.md) |
 | Resto (macros, etc.) | **Baja** — plantilla genérica del hub | [pendientes.md](./pendientes.md) |
 | `admix-inventarios` | **Alta** — macros v2.0 real | [admix-inventarios.md](./admix-inventarios.md) |
 

@@ -34,7 +34,7 @@ export interface ProvisionRate {
 }
 
 /** Revisión documental de estas cifras. */
-export const LABOR_REVIEWED_AT = '2026-12-16';
+export const LABOR_REVIEWED_AT = '2026-12-24';
 
 /** SMMLV y auxilio 2025 (referencia comparativa). */
 export const SMMLV_2025 = 1_423_500;
@@ -45,11 +45,8 @@ export const SMMLV_2026 = 1_750_905;
 export const AUXILIO_2026 = 249_095;
 
 /**
- * SMMLV 2027 — acuerdo de concertación anunciado el 15-dic-2026
- * (Ministra del Trabajo Natalia López Fuentes).
- *
- * Flip interno (ops): `SMMLV_2027_STATUS` → `'vigente'` + `SMMLV_2027_DECREE`.
- * Ver `doc/ops/pendiente-decreto-uvt-smmlv-2027.md`. No exponer esto en copy público.
+ * SMMLV 2027 — Decreto 1985 de 2026. Rige desde el 1 de enero de 2027.
+ * Las guías públicas leen `vigenteLaborFigures()`, que sigue en 2026 hasta esa fecha.
  */
 export const SMMLV_2027 = 1_927_746;
 export const AUXILIO_2027 = 294_254;
@@ -59,12 +56,12 @@ export const AUXILIO_2027_PCT = 0.1813;
 /** SMMLV + auxilio cuando el trabajador tiene derecho al auxilio. */
 export const SMMLV_2027_CON_AUXILIO = SMMLV_2027 + AUXILIO_2027;
 
-export const SMMLV_2027_STATUS: IndicatorStatus = 'anunciado';
+export const SMMLV_2027_STATUS: IndicatorStatus = 'vigente';
 export const SMMLV_2027_ANNOUNCED_AT = '2026-12-15';
-/** null mientras no haya decreto en Diario Oficial. */
-export const SMMLV_2027_DECREE: string | null = null;
+/** Decreto del mínimo. El auxilio 2027 quedó en el Decreto 1986 de 2026. */
+export const SMMLV_2027_DECREE: string | null = 'Decreto 1985 de 2026';
 export const SMMLV_2027_SOURCE =
-  'Anuncio MinTrabajo / mesa de concertación (15-dic-2026)';
+  'Decreto 1985 de 2026, salario mínimo 2027, y Decreto 1986 de 2026, auxilio de transporte 2027. Rigen desde el 1 de enero de 2027.';
 
 /** UVT 2026 vigente (Res. DIAN 000238/2025). */
 export const UVT_2026 = 52_374;
@@ -369,7 +366,7 @@ export function derived2026() {
   };
 }
 
-/** Derivados 2027 sobre cifras anunciadas (aún no decreto). */
+/** Derivados 2027 sobre las cifras decretadas. */
 export function derived2027() {
   return {
     smmlv: SMMLV_2027,
@@ -445,4 +442,124 @@ export function minWageEmployerCost(year: 2026 | 2027) {
 /** Prima de servicios: base × días / 360 (convención laboral habitual). */
 export function calcularPrima(base: number, diasComputables: number): number {
   return Math.round((base * diasComputables) / 360);
+}
+
+export interface VigenteLaborFigures {
+  year: number;
+  uvtYear: number;
+  smmlv: number;
+  auxilio: number;
+  uvt: number;
+  dosSmmlv: number;
+  diezSmmlv: number;
+  smmlvMasAuxilio: number;
+  horaMinimo: number;
+  diaMinimo: number;
+  auxilioDiario: number;
+  baseRetencionMinimo: number;
+  saludMinimo: number;
+  pensionMinimo: number;
+  netoMinimoConAuxilio: number;
+  primaSemestreMinimo: number;
+  interesesAnioMinimo: number;
+  vacacionesQuince: number;
+  horaExtraDiurna: number;
+  recargoDomingo: number;
+  integralMinimo: number;
+}
+
+function guidePesos(amount: number): string {
+  return `$${Math.round(amount).toLocaleString('es-CO')}`;
+}
+
+/** Cifras que ya rigen en la fecha indicada. El decreto 2027 no se usa antes del 1 de enero. */
+export function vigenteLaborFigures(now = new Date()): VigenteLaborFigures {
+  const use2027 = now >= new Date('2027-01-01T00:00:00-05:00') && isSmmlv2027Vigente();
+  const year = use2027 ? 2027 : 2026;
+  const smmlv = use2027 ? SMMLV_2027 : SMMLV_2026;
+  const auxilio = use2027 ? AUXILIO_2027 : AUXILIO_2026;
+  const uvtReady = now >= new Date('2027-01-01T00:00:00-05:00') && isUvt2027Vigente();
+  const uvt = uvtReady ? UVT_2027_PROYECTADA : UVT_2026;
+  const uvtYear = uvtReady ? 2027 : 2026;
+  const horaMinimo = Math.round(smmlv / 210);
+  const saludMinimo = Math.round(smmlv * 0.04);
+  const pensionMinimo = Math.round(smmlv * 0.04);
+  const domingoDesde = new Date('2027-07-01T00:00:00-05:00');
+  return {
+    year,
+    uvtYear,
+    smmlv,
+    auxilio,
+    uvt,
+    dosSmmlv: smmlv * 2,
+    diezSmmlv: smmlv * 10,
+    smmlvMasAuxilio: smmlv + auxilio,
+    horaMinimo,
+    diaMinimo: Math.round(smmlv / 30),
+    auxilioDiario: Math.round(auxilio / 30),
+    baseRetencionMinimo: smmlv - saludMinimo - pensionMinimo,
+    saludMinimo,
+    pensionMinimo,
+    netoMinimoConAuxilio: smmlv + auxilio - saludMinimo - pensionMinimo,
+    primaSemestreMinimo: Math.round((smmlv + auxilio) / 2),
+    interesesAnioMinimo: Math.round((smmlv + auxilio) * 0.12),
+    vacacionesQuince: Math.round(smmlv / 2),
+    horaExtraDiurna: Math.round(horaMinimo * 1.25),
+    recargoDomingo: now >= domingoDesde ? 100 : 90,
+    integralMinimo: Math.round(smmlv * 10 * 1.3),
+  };
+}
+
+/** Marcas de las guías públicas. Cambiar las constantes actualiza el texto al renderizar. */
+export function laborGuideTokens(now = new Date()): Record<string, string> {
+  const figures = vigenteLaborFigures(now);
+  return {
+    anio: String(figures.year),
+    uvtAnio: String(figures.uvtYear),
+    smmlv: guidePesos(figures.smmlv),
+    auxilio: guidePesos(figures.auxilio),
+    uvt: guidePesos(figures.uvt),
+    dosSmmlv: guidePesos(figures.dosSmmlv),
+    diezSmmlv: guidePesos(figures.diezSmmlv),
+    smmlvMasAuxilio: guidePesos(figures.smmlvMasAuxilio),
+    horaMinimo: guidePesos(figures.horaMinimo),
+    diaMinimo: guidePesos(figures.diaMinimo),
+    auxilioDiario: guidePesos(figures.auxilioDiario),
+    baseRetencionMinimo: guidePesos(figures.baseRetencionMinimo),
+    saludMinimo: guidePesos(figures.saludMinimo),
+    pensionMinimo: guidePesos(figures.pensionMinimo),
+    netoMinimoConAuxilio: guidePesos(figures.netoMinimoConAuxilio),
+    primaSemestreMinimo: guidePesos(figures.primaSemestreMinimo),
+    interesesAnioMinimo: guidePesos(figures.interesesAnioMinimo),
+    vacacionesQuince: guidePesos(figures.vacacionesQuince),
+    horaExtraDiurna: guidePesos(figures.horaExtraDiurna),
+    recargoDomingo: `${figures.recargoDomingo} %`,
+    integralMinimo: guidePesos(figures.integralMinimo),
+  };
+}
+
+export function applyLaborTokens(text: string, now = new Date()): string {
+  if (!text.includes('{{')) return text;
+  const tokens = laborGuideTokens(now);
+  return text.replace(/\{\{([a-zA-Z]+)\}\}/g, (match, key: string) => tokens[key] ?? match);
+}
+
+/** Reemplaza las marcas de una guía en título, SEO y cuerpo. */
+export function applyLaborTokensToPost<
+  T extends {
+    title?: string;
+    seoTitle?: string;
+    seoDescription?: string;
+    bodyHtml?: string;
+  },
+>(post: T, now = new Date()): T {
+  return {
+    ...post,
+    title: post.title ? applyLaborTokens(post.title, now) : post.title,
+    seoTitle: post.seoTitle ? applyLaborTokens(post.seoTitle, now) : post.seoTitle,
+    seoDescription: post.seoDescription
+      ? applyLaborTokens(post.seoDescription, now)
+      : post.seoDescription,
+    bodyHtml: post.bodyHtml ? applyLaborTokens(post.bodyHtml, now) : post.bodyHtml,
+  };
 }

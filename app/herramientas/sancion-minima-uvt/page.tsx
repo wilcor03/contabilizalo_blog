@@ -134,6 +134,20 @@ export default function SancionMinimaUvtPage() {
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
             <a
+              href="/sancion-por-extemporaneidad-en-las-declaraciones-tributarias"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Sanción por extemporaneidad
+            </a>
+            {' · '}
+            <a
+              href="/valor-uvt-colombia"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              Valor UVT 2026
+            </a>
+            {' · '}
+            <a
               href="/herramientas/convertidor-uvt"
               className="font-medium text-brand-700 hover:underline"
             >

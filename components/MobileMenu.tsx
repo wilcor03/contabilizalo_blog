@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { CONSULTAS_NAV_LINKS } from '@/lib/consultasNav';
 import { HERRAMIENTAS_NAV_LINKS } from '@/lib/herramientas/catalog';
-import { categoryNavLabel, splitCategoriesForNav, type NavCategory } from '@/lib/navLabels';
+import { categoryNavLabel, EXCEL_NAV_LINKS, splitCategoriesForNav, type NavCategory } from '@/lib/navLabels';
+import { publicCategoryHref } from '@/lib/contabilidadBasicaCourse';
 
 interface MobileMenuProps {
   categories: NavCategory[];
@@ -21,7 +21,6 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
   const [mounted, setMounted] = useState(false);
   const split = splitCategoriesForNav(Array.isArray(categories) ? categories : []);
   const groups = Array.isArray(split?.groups) ? split.groups : [];
-  const more = Array.isArray(split?.more) ? split.more : [];
 
   const close = useCallback(() => setOpen(false), []);
 
@@ -105,10 +104,10 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
 
               <div className="mt-3">
                 <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
-                  Consultas
+                  Excel
                 </p>
                 <ul className="space-y-1">
-                  {CONSULTAS_NAV_LINKS.map((link) => (
+                  {EXCEL_NAV_LINKS.map((link) => (
                     <li key={link.href}>
                       <a
                         href={link.href}
@@ -154,7 +153,7 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
                       return (
                         <li key={cat._id}>
                           <a
-                            href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
+                            href={publicCategoryHref(cat.slug?.current) ?? '#'}
                             className="mobile-menu__link"
                             onClick={close}
                             title={label}
@@ -168,30 +167,6 @@ export default function MobileMenu({ categories = [] }: MobileMenuProps) {
                 </div>
               ))}
 
-              {more.length > 0 ? (
-                <div className="mt-3">
-                  <p className="mb-2 px-3 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-brand-700">
-                    Más
-                  </p>
-                  <ul className="space-y-1">
-                    {more.map((cat) => {
-                      const label = categoryNavLabel(cat);
-                      return (
-                        <li key={cat._id}>
-                          <a
-                            href={cat.slug?.current ? `/categoria/${cat.slug.current}` : '#'}
-                            className="mobile-menu__link"
-                            onClick={close}
-                            title={label}
-                          >
-                            {label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              ) : null}
             </nav>
           </div>
         </>,

@@ -1,4 +1,5 @@
 import type { Post } from '@/lib/sanity';
+import { publicCategoryHref } from '@/lib/contabilidadBasicaCourse';
 import OptimizedImage from './OptimizedImage';
 
 interface FeaturedPostProps {
@@ -38,10 +39,12 @@ export default function FeaturedPost({ post }: FeaturedPostProps) {
       >
         {post.category && (
           <a
-            href={`/categoria/${post.category.slug.current}`}
+            href={publicCategoryHref(post.category.slug.current) ?? `/categoria/${post.category.slug.current}`}
             className="eyebrow mb-4 hover:border-brand-300 hover:bg-sky-100"
           >
-            {post.category.title}
+            {post.category.slug.current === 'guias-contabilidad'
+              ? 'Contabilidad, Excel y Tributaria'
+              : post.category.title}
           </a>
         )}
         <h2

@@ -10,7 +10,7 @@ interface LegacyHubBridgeProps {
  * vigente del hub. No sustituye la descarga ni reescribe el cuerpo.
  */
 export default function LegacyHubBridge({ entry }: LegacyHubBridgeProps) {
-  const title = withFormatYear(entry.articleTitle || entry.label);
+  const title = withFormatYear(entry.articleTitle || entry.label, entry.postSlug);
   const href = `/${entry.postSlug}`;
 
   return (

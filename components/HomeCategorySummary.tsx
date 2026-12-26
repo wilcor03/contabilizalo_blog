@@ -1,69 +1,195 @@
-import type { Category } from '@/lib/sanity';
-import { htmlToPlainText } from '@/lib/sanitizeHtml';
-import { categoryNavLabel } from '@/lib/navLabels';
+import { ADMIX_LANDING_PATH } from '@/lib/admixGuide';
+import { CONTABILIDAD_BASICA_COURSE_PATH } from '@/lib/contabilidadBasicaCourse';
+import { EXCEL_MAP_PATH } from '@/lib/excelCourses';
+import { NOMINA_LABORAL_COURSE_PATH } from '@/lib/nominaLaboralCourse';
 
-interface HomeCategorySummaryProps {
-  categories: Category[];
+const paths = [
+  {
+    href: '#cursos-gratis',
+    title: 'Estudiar',
+    text: 'Cursos gratis de contabilidad, nómina y Excel, con clases en orden.',
+  },
+  {
+    href: '/consultas',
+    title: 'Resolver una consulta',
+    text: 'Salario mínimo, UVT, TRM, renta y los plazos que vencen.',
+  },
+  {
+    href: '/descargas',
+    title: 'Descargar una plantilla',
+    text: 'Formatos de nómina, caja, retención e inventarios para abrir en Excel.',
+  },
+] as const;
+
+const courses = [
+  {
+    href: CONTABILIDAD_BASICA_COURSE_PATH,
+    title: 'Contabilidad, Excel y tributaria',
+    text: 'Del registro y los soportes al cierre, con clases y ejemplos.',
+  },
+  {
+    href: NOMINA_LABORAL_COURSE_PATH,
+    title: 'Nómina y laboral',
+    text: 'Contrato, salario, prestaciones, aportes y retención, con las cifras del año.',
+  },
+  {
+    href: EXCEL_MAP_PATH,
+    title: 'Excel',
+    text: 'Cursos de Excel básico, avanzado e inventarios, más guías de funciones.',
+  },
+] as const;
+
+const templates = [
+  {
+    href: '/formato-nomina-excel-gratis-colombia',
+    title: 'Nómina en Excel',
+    text: 'Liquidación mensual o quincenal, con aportes y provisiones.',
+  },
+  {
+    href: '/formato-recibo-de-caja-excel-gratis',
+    title: 'Recibo de caja',
+    text: 'Comprobante de ingreso con consecutivo, tercero y forma de pago.',
+  },
+  {
+    href: '/tabla-retencion-en-la-fuente-excel',
+    title: 'Tabla de retención',
+    text: 'Excel con UVT, bases y tarifas para calcular la retención.',
+  },
+  {
+    href: ADMIX_LANDING_PATH,
+    title: 'ADMIX inventarios',
+    text: 'Kardex, entradas, salidas e informe. La versión FREE se descarga gratis.',
+  },
+] as const;
+
+const tools = [
+  {
+    href: '/herramientas/digito-verificacion-nit',
+    title: 'Dígito de verificación del NIT',
+    text: 'Calcula el dígito de la casilla 6 del RUT.',
+  },
+  {
+    href: '/herramientas/convertidor-uvt',
+    title: 'Convertir UVT a pesos',
+    text: 'Pasa UVT a pesos. La declaración de 2027 usa la UVT 2026.',
+  },
+  {
+    href: '/herramientas/calendario-tributario',
+    title: 'Calendario DIAN',
+    text: 'Retención, IVA y renta según el NIT.',
+  },
+  {
+    href: '/herramientas/puc',
+    title: 'PUC online',
+    text: 'Busca una cuenta por código o por nombre.',
+  },
+] as const;
+
+function CardGrid({
+  items,
+}: {
+  items: readonly { href: string; title: string; text: string }[];
+}) {
+  return (
+    <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <li key={item.href}>
+          <a
+            href={item.href}
+            className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-sky-200 hover:shadow-md"
+          >
+            <span className="font-display text-base font-bold text-slate-900">{item.title}</span>
+            <span className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-const FALLBACK_EXCERPT = 'Artículos y recursos prácticos en esta categoría.';
-
-function excerptFor(cat: Category): string {
-  const raw = cat.seoDescription?.trim() || cat.description?.trim();
-  if (!raw) return FALLBACK_EXCERPT;
-  const plain = htmlToPlainText(raw);
-  return plain.length > 0 ? plain : FALLBACK_EXCERPT;
+/** Tres entradas del home: estudiar, consultar o descargar. */
+export function HomePaths() {
+  return (
+    <section className="mb-12" aria-labelledby="home-paths-heading">
+      <h2 id="home-paths-heading" className="home-section-title">
+        Qué vienes a hacer
+      </h2>
+      <div className="mt-5">
+        <CardGrid items={paths} />
+      </div>
+    </section>
+  );
 }
 
 /**
- * Mapa amigable del sitio: tarjetas por categoría con resumen corto.
+ * Cursos, plantillas y herramientas del home.
  */
-export default function HomeCategorySummary({ categories }: HomeCategorySummaryProps) {
-  const sorted = [...categories].sort((a, b) =>
-    categoryNavLabel(a).localeCompare(categoryNavLabel(b), 'es')
-  );
-
-  if (sorted.length === 0) return null;
-
+export default function HomeCategorySummary() {
   return (
-    <section
-      className="mb-14 sm:mb-16"
-      aria-labelledby="home-category-summary-heading"
-    >
-      <h2 id="home-category-summary-heading" className="home-section-title">
-        Qué puedes estudiar
-      </h2>
-      <p className="mx-auto mb-8 max-w-2xl text-center text-sm text-slate-600 sm:text-base">
-        Elige un tema para ver todos los artículos y lecciones de esa área.
-      </p>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
-        {sorted.map((cat) => {
-          const href = cat.slug?.current ? `/categoria/${cat.slug.current}` : '#';
-          const excerpt = excerptFor(cat);
-          const label = categoryNavLabel(cat);
-          return (
-            <article
-              key={cat._id}
-              className="flex flex-col rounded-2xl border border-slate-100 bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <h3 className="text-base font-semibold leading-snug text-slate-900">
-                <a href={href} className="hover:text-brand-700" title={label}>
-                  {label}
-                </a>
-              </h3>
-              <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
-                {excerpt}
-              </p>
+    <>
+      <section id="cursos-gratis" className="mb-12 scroll-mt-24" aria-labelledby="home-courses-heading">
+        <h2 id="home-courses-heading" className="home-section-title">
+          Cursos gratis
+        </h2>
+        <p className="mt-2 mb-5 max-w-2xl text-sm text-slate-600 sm:text-base">
+          Entra por el tema y sigue las clases en orden.
+        </p>
+        <CardGrid items={courses} />
+      </section>
+
+      <section className="mb-12" aria-labelledby="home-templates-heading">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 id="home-templates-heading" className="home-section-title">
+              Plantillas para usar hoy
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
+              Formatos de trabajo. Un Excel de práctica no reemplaza la factura electrónica ni el
+              envío a la DIAN.
+            </p>
+          </div>
+          <a href="/descargas" className="text-sm font-semibold text-brand-700 hover:underline">
+            Ver todas las descargas →
+          </a>
+        </div>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {templates.map((item) => (
+            <li key={item.href}>
               <a
-                href={href}
-                className="mt-4 inline-flex text-sm font-medium text-brand-600 hover:text-brand-800"
+                href={item.href}
+                className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-sky-200 hover:shadow-md"
               >
-                Ver artículos →
+                <span className="font-display text-base font-bold text-slate-900">{item.title}</span>
+                <span className="mt-2 text-sm leading-relaxed text-slate-600">{item.text}</span>
               </a>
-            </article>
-          );
-        })}
-      </div>
-    </section>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="mb-12" aria-labelledby="home-tools-heading">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="home-tools-heading" className="home-section-title">
+            Herramientas rápidas
+          </h2>
+          <a href="/herramientas" className="text-sm font-semibold text-brand-700 hover:underline">
+            Todas las herramientas →
+          </a>
+        </div>
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {tools.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                className="flex h-full flex-col rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm transition hover:border-sky-200 hover:shadow-md"
+              >
+                <span className="text-sm font-semibold text-slate-900">{item.title}</span>
+                <span className="mt-1 text-sm leading-relaxed text-slate-600">{item.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </>
   );
 }

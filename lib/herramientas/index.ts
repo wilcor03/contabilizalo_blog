@@ -11,4 +11,6 @@ export * from './calendario-tributario';
 export * from './puc';
 export * from './retencion-asientos';
 export * from './soat-moto';
+export * from './impuesto-vehicular';
+export * from './gmf-4x1000';
 export * from './catalog';

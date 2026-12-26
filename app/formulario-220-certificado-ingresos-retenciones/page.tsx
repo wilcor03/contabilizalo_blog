@@ -189,8 +189,8 @@ export default function Formulario220Page() {
               >
                 quién declara renta
               </a>
-              . Si el Congreso aprueba un umbral nuevo, ese umbral solo rige cuando la ley se
-              sancione y publique. El estado está en{' '}
+              . En 2027 se declara el año gravable 2026. El umbral nuevo de la Ley 2646 es para
+              el año gravable 2027. El estado está en{' '}
               <a
                 href="/reforma-tributaria-colombia"
                 className="font-medium text-brand-700 hover:underline"

@@ -83,7 +83,7 @@ export default function CostoEmpleadoSalarioMinimo2027Page() {
     },
     {
       q: '¿Qué es la exoneración del artículo 114-1?',
-      a: `Para muchos empleadores pyme, si el salario es menor a 10 SMMLV (${formatPesos(d.topeExoneracion)} con la cifra 2027 anunciada), no cotizan salud empleador, SENA ni ICBF. Sí cotizan pensión, caja y ARL.`,
+      a: 'Hasta el 31 de diciembre de 2026, muchos empleadores pyme no cotizan salud del empleador, SENA ni ICBF si el trabajador gana menos de 10 SMMLV. Desde el 1 de enero de 2027 esa exoneración cubre salarios de hasta 3 SMMLV. El salario mínimo sigue dentro de ese tope. El detalle está en la guía de parafiscales 2027.',
     },
     {
       q: '¿Las provisiones son plata que se paga cada mes?',
@@ -134,8 +134,8 @@ export default function CostoEmpleadoSalarioMinimo2027Page() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href="/categoria/curso-nomina-y-laboral-gratis-en-video-online" className="hover:text-brand-600">
+                Laboral
               </a>
             </li>
             <li aria-hidden="true">/</li>
@@ -243,8 +243,13 @@ export default function CostoEmpleadoSalarioMinimo2027Page() {
               </table>
             </div>
             <p className="mt-2 text-xs text-slate-500">
-              {smmlv2027DisclaimerShort()} Salud empleador / SENA / ICBF = 0 con 114-1. Tope
-              auxilio 2 SMMLV: {formatPesos(d.topeAuxilio)}.
+              {smmlv2027DisclaimerShort()} En el salario mínimo, salud del empleador, SENA e
+              ICBF siguen en cero con la exoneración 114-1, también desde 2027. El tope de esa
+              exoneración pasa de 10 a 3 SMMLV el 1 de enero de 2027.{' '}
+              <a href="/exoneracion-parafiscales" className="font-medium text-brand-700 hover:underline">
+                Parafiscales 2027
+              </a>
+              . Tope auxilio 2 SMMLV: {formatPesos(d.topeAuxilio)}.
             </p>
           </section>
 

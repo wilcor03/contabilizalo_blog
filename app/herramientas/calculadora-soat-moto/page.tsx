@@ -393,7 +393,15 @@ export default function CalculadoraSoatMotoPage() {
               simulador de la Superfinanciera
             </a>
             . El aporte a la ADRES es el 52% de la prima, según la Ley 2161 de
-            2021. Revisión Contabilizalo: {SOAT_REVIEWED_AT}.
+            2021. Revisión Contabilizalo: {SOAT_REVIEWED_AT}. El impuesto
+            vehicular es otro cobro:{' '}
+            <a
+              href="/herramientas/impuesto-vehicular"
+              className="font-medium text-brand-700 hover:underline"
+            >
+              dónde pagarlo según la ciudad de matrícula
+            </a>
+            .
           </p>
 
           {slotBottom ? (

@@ -80,15 +80,22 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
   },
   {
     href: '/quien-declara-renta-colombia',
-    title: 'Quién declara renta 2026 / 2027',
+    title: 'Quién declara renta en 2027',
     description:
-      'Topes en UVT para personas naturales (AG 2025 y 2026) y nota para empresas.',
+      'En 2027 se declarará el año 2026 con 1.400 UVT. El tope de 1.040 UVT es del año gravable 2027.',
+    badge: 'Renta',
+  },
+  {
+    href: '/nuevos-obligados-declarar-renta',
+    title: 'Nuevos obligados a declarar renta en 2027',
+    description:
+      'Quién declara por primera vez en 2027. El grupo nuevo de la reforma declara en 2028.',
     badge: 'Renta',
   },
   {
     href: '/tabla-retencion-en-la-fuente-excel',
-    title: 'Tabla de retención en la fuente',
-    description: 'Excel con UVT vigente, tarifas y complemento DIAN.',
+    title: 'Tabla de retención en Excel',
+    description: 'Tabla de 2027 en UVT: salarios desde 65 UVT y bases del Decreto 572.',
     badge: 'Excel',
   },
   {
@@ -106,8 +113,38 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
   {
     href: '/reforma-tributaria-colombia',
     title: 'Reforma tributaria 2026',
-    description: 'Qué aprobó el Congreso y qué todavía no es ley.',
-    badge: 'Estado',
+    description: 'Ley 2646 de 2026: qué cambia y desde qué fecha.',
+    badge: 'Ley',
+  },
+  {
+    href: '/reforma-tributaria-2027',
+    title: 'Reforma tributaria 2027',
+    description: 'Calendario de la Ley 2646: fechas de 2027 y qué se declara en 2028.',
+    badge: '2027',
+  },
+  {
+    href: '/tabla-retencion-laboral',
+    title: 'Tabla de retención en la fuente 2027',
+    description: 'Salarios de 2027: la retención empieza en 65 UVT. Tabla en UVT.',
+    badge: 'Retención',
+  },
+  {
+    href: '/alivio-sanciones-dian-2027',
+    title: 'Alivio de sanciones DIAN 2027',
+    description: 'Pagar el 5% de la sanción, hasta el 30 de junio de 2027.',
+    badge: 'DIAN',
+  },
+  {
+    href: '/aportes-salud-trabajador',
+    title: 'Aportes a salud 2027',
+    description: 'Del 4% al 6,5% según el salario. Independientes, del 12,5% al 14%.',
+    badge: 'Salud',
+  },
+  {
+    href: '/exoneracion-parafiscales',
+    title: 'Exoneración de parafiscales 2027',
+    description: 'La exoneración cubre hasta 3 SMMLV. Por encima, se aporta sobre el exceso.',
+    badge: 'Nómina',
   },
   {
     href: '/iva-compras-shein-temu-colombia',
@@ -126,5 +163,65 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     title: 'Formulario 220',
     description: 'Certificado de ingresos y retenciones. Plazo: 31 de marzo de 2027.',
     badge: '220',
+  },
+  {
+    href: '/iva-licores',
+    title: 'IVA de licores y vinos 2027',
+    description: '5% durante cuatro meses y después 19%. La cerveza no entra.',
+    badge: 'IVA',
+  },
+  {
+    href: '/iva-celulares-computadores',
+    title: '¿Los celulares pagan IVA en Colombia?',
+    description: 'En 2026, hasta 22 UVT pueden salir sin IVA. Desde 2027 pagan 19%.',
+    badge: 'IVA',
+  },
+  {
+    href: '/impuesto-al-patrimonio',
+    title: '¿Se elimina el impuesto al patrimonio?',
+    description: 'Desde el 1 de enero de 2027, sí. En 2026 se revisan 72.000 UVT.',
+    badge: 'Patrimonio',
+  },
+  {
+    href: '/4x1000-cuentas-propias',
+    title: '4x1000 entre cuentas propias y bancos',
+    description: 'Traslado del mismo titular, exento también entre bancos.',
+    badge: '4x1000',
+  },
+  {
+    href: '/tabla-renta-personas',
+    title: 'Tabla de renta 2027',
+    description: 'Personas naturales: 9% entre 720 y 1.090 UVT. Se declara en 2028.',
+    badge: 'Renta',
+  },
+  {
+    href: '/dividendos-personas-naturales',
+    title: 'Impuesto a los dividendos 2027',
+    description: '0% hasta 300 UVT y 10% sobre el exceso.',
+    badge: 'Renta',
+  },
+  {
+    href: '/sobretasa-renta-empresas',
+    title: 'Sobretasa de renta de empresas 2027',
+    description: '5 puntos más desde 38.000 UVT. Tarifa general 35%.',
+    badge: 'Empresas',
+  },
+  {
+    href: '/seguridad-social-contratistas',
+    title: 'Seguridad social de contratistas 2027',
+    description: 'Desde el 1 de abril de 2027 el contratante retiene y gira.',
+    badge: 'Laboral',
+  },
+  {
+    href: '/normalizacion-tributaria-2027',
+    title: 'Impuesto de normalización tributaria 2027',
+    description: 'Qué es, tarifa del 15% y plazo hasta el 30 de junio. Criptoactivos, 5%.',
+    badge: 'DIAN',
+  },
+  {
+    href: '/mutuo-acuerdo-dian-2027',
+    title: 'Mutuo acuerdo DIAN 2027',
+    description: 'Cerrar un proceso pagando el 5% de la sanción, hasta junio.',
+    badge: 'DIAN',
   },
 ] as const;

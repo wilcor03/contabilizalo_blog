@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const PAGE_TITLE = 'Herramientas contables y tributarias gratis';
 const PAGE_DESCRIPTION =
-  'Herramientas gratis Contabilizalo: dígito NIT, convertidor UVT, SOAT de moto, calendario tributario DIAN, PUC online y asientos de retención. Sin registro, para pyme y contadores en Colombia.';
+  'Herramientas gratis Contabilizalo: calculadora del 4x1000, dígito NIT, convertidor UVT, SOAT de moto, impuesto vehicular, calendario tributario DIAN, PUC online y asientos de retención. Sin registro, para pyme y contadores en Colombia.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -45,9 +45,9 @@ export default function HerramientasHubPage() {
         <p className="eyebrow">Apps gratis</p>
         <h1 className="page-title mt-4">Herramientas</h1>
         <p className="page-lead mx-auto">
-          Calculadoras y consultas listas: NIT, UVT, SOAT de moto, calendario tributario DIAN, PUC
-          online y asientos de IVA/retefuente. Sin registro. Ideal para consultas rápidas mientras
-          trabajas.
+          Calculadoras y consultas listas: NIT, UVT, SOAT de moto, impuesto vehicular, calendario
+          tributario DIAN, PUC online y asientos de IVA/retefuente. Sin registro. Ideal para
+          consultas rápidas mientras trabajas.
         </p>
       </header>
 
@@ -89,8 +89,8 @@ export default function HerramientasHubPage() {
 
       <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-slate-500">
         ¿Buscas indicadores?{' '}
-        <a href="/consultas" className="font-medium text-brand-700 hover:underline">
-          Consultas rápidas
+        <a href="/guias/contabilidad-excel-tributaria" className="font-medium text-brand-700 hover:underline">
+          Guías de contabilidad
         </a>
         {' · '}
         <a href="/descargas" className="font-medium text-brand-700 hover:underline">

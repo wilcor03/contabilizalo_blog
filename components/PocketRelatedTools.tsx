@@ -23,9 +23,19 @@ export default function PocketRelatedTools({ currentHref }: { currentHref: strin
         ))}
       </ul>
       <p className="mt-4 text-sm text-slate-500">
-        Ver todas en{' '}
-        <a href="/consultas" className="font-medium text-brand-700 hover:underline">
-          /consultas
+        Las consultas de nómina están en el{' '}
+        <a
+          href="/categoria/curso-nomina-y-laboral-gratis-en-video-online"
+          className="font-medium text-brand-700 hover:underline"
+        >
+          mapa laboral
+        </a>
+        . Las tributarias están en el{' '}
+        <a
+          href="/guias/contabilidad-excel-tributaria"
+          className="font-medium text-brand-700 hover:underline"
+        >
+          mapa de contabilidad
         </a>
         .
       </p>

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import ShareBar from '@/components/ShareBar';
-import { parseUvtAmount, uvtToCopRounded } from '@/lib/herramientas/uvt';
+import { parseUvtAmount } from '@/lib/herramientas/uvt';
 import { formatPesos } from '@/lib/herramientas/uvt-config.web';
 
 type YearKey = '2025' | '2026';
@@ -12,39 +12,96 @@ const UVT: Record<YearKey, number> = {
   2026: 52_374,
 };
 
-const THRESHOLDS = [
-  { id: 'ing', label: 'Ingresos brutos / compras', uvt: 1_400 },
-  { id: 'pat', label: 'Patrimonio bruto', uvt: 4_500 },
-] as const;
+type FieldId = 'ingresos' | 'patrimonio' | 'tarjeta' | 'compras' | 'consignaciones';
+
+const FIELDS: {
+  id: FieldId;
+  label: string;
+  uvt: number;
+  /** Ingresos: iguales o superiores. Los demás: por encima del tope. */
+  rule: 'gte' | 'gt';
+  ruleLabel: string;
+}[] = [
+  {
+    id: 'ingresos',
+    label: 'Ingresos brutos del año',
+    uvt: 1_400,
+    rule: 'gte',
+    ruleLabel: 'Declara desde 1.400 UVT',
+  },
+  {
+    id: 'patrimonio',
+    label: 'Patrimonio bruto al 31 de diciembre',
+    uvt: 4_500,
+    rule: 'gt',
+    ruleLabel: 'Declara si pasa de 4.500 UVT',
+  },
+  {
+    id: 'tarjeta',
+    label: 'Consumos con tarjeta de crédito',
+    uvt: 1_400,
+    rule: 'gt',
+    ruleLabel: 'Declara si pasa de 1.400 UVT',
+  },
+  {
+    id: 'compras',
+    label: 'Compras y consumos totales',
+    uvt: 1_400,
+    rule: 'gt',
+    ruleLabel: 'Declara si pasa de 1.400 UVT',
+  },
+  {
+    id: 'consignaciones',
+    label: 'Consignaciones, depósitos o inversiones',
+    uvt: 1_400,
+    rule: 'gt',
+    ruleLabel: 'Declara si pasa de 1.400 UVT',
+  },
+];
+
+function formatUvt(n: number): string {
+  return n.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
 
 /**
- * Chequeo interactivo de topes renta PN en UVT.
- * El usuario debe digitar montos — no basta copiar un párrafo de IA.
+ * Chequeo de los topes de renta de la persona natural residente.
+ * La comparación se hace en UVT: el tope en pesos es UVT × valor del año.
  */
 export default function RentaTopesChecker() {
   const [year, setYear] = useState<YearKey>('2026');
-  const [ingresos, setIngresos] = useState('');
-  const [patrimonio, setPatrimonio] = useState('');
+  const [iva, setIva] = useState(false);
+  const [values, setValues] = useState<Record<FieldId, string>>({
+    ingresos: '',
+    patrimonio: '',
+    tarjeta: '',
+    compras: '',
+    consignaciones: '',
+  });
   const uvt = UVT[year];
 
   const results = useMemo(() => {
-    const ing = parseUvtAmount(ingresos);
-    const pat = parseUvtAmount(patrimonio);
-    return THRESHOLDS.map((t) => {
-      const limit = uvtToCopRounded(t.uvt, uvt);
-      const amount = t.id === 'ing' ? ing : pat;
+    return FIELDS.map((field) => {
+      const amount = parseUvtAmount(values[field.id]);
+      const limit = field.uvt * uvt;
       let status: 'ok' | 'over' | 'empty' = 'empty';
-      if (amount != null) status = amount >= limit ? 'over' : 'ok';
-      return { ...t, limit, amount, status };
+      let inUvt: number | null = null;
+      if (amount != null) {
+        inUvt = amount / uvt;
+        const over = field.rule === 'gte' ? inUvt >= field.uvt : inUvt > field.uvt;
+        status = over ? 'over' : 'ok';
+      }
+      return { ...field, limit, amount, inUvt, status };
     });
-  }, [ingresos, patrimonio, uvt]);
+  }, [values, uvt]);
 
-  const anyOver = results.some((r) => r.status === 'over');
+  const filled = results.some((row) => row.status !== 'empty');
+  const anyOver = iva || results.some((row) => row.status === 'over');
+  const missing = results.filter((row) => row.status === 'empty').length;
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="flex flex-wrap gap-2">
-        {(['2025', '2026'] as YearKey[]).map((y) => (
+        {(['2026', '2025'] as YearKey[]).map((y) => (
           <button
             key={y}
             type="button"
@@ -59,74 +116,90 @@ export default function RentaTopesChecker() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs text-slate-500">
-        UVT {year} = {formatPesos(uvt)}. Topes orientativos PN; confirma en DIAN / tu contador.
+      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+        UVT {year} = {formatPesos(uvt)}. El año gravable {year} se declara en {Number(year) + 1}.
+        El año gravable 2027 se deja en UVT hasta que exista la UVT oficial.
       </p>
 
+      <label className="mt-5 flex items-start gap-3 text-sm text-slate-800">
+        <input
+          type="checkbox"
+          checked={iva}
+          onChange={(e) => setIva(e.target.checked)}
+          className="mt-1 h-4 w-4 rounded border-slate-300 text-brand-700"
+        />
+        <span>
+          Fui responsable de IVA al 31 de diciembre de {year}. En ese caso se declara aunque
+          ningún tope se haya superado.
+        </span>
+      </label>
+
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div>
-          <label className="block text-sm font-semibold text-slate-800" htmlFor="renta-ing">
-            Ingresos / compras (COP)
-          </label>
-          <input
-            id="renta-ing"
-            type="text"
-            inputMode="decimal"
-            value={ingresos}
-            onChange={(e) => setIngresos(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-            placeholder="Ej. 80.000.000"
-          />
-        </div>
-        <div>
-          <label className="block text-sm font-semibold text-slate-800" htmlFor="renta-pat">
-            Patrimonio bruto (COP)
-          </label>
-          <input
-            id="renta-pat"
-            type="text"
-            inputMode="decimal"
-            value={patrimonio}
-            onChange={(e) => setPatrimonio(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
-            placeholder="Ej. 250.000.000"
-          />
-        </div>
+        {FIELDS.map((field) => (
+          <div key={field.id} className={field.id === 'consignaciones' ? 'sm:col-span-2' : ''}>
+            <label className="block text-sm font-semibold text-slate-800" htmlFor={`renta-${field.id}`}>
+              {field.label} (COP)
+            </label>
+            <input
+              id={`renta-${field.id}`}
+              type="text"
+              inputMode="decimal"
+              value={values[field.id]}
+              onChange={(e) =>
+                setValues((prev) => ({
+                  ...prev,
+                  [field.id]: e.target.value,
+                }))
+              }
+              className="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 font-mono text-base outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200"
+              placeholder="Ej. 80.000.000"
+            />
+          </div>
+        ))}
       </div>
 
       <ul className="mt-6 space-y-3">
-        {results.map((r) => (
+        {results.map((row) => (
           <li
-            key={r.id}
+            key={row.id}
             className={`rounded-xl border px-4 py-3 ${
-              r.status === 'over'
+              row.status === 'over'
                 ? 'border-amber-300 bg-amber-50'
-                : r.status === 'ok'
+                : row.status === 'ok'
                   ? 'border-emerald-200 bg-emerald-50/60'
                   : 'border-slate-200 bg-slate-50'
             }`}
           >
-            <p className="font-semibold text-slate-900">{r.label}</p>
+            <p className="font-semibold text-slate-900">{row.label}</p>
             <p className="mt-1 text-sm text-slate-600">
-              Tope {r.uvt.toLocaleString('es-CO')} UVT ≈ {formatPesos(r.limit)}
+              {row.ruleLabel}. Tope en pesos: {formatPesos(row.limit)}.
             </p>
-            {r.status === 'over' ? (
+            {row.status === 'over' ? (
               <p className="mt-1 text-sm font-medium text-amber-900">
-                Tu monto supera el tope → probable obligación (basta un criterio).
+                {formatPesos(row.amount!)} equivalen a {formatUvt(row.inUvt!)} UVT. Este tope
+                queda superado.
               </p>
             ) : null}
-            {r.status === 'ok' ? (
+            {row.status === 'ok' ? (
               <p className="mt-1 text-sm font-medium text-emerald-900">
-                Por debajo de este tope ({formatPesos(r.amount!)}).
+                {formatPesos(row.amount!)} equivalen a {formatUvt(row.inUvt!)} UVT. Queda dentro
+                de este tope.
               </p>
             ) : null}
           </li>
         ))}
       </ul>
 
-      {anyOver ? (
-        <p className="mt-4 rounded-xl bg-slate-900 px-4 py-3 text-sm text-white">
-          Con al menos un tope superado suele haber obligación de declarar. Revisa la guía{' '}
+      {filled || iva ? (
+        <p className="mt-4 rounded-xl bg-slate-900 px-4 py-3 text-sm leading-relaxed text-white">
+          {iva
+            ? `Ser responsable de IVA al cierre de ${year} obliga a declarar renta, aunque los topes en pesos no se hayan pasado.`
+            : anyOver
+              ? 'Con al menos un tope superado, la persona natural residente queda obligada a declarar. Basta uno.'
+              : missing > 0
+                ? 'Con lo digitado, ningún tope queda superado. Completa los datos que falten antes de concluir.'
+                : 'Con estas cifras, ningún tope de esta lista queda superado y no marcaste responsable de IVA.'}{' '}
+          La norma de cada caso está en{' '}
           <a href="/quien-declara-renta-colombia" className="font-semibold underline">
             quién declara renta
           </a>
@@ -134,15 +207,15 @@ export default function RentaTopesChecker() {
         </p>
       ) : null}
 
-      {results.some((r) => r.status !== 'empty') ? (
+      {filled || iva ? (
         <ShareBar
           title="Topes para declarar renta en UVT"
           url="/herramientas/topes-renta-uvt"
           lead="Envía este resultado"
           text={
             anyOver
-              ? 'Con estos montos se supera al menos un tope de renta. Revísalo aquí:'
-              : 'Con estos montos, los topes de renta quedan por debajo. Revísalo aquí:'
+              ? 'Con estos datos se supera al menos un tope para declarar renta. Revísalo aquí:'
+              : 'Con estos datos, los topes digitados quedan sin superar. Revísalo aquí:'
           }
         />
       ) : null}

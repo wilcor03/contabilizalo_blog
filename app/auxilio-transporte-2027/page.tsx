@@ -137,8 +137,8 @@ export default function AuxilioTransporte2027Page() {
             </li>
             <li aria-hidden="true">/</li>
             <li>
-              <a href="/consultas" className="hover:text-brand-600">
-                Consultas
+              <a href="/categoria/curso-nomina-y-laboral-gratis-en-video-online" className="hover:text-brand-600">
+                Laboral
               </a>
             </li>
             <li aria-hidden="true">/</li>
