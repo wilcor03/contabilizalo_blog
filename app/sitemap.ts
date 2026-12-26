@@ -26,6 +26,8 @@ import {
  * Sitemap automático (Next.js MetadataRoute).
  * Incluye: inicio, categorías, páginas paginadas de categoría (`?page=n`), y posts.
  */
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
 

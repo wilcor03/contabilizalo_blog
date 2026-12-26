@@ -251,9 +251,9 @@ export async function getAllCategories(): Promise<Category[]> {
   }
   return sanityFetch(
     [],
-    `*[_type == "category"] | order(title asc){ ${CATEGORY_FIELDS} }`,
+    `*[_type == "category"] | order(title asc){ ${CATEGORY_FIELDS}, _updatedAt }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: 60 } }
   );
 }
 
@@ -458,10 +458,11 @@ export async function getAllPostsForSitemap(): Promise<{ slug: string; updatedAt
     [],
     `*[_type == "post" && status == "publish"]{
       "slug": slug.current,
-      "updatedAt": _updatedAt
+      "updatedAt": _updatedAt,
+      _id
     }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: 60 } }
   );
 }
 
@@ -486,10 +487,11 @@ export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string
     [] as { slug: string; total: number }[],
     `*[_type == "category" && defined(slug.current)]{
       "slug": slug.current,
-      "total": count(*[_type == "post" && status == "publish" && category._ref == ^._id])
+      "total": count(*[_type == "post" && status == "publish" && category._ref == ^._id]),
+      _id
     }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: 60 } }
   );
   const out: { slug: string; page: number }[] = [];
   for (const row of rows) {
