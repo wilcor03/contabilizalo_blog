@@ -265,9 +265,9 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
   }
   return sanityFetch(
     null,
-    `*[_type == "category" && slug.current == $slug][0]{ ${CATEGORY_FIELDS} }`,
+    `*[_type == "category" && slug.current == $slug][0]{ ${CATEGORY_FIELDS}, _updatedAt }`,
     { slug },
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: 60 } }
   );
 }
 
