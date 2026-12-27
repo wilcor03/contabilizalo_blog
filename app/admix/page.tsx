@@ -44,6 +44,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = false;
+
 export default async function AdmixPage() {
   const rawResources = await getAllDownloadResources();
   const allResources = filterStandaloneDownloads(rawResources);

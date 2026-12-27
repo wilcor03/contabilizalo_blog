@@ -2,7 +2,7 @@
  * Año SEO de formatos/descargas = año civil del servidor (o del build/ISR).
  * No hardcodear. No poner el año en el slug del artículo.
  *
- * En SSG se fija al generar; con `revalidate` en artículos se renueva solo.
+ * En SSG se fija al generar. El HTML queda en caché: el 1 de enero hay que refrescar esas páginas.
  * Contenido normativo (UVT, SMMLV, etc.) sigue requiriendo revisión humana.
  */
 

@@ -102,8 +102,8 @@ function withLaborTokens<T extends { title?: string; seoTitle?: string; seoDescr
   return applyLaborTokensToPost(post);
 }
 
-/** Renueva HTML al menos cada día (año SEO de descargas sin redeploy manual). */
-export const revalidate = 86400;
+/** El HTML queda en caché hasta un refresco puntual de esta URL. */
+export const revalidate = false;
 
 // Pre-renderizar todos los slugs en build time (SSG completo)
 export async function generateStaticParams() {

@@ -24,9 +24,9 @@ import {
 
 /**
  * Sitemap automático (Next.js MetadataRoute).
- * Incluye: inicio, categorías, páginas paginadas de categoría (`?page=n`), y posts.
+ * Incluye: inicio, categorías, páginas paginadas de categoría (`/pagina/n`), y posts.
  */
-export const revalidate = 60;
+export const revalidate = false;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
@@ -75,7 +75,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         !excelCategoryRedirect(slug)
     )
     .map(({ slug, page }) => ({
-      url: `${siteUrl}/categoria/${slug}?page=${page}`,
+      url: `${siteUrl}/categoria/${slug}/pagina/${page}`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.55,

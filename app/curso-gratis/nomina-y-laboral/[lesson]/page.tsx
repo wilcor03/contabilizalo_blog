@@ -34,7 +34,7 @@ interface LessonPageProps {
   params: { lesson: string };
 }
 
-export const revalidate = 86400;
+export const revalidate = false;
 export const dynamicParams = true;
 
 export async function generateStaticParams() {

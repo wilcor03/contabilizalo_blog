@@ -83,7 +83,7 @@ sequenceDiagram
     Editor->>Studio: Crea/edita artículo
     Editor->>Studio: Click "Publicar"
     Studio->>API: Guarda documento
-    API->>Vercel: Webhook → revalidate /[slug]
+    API->>Vercel: Refresco puntual → revalidate /[slug]
     Vercel->>API: Fetch GROQ query (nuevo post)
     Vercel->>CDN: Despliega página ISR regenerada
     Lector->>CDN: GET /mi-articulo-nuevo

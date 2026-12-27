@@ -1,6 +1,7 @@
 import { createClient } from '@sanity/client';
 import imageUrlBuilder from '@sanity/image-url';
 import type { SanityImageSource } from '@sanity/image-url/lib/types/types';
+import { CONTENT_REVALIDATE } from './contentCache';
 
 /** Si es `local`, los datos salen de `public/data/*.json` (ver scripts/build_public_data.py). */
 function useLocalBlogData(): boolean {
@@ -30,7 +31,7 @@ async function sanityFetch<T>(
   fallback: T,
   query: string,
   params?: Record<string, unknown>,
-  options?: { next?: { revalidate?: number } }
+  options?: { next?: { revalidate?: number | false } }
 ): Promise<T> {
   try {
     const result = await sanityClient.fetch<T>(query, params ?? {}, options ?? {});
@@ -181,7 +182,7 @@ export async function getAllPostSlugs(): Promise<{ slug: string }[]> {
     [],
     `*[_type == "post" && status == "publish"]{ "slug": slug.current }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -205,7 +206,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     null,
     `*[_type == "post" && slug.current == $slug && status == "publish"][0]{ ${POST_FIELDS} }`,
     { slug: decoded },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -221,7 +222,7 @@ export async function getRecentPosts(limit = 12): Promise<Post[]> {
       ${POST_FIELDS}
     }`,
     { limit },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -239,7 +240,7 @@ export async function getPostsByCategory(categorySlug: string, page = 1, perPage
        ${POST_FIELDS}
      }`,
     { categorySlug, offset, end: offset + perPage },
-    { next: { revalidate: 300 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -253,7 +254,7 @@ export async function getAllCategories(): Promise<Category[]> {
     [],
     `*[_type == "category"] | order(title asc){ ${CATEGORY_FIELDS}, _updatedAt }`,
     {},
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -267,7 +268,7 @@ export async function getCategoryBySlug(slug: string): Promise<Category | null> 
     null,
     `*[_type == "category" && slug.current == $slug][0]{ ${CATEGORY_FIELDS}, _updatedAt }`,
     { slug },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -284,7 +285,7 @@ export async function getPublishedPostsBySlugs(slugs: string[]): Promise<Post[]>
       ${POST_FIELDS}
     }`,
     { slugs },
-    { next: { revalidate: 300 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
   const bySlug = new Map(
     posts.filter((post) => post.slug?.current).map((post) => [post.slug.current, post])
@@ -306,7 +307,7 @@ export async function getPostsBySlugs(slugs: string[]): Promise<PostNavLite[]> {
       "hasVideo": count(videos[defined(youtubeUrl) && youtubeUrl != ""]) > 0
     }`,
     { slugs },
-    { next: { revalidate: 300 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -326,7 +327,7 @@ export async function getPostsInCategoryChronological(
        "hasVideo": count(videos[defined(youtubeUrl) && youtubeUrl != ""]) > 0
      }`,
     { categorySlug },
-    { next: { revalidate: 300 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
@@ -389,7 +390,7 @@ export async function getAllDownloadResources(): Promise<DownloadResource[]> {
       downloadableFiles
     }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 
   const out: DownloadResource[] = [];
@@ -430,7 +431,7 @@ export async function getInventoryGuideVideos(): Promise<GuideVideo[]> {
       videos
     }`,
     {},
-    { next: { revalidate: 3600 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
   const out: GuideVideo[] = [];
   for (const post of rows) {
@@ -462,14 +463,14 @@ export async function getAllPostsForSitemap(): Promise<{ slug: string; updatedAt
       _id
     }`,
     {},
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
 }
 
 const CATEGORY_SITEMAP_PER_PAGE = 12;
 
 /**
- * URLs adicionales de categorías paginadas (`?page=2`…), alineado con `getPostsByCategory(..., perPage)`.
+ * URLs adicionales de categorías paginadas (`/pagina/2`…), alineado con `getPostsByCategory(..., perPage)`.
  */
 export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string; page: number }[]> {
   if (useLocalBlogData()) {
@@ -491,7 +492,7 @@ export async function getCategoryPaginatedSitemapPages(): Promise<{ slug: string
       _id
     }`,
     {},
-    { next: { revalidate: 60 } }
+    { next: { revalidate: CONTENT_REVALIDATE } }
   );
   const out: { slug: string; page: number }[] = [];
   for (const row of rows) {

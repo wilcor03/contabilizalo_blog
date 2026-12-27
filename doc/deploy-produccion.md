@@ -11,7 +11,7 @@ Esta guía asume **Next.js 14** en este repo, dominio **contabilizalo.com** en *
 | 1 | GitHub | Subir el código a un repositorio (si aún no está). |
 | 2 | [vercel.com](https://vercel.com) | Iniciar sesión con GitHub e **importar el repo**. |
 | 3 | Vercel → Settings → Environment Variables | Pegar variables de entorno (lista abajo). |
-| 4 | Vercel → Domains | Añadir `contabilizalo.com` y `www.contabilizalo.com`. Canónica **apex** (`https://contabilizalo.com`); el middleware hace 301 `www` → apex. |
+| 4 | Vercel → Domains | Añadir `contabilizalo.com` y `www.contabilizalo.com`. Canónica **apex** (`https://contabilizalo.com`); `next.config` redirige `www` → apex. |
 | 5 | Cloudflare → DNS | Copiar en Cloudflare **exactamente** los registros que Vercel te muestre. |
 
 Vercel construye y despliega solo en cada `git push` a la rama de producción configurada en el proyecto (en este repo suele ser **`master`**; en otros suele ser `main`). Comprueba **Vercel → Settings → Git → Production Branch**. No necesitas GitHub Actions para eso.
@@ -61,7 +61,7 @@ Marca al menos **Production** (y Preview si quieres previews con datos reales).
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Tu Project ID real de Sanity (no el placeholder). |
 | `NEXT_PUBLIC_SANITY_DATASET` | `production` (o el dataset que uses). |
 | `NEXT_PUBLIC_SANITY_API_VERSION` | `2024-01-01` (o la que uses en Sanity). |
-| `NEXT_PUBLIC_SITE_URL` | **`https://contabilizalo.com`** (apex, sin `www`). El middleware hace 301 `www` → apex. |
+| `NEXT_PUBLIC_SITE_URL` | **`https://contabilizalo.com`** (apex, sin `www`). `next.config` redirige `www` → apex. |
 | `NEXT_PUBLIC_MEDIA_BASE_URL` | `https://media.contabilizalo.com` (R2 + dominio público; sin `/` final) |
 
 ### Importante: no usar JSON local en producción
@@ -75,6 +75,7 @@ Marca al menos **Production** (y Preview si quieres previews con datos reales).
 |--------|-----|
 | `NEXT_PUBLIC_ADSENSE_CLIENT` | AdSense |
 | `NEXT_PUBLIC_GA_MEASUREMENT_ID` | Google Analytics 4 |
+| `REVALIDATE_SECRET` | Secreto del refresco puntual. Tras publicar en Sanity: `node scripts/revalidate-pages.mjs --slug el-slug`. Sin esta variable, `/api/revalidate` responde 503. |
 
 `SANITY_API_TOKEN` no se usa en el código actual del blog público; solo haría falta si más adelante añades importaciones server-side con permisos privados.
 

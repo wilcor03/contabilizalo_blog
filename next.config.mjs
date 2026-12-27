@@ -98,6 +98,18 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.contabilizalo.com' }],
+        destination: 'https://contabilizalo.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '(?<vercelHost>.+\\.vercel\\.app)' }],
+        destination: 'https://contabilizalo.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/sitemap/xml',
         destination: '/sitemap.xml',
         permanent: true,

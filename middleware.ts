@@ -1,38 +1,40 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { CANONICAL_HOST, hostnameOf, isAllowedSiteHost } from '@/lib/canonicalHost';
 
 /**
- * El sitio público vive solo en contabilizalo.com.
- * www, el alias de Vercel y las URLs de cada despliegue redirigen ahí.
- * Localhost queda fuera para poder revisar en desarrollo.
+ * /ops pide el secreto.
+ * /categoria solo entra aquí para pasar `?page=n` a `/pagina/n` sin dejar la query.
+ * www y los alias de Vercel se redirigen en next.config.
  */
 export function middleware(request: NextRequest) {
-  const hostname = hostnameOf(
-    request.headers.get('x-forwarded-host') || request.headers.get('host'),
-  );
+  const { pathname } = request.nextUrl;
 
-  if (hostname && !isAllowedSiteHost(hostname)) {
+  const category = pathname.match(/^\/categoria\/([^/]+)\/?$/);
+  const rawPage = request.nextUrl.searchParams.get('page');
+  if (category && rawPage) {
+    const page = Number.parseInt(rawPage, 10);
     const url = request.nextUrl.clone();
-    url.protocol = 'https:';
-    url.hostname = CANONICAL_HOST;
-    url.port = '';
-    return NextResponse.redirect(url, 301);
+    url.searchParams.delete('page');
+    if (Number.isInteger(page) && page >= 2 && page <= 10_000) {
+      url.pathname = `/categoria/${category[1]}/pagina/${page}`;
+    }
+    return NextResponse.redirect(url, 308);
   }
 
-  const { pathname } = request.nextUrl;
-  if (pathname.startsWith('/ops')) {
-    const secret = process.env.OPS_DASHBOARD_SECRET?.trim();
-    const isLogin = pathname === '/ops/login' || pathname.startsWith('/ops/login/');
-    const isPublicOpsHome = pathname === '/ops' || pathname === '/ops/';
-    if (secret && !isLogin) {
-      const cookie = request.cookies.get('ops_dashboard')?.value;
-      if (cookie !== secret && !isPublicOpsHome) {
-        const login = request.nextUrl.clone();
-        login.pathname = '/ops/login';
-        login.search = '';
-        return NextResponse.redirect(login);
-      }
+  if (!pathname.startsWith('/ops')) {
+    return NextResponse.next();
+  }
+
+  const secret = process.env.OPS_DASHBOARD_SECRET?.trim();
+  const isLogin = pathname === '/ops/login' || pathname.startsWith('/ops/login/');
+  const isPublicOpsHome = pathname === '/ops' || pathname === '/ops/';
+  if (secret && !isLogin) {
+    const cookie = request.cookies.get('ops_dashboard')?.value;
+    if (cookie !== secret && !isPublicOpsHome) {
+      const login = request.nextUrl.clone();
+      login.pathname = '/ops/login';
+      login.search = '';
+      return NextResponse.redirect(login);
     }
   }
 
@@ -40,5 +42,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+  matcher: ['/ops', '/ops/:path*', '/categoria/:path*'],
 };

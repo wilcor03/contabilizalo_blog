@@ -5,7 +5,7 @@ import { getNominaLaboralLessons } from '@/lib/nominaLaboralLessons';
 import { NOMINA_LABORAL_COURSE_PATH } from '@/lib/nominaLaboralCourse';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}${NOMINA_LABORAL_COURSE_PATH}`;

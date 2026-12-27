@@ -211,7 +211,7 @@ export async function getAllDownloadResourcesLocal(): Promise<DownloadResource[]
   return out;
 }
 
-/** Páginas de listado de categoría con `?page=n` (n ≥ 2) para el sitemap. */
+/** Páginas de listado de categoría con `/pagina/n` (n ≥ 2) para el sitemap. */
 export async function getCategoryPaginatedSitemapPagesLocal(
   perPage: number
 ): Promise<{ slug: string; page: number }[]> {

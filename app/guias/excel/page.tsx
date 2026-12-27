@@ -13,7 +13,7 @@ import {
 } from '@/lib/excelCourses';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 const TITLE = 'Aprender Excel: cursos, guías y formatos';
 const DESCRIPTION =

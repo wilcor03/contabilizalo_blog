@@ -16,7 +16,7 @@ Este documento resume **cómo encajan las piezas** del sitio Contabilizalo v2 (N
 | **Cloudflare R2** | Almacenamiento de medios estáticos (imágenes/descargas bajo rutas tipo `/media/...`) | Bucket R2 + dominio personalizado (ej. `media.contabilizalo.com`) |
 | **Google AdSense / GA4** | Monetización y analítica | Consolas de Google + variables `NEXT_PUBLIC_*` en Vercel |
 
-Flujo habitual: editas en **Sanity** → el sitio en Vercel ya construido sirve páginas; los datos se refrescan según `revalidate` en `lib/sanity.ts`. Las **rutas nuevas** de artículos pueden generarse bajo demanda (App Router); un **nuevo deploy** actualiza `generateStaticParams`, sitemap y cualquier cambio de código.
+Flujo habitual: editas en **Sanity** → el HTML ya generado sigue en caché. Después de publicar, refresca solo esas URLs con `node scripts/revalidate-pages.mjs --slug el-slug` (hace falta `REVALIDATE_SECRET` en Vercel y en `.env.local`). Un artículo nuevo también entra al sitemap con ese refresco. Un **deploy** sigue haciendo falta cuando cambia el código.
 
 ---
 

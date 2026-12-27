@@ -5,7 +5,7 @@ import { getContabilidadBasicaLessons } from '@/lib/courseLessons';
 import { CONTABILIDAD_BASICA_COURSE_PATH } from '@/lib/contabilidadBasicaCourse';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-export const revalidate = 86400;
+export const revalidate = false;
 
 export function generateMetadata(): Metadata {
   const url = `${getSiteUrl()}${CONTABILIDAD_BASICA_COURSE_PATH}`;

@@ -48,6 +48,8 @@ export const metadata: Metadata = {
   },
 };
 
+export const revalidate = false;
+
 export default async function DescargasPage() {
   const rawResources = await getAllDownloadResources();
 

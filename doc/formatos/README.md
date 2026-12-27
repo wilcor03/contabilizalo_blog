@@ -14,7 +14,7 @@ Objetivo: que cualquier agente (o humano) pueda retomar un formato, subir a **v3
 
 - Fuente: `lib/formatYear.ts` → `getFormatYear()` = `new Date().getFullYear()` (sin hardcode).
 - Se aplica en runtime/ISR a meta, H1, keywords, CTAs y blurb «Actualizado para…» (`withFormatYear` / `refreshUpdatedForYearHtml`).
-- Artículos `app/[slug]`: `revalidate = 86400` para no quedar pegados al año del último build.
+- Artículos `app/[slug]`: el HTML queda en caché hasta un refresco puntual. El 1 de enero: `node scripts/revalidate-pages.mjs --year`.
 - **Nunca** el año en el slug. Un artículo evergreen por formato.
 - Cifras normativas (UVT, SMMLV, etc.) **sí** requieren revisión humana al cambiar de año.
 - Checklist completo (código + pocket + Excel + posts): [`../checklist-cambio-de-ano.md`](../checklist-cambio-de-ano.md).
