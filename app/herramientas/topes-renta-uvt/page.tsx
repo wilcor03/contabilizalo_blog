@@ -31,7 +31,7 @@ const FAQ = [
   },
   {
     q: '¿El tope de 1.040 UVT ya sirve para declarar en 2027?',
-    a: 'No. En 2027 se declara el año gravable 2026, con 1.400 UVT en varios casos. El tope de 1.040 UVT es del año gravable 2027 y esa declaración se presenta en 2028. Esos valores se dejan en UVT mientras la UVT 2027 no sea oficial.',
+    a: 'No. En 2027 se declara el año gravable 2026, con 1.400 UVT en varios casos. El tope de 1.040 UVT es del año gravable 2027 y esa declaración se presenta en 2028. La UVT 2027 es $55.673.',
   },
   {
     q: '¿Declarar renta significa pagar impuesto?',
@@ -155,7 +155,7 @@ export default function TopesRentaUvtPage() {
           <p className="mb-4 rounded-xl border border-amber-200 bg-amber-50/90 p-4 text-sm leading-relaxed text-amber-950">
             Esta calculadora cubre los años gravables 2025 y 2026. El año gravable 2027, que se
             declara en 2028, baja el umbral de ingresos a 1.040 UVT y suma la renta líquida de
-            720 UVT. Esos topes se quedan en UVT hasta que exista la UVT 2027 oficial.{' '}
+            720 UVT. La UVT 2027 es $55.673. Esos topes se pueden leer en UVT.{' '}
             <a
               href="/quien-declara-renta-colombia#ano-gravable-2027"
               className="font-medium underline"
@@ -345,7 +345,7 @@ export default function TopesRentaUvtPage() {
           <p className="mt-6 text-xs leading-relaxed text-slate-500">
             Herramienta educativa. No es asesoría tributaria. Fuentes: Estatuto Tributario,
             artículos 591, 592 y 594-3; Ley 2646 de 2026, artículo 54; Constitución, artículo
-            338; UVT 2026 de {formatPesos(UVT_2026)}. La UVT 2027 sigue en proyecto.
+            338; UVT 2026 de {formatPesos(UVT_2026)}. UVT 2027 de $55.673.
           </p>
 
           {slotBottom ? (

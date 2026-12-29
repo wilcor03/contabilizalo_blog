@@ -4,18 +4,18 @@ import { getSiteUrl } from '@/lib/siteUrl';
 import { reformaGuideOgImages, reformaGuideTwitterImages } from '@/lib/reformaGuideImages';
 
 const PATH = '/tabla-retencion-laboral';
-const REVIEWED_AT = '2026-12-26';
-const PAGE_TITLE = 'Tabla de retención en la fuente 2027: salarios desde 65 UVT';
+const REVIEWED_AT = '2026-12-28';
+const PAGE_TITLE = 'Retención en la fuente a trabajadores 2027: tabla de salarios';
 const PAGE_DESCRIPTION =
-  'Tabla de retención en la fuente 2027 para salarios: 0% hasta 65 UVT y 9% entre 65 y 95 UVT. La descarga está en Excel, con los rangos en UVT.';
+  'Retención en la fuente a trabajadores en 2027: 0% hasta 65 UVT y 9% entre 65 y 95 UVT. No es la tabla de compras, servicios ni honorarios.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
-    'tabla de retención en la fuente 2027',
+    'retención en la fuente a trabajadores 2027',
     'retención en la fuente salarios 2027',
-    'tabla de retención en la fuente 2026',
+    'tabla retención trabajadores 2027',
     'retención salarios 65 uvt',
     'tabla retención 383 2027',
   ],
@@ -43,7 +43,7 @@ const FAQ = [
   },
   {
     q: '¿Cómo se calcula la retención en la fuente por salarios?',
-    a: 'Se parte del pago laboral del mes, se depura la base, se pasa a UVT y se aplica la fila de la tabla. En 2027 esa fila se lee desde 65 UVT. Esta guía no pasa la tabla nueva a pesos porque la UVT 2027 sigue en proyecto.',
+    a: 'Se parte del pago laboral del mes, se depura la base, se divide entre la UVT 2027 de $55.673 y se aplica la fila de la tabla. En 2027 esa fila se lee desde 65 UVT.',
   },
   {
     q: '¿Desde cuántas UVT se retiene salario en 2027?',
@@ -55,7 +55,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto es 65 UVT en pesos?',
-    a: 'Todavía no hay cifra oficial. La UVT 2027 sigue en proyecto. Esta tabla se publica en UVT y no se convierte con la cifra proyectada.',
+    a: '65 UVT por $55.673 son $3.618.745. Con la aproximación del artículo 868, el corte queda en $3.619.000. El cálculo del salario se hace en UVT: se depura el ingreso y se divide entre $55.673.',
   },
   {
     q: '¿La Fuerza Pública usa la misma tabla?',
@@ -63,35 +63,36 @@ const FAQ = [
   },
   {
     q: '¿Dónde descargo la tabla de retención en Excel?',
-    a: 'La tabla de retención 2027 se descarga en Excel. El archivo trae los rangos en UVT, porque la UVT 2027 todavía no es oficial.',
+    a: 'La tabla de retención 2027 se descarga en Excel. La versión recomendada trae los rangos en UVT y en pesos, con la UVT 2027 de $55.673.',
   },
 ];
 
 const ROWS = [
-  ['0', '65', '0%', '0'],
-  ['Más de 65', '95', '9%', '(Ingreso laboral gravable en UVT − 65) × 9%'],
-  ['Más de 95', '150', '19%', '(Ingreso − 95 UVT) × 19% + 3 UVT'],
-  ['Más de 150', '360', '28%', '(Ingreso − 150 UVT) × 28% + 13 UVT'],
-  ['Más de 360', '640', '33%', '(Ingreso − 360 UVT) × 33% + 72 UVT'],
-  ['Más de 640', '945', '35%', '(Ingreso − 640 UVT) × 35% + 164 UVT'],
-  ['Más de 945', '2.300', '37%', '(Ingreso − 945 UVT) × 37% + 271 UVT'],
-  ['Más de 2.300', 'En adelante', '39%', '(Ingreso − 2.300 UVT) × 39% + 772 UVT'],
+  ['0', '65', '$3.619.000', '0%', '0'],
+  ['Más de 65', '95', '$5.289.000', '9%', '(Ingreso laboral gravable en UVT − 65) × 9%'],
+  ['Más de 95', '150', '$8.351.000', '19%', '(Ingreso − 95 UVT) × 19% + 3 UVT'],
+  ['Más de 150', '360', '$20.042.000', '28%', '(Ingreso − 150 UVT) × 28% + 13 UVT'],
+  ['Más de 360', '640', '$35.631.000', '33%', '(Ingreso − 360 UVT) × 33% + 72 UVT'],
+  ['Más de 640', '945', '$52.611.000', '35%', '(Ingreso − 640 UVT) × 35% + 164 UVT'],
+  ['Más de 945', '2.300', '$128.048.000', '37%', '(Ingreso − 945 UVT) × 37% + 271 UVT'],
+  ['Más de 2.300', 'En adelante', 'En adelante', '39%', '(Ingreso − 2.300 UVT) × 39% + 772 UVT'],
 ] as const;
 
 export default function TablaRetencionLaboralPage() {
   return (
     <ConsultaGuideShell
       path={PATH}
-      crumb="Retención laboral"
-      eyebrow="Retención laboral · pagos de 2027"
+      crumb="Retención a trabajadores"
+      eyebrow="Retención a trabajadores · pagos de 2027"
       title={PAGE_TITLE}
       description={PAGE_DESCRIPTION}
       reviewedAt={REVIEWED_AT}
       lead={
         <p>
-          La tabla de retención en la fuente 2027 para salarios empieza en 65 UVT. Se lee
-          sobre el ingreso laboral gravable del mes, no sobre el salario bruto. Los pagos de
-          2026 siguen la tabla que empieza en 95 UVT.
+          Esta página es la retención en la fuente a trabajadores: salarios, pensiones y
+          rentas de trabajo del artículo 383. En 2027 empieza en 65 UVT sobre el ingreso
+          laboral gravable del mes, no sobre el salario bruto. No es la retención de compras,
+          servicios ni honorarios. Los pagos de 2026 siguen la tabla que empieza en 95 UVT.
         </p>
       }
       answer={
@@ -102,8 +103,8 @@ export default function TablaRetencionLaboralPage() {
             la tarifa es <strong>9%</strong>.
           </p>
           <p>
-            La tabla de 2027 empieza en 65 UVT. Esta página explica el cambio de la Ley 2646
-            y deja los rangos en UVT, porque la UVT 2027 todavía no es oficial. La descarga
+            La tabla de 2027 empieza en 65 UVT. Con la UVT 2027 de $55.673, ese corte queda
+            en $3.619.000 después de la aproximación del artículo 868. La descarga
             de esa tabla está en la{' '}
             <a
               href="/tabla-retencion-en-la-fuente-excel"
@@ -147,8 +148,8 @@ export default function TablaRetencionLaboralPage() {
               La retención es un anticipo del impuesto de renta. El artículo 338 de la
               Constitución deja el cambio del impuesto de periodo para el periodo que empieza
               después de la vigencia de la ley. Por eso la tabla nueva se lee sobre los pagos
-              de 2027. Los pagos de 2026 siguen la tabla que empieza en 95 UVT. La UVT de 2027
-              todavía no es oficial, así que esta guía no pasa los rangos a pesos.
+              de 2027. Los pagos de 2026 siguen la tabla que empieza en 95 UVT. La UVT 2027
+              es $55.673, según la Resolución DIAN 000045 de 2026.
             </p>
           </section>
 
@@ -156,7 +157,7 @@ export default function TablaRetencionLaboralPage() {
             <h2 className="section-title--ruled">Tabla del artículo 383 para 2027</h2>
             <p className="mt-3 text-base text-slate-600">
               Artículo 53 de la Ley 2646 de 2026. Rangos en UVT del ingreso laboral gravable
-              mensual.
+              mensual. Los pesos aproximan cada corte con la UVT 2027 de $55.673 y el artículo 868.
             </p>
             <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
               <table className="min-w-full text-left text-sm">
@@ -164,6 +165,7 @@ export default function TablaRetencionLaboralPage() {
                   <tr>
                     <th className="px-4 py-3">Desde</th>
                     <th className="px-4 py-3">Hasta</th>
+                    <th className="px-4 py-3">Hasta en pesos</th>
                     <th className="px-4 py-3">Tarifa</th>
                     <th className="px-4 py-3">Retención</th>
                   </tr>
@@ -173,8 +175,9 @@ export default function TablaRetencionLaboralPage() {
                     <tr key={row[0]} className="border-t border-slate-100">
                       <td className="px-4 py-2.5">{row[0]}</td>
                       <td className="px-4 py-2.5">{row[1]}</td>
-                      <td className="px-4 py-2.5 font-medium">{row[2]}</td>
-                      <td className="px-4 py-2.5">{row[3]}</td>
+                      <td className="px-4 py-2.5">{row[2]}</td>
+                      <td className="px-4 py-2.5 font-medium">{row[3]}</td>
+                      <td className="px-4 py-2.5">{row[4]}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -220,7 +223,7 @@ export default function TablaRetencionLaboralPage() {
               >
                 tabla de retención en Excel
               </a>
-              . Los rangos van en UVT hasta que la DIAN publique la UVT 2027.
+              . La versión con pesos usa la UVT 2027 de $55.673.
             </p>
           </section>
         </>
@@ -273,8 +276,7 @@ export default function TablaRetencionLaboralPage() {
       note={
         <p>
           Guía de consulta. Fuente: Ley 2646 de 2026, artículo 53, que modifica el artículo 383
-          del Estatuto Tributario. Cuando la DIAN publique la UVT 2027, esta tabla se podrá
-          pasar a pesos.
+          del Estatuto Tributario, y Resolución DIAN 000045 de 2026, UVT 2027 de $55.673.
         </p>
       }
     />

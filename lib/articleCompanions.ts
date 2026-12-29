@@ -40,7 +40,7 @@ const A = {
   },
   retencion: {
     href: '/retencion-en-la-fuente',
-    title: 'Retención en la fuente',
+    title: 'Retención en la fuente: quién retiene, tarifas y asientos',
   },
   queEsRetencion: {
     href: '/que-es-retencion-en-la-fuente',

@@ -22,10 +22,10 @@ export const WEB_UVT_CONFIG: UvtConfig = {
     },
     {
       key: '2027',
-      label: 'UVT 2027 (proy.)',
+      label: 'UVT 2027',
       value: UVT_2027_PROYECTADA,
-      status: 'proyectada',
-      note: 'Proyecto DIAN 25-nov-2026 — sin resolución definitiva al 26-dic-2026',
+      status: 'vigente',
+      note: 'Res. DIAN 000045 de 2026',
     },
   ],
 };

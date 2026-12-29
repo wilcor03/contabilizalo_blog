@@ -34,7 +34,7 @@ export interface ProvisionRate {
 }
 
 /** Revisión documental de estas cifras. */
-export const LABOR_REVIEWED_AT = '2026-12-24';
+export const LABOR_REVIEWED_AT = '2026-12-28';
 
 /** SMMLV y auxilio 2025 (referencia comparativa). */
 export const SMMLV_2025 = 1_423_500;
@@ -67,17 +67,15 @@ export const SMMLV_2027_SOURCE =
 export const UVT_2026 = 52_374;
 
 /**
- * UVT 2027 — proyecto DIAN 25-nov-2026 ($55.673, IPC clase media +6,30%).
- * Consulta pública cerró 4-dic-2026. Al 16-dic-2026 NO hay resolución definitiva
- * en Diario Oficial (DIAN aún debe expedirla antes del 1-ene-2027).
- *
- * Flip: `UVT_2027_STATUS` → `'vigente'` + `UVT_2027_RESOLUTION` con el número.
+ * UVT 2027 — Resolución DIAN 000045 del 23 de diciembre de 2026, $55.673.
+ * Diario Oficial 53.733 del 24 de diciembre de 2026. Rige para el año 2027.
+ * Los pagos y la declaración del año gravable 2026 siguen con la UVT 2026.
  */
 export const UVT_2027_PROYECTADA = 55_673;
-export const UVT_2027_STATUS: IndicatorStatus = 'proyectado';
-export const UVT_2027_RESOLUTION: string | null = null;
+export const UVT_2027_STATUS: IndicatorStatus = 'vigente';
+export const UVT_2027_RESOLUTION: string | null = 'Resolución DIAN 000045 de 2026';
 export const UVT_2027_SOURCE =
-  'Proyecto resolución DIAN 25-nov-2026 — no definitiva al 2026-12-16';
+  'Resolución DIAN 000045 del 23 de diciembre de 2026, Diario Oficial 53.733 del 24 de diciembre de 2026';
 
 /** Landings que reaccionan al flip de decreto SMMLV/auxilio 2027. */
 export const LANDINGS_FLIP_ON_SMMLV_DECREE = [
@@ -253,7 +251,7 @@ export function moneyIndicators(): MoneyIndicator[] {
       amount: UVT_2027_PROYECTADA,
       unit: 'UVT',
       status: UVT_2027_STATUS,
-      note: 'Proyecto DIAN 25-nov-2026; comentarios cerraron 4-dic. Sin resolución definitiva al 16-dic-2026. No uses en declaraciones.',
+      note: 'Año gravable 2027. La declaración que se presenta en 2027 usa la UVT 2026.',
       source: UVT_2027_SOURCE,
     },
   ];

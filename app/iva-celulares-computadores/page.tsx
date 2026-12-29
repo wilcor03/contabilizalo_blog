@@ -61,7 +61,7 @@ const FAQ = [
   },
   {
     q: '¿El tope de 2027 ya está en pesos?',
-    a: 'No hace falta pasarlo a pesos para entender el cambio. Desde 2027 esos equipos pagan 19% aunque estén por debajo del tope viejo. La UVT 2027 todavía no es oficial.',
+    a: 'No hace falta pasarlo a pesos para entender el cambio. Desde 2027 esos equipos pagan 19% aunque estén por debajo del tope viejo. La UVT 2027 es $55.673.',
   },
 ];
 
@@ -220,7 +220,7 @@ export default function IvaCelularesComputadoresPage() {
       note={
         <p>
           Guía de consulta. Fuente: Ley 2646 de 2026, artículos 37 y 166, y artículo 424 del
-          Estatuto Tributario, numerales 5 y 6. La UVT 2027 todavía no es oficial. No es
+          Estatuto Tributario, numerales 5 y 6. La UVT 2027 es $55.673. No es
           asesoría.
         </p>
       }

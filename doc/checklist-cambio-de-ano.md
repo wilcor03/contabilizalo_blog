@@ -4,8 +4,8 @@ Bitácora operativa para actualizar Contabilizalo.com **apenas** la DIAN / Gobie
 
 **Principio:** el año SEO de descargas (`getFormatYear()`) cambia solo con la fecha del servidor. El HTML queda en caché: el 1 de enero, `node scripts/revalidate-pages.mjs --year`. Las **cifras** (UVT, SMMLV, calendario, topes) **no** cambian solas: hay que tocar código y, a veces, Excel + artículos.
 
-**Última revisión de esta checklist:** 2026-12-16.  
-**Estado ciclo 2027:** SMMLV anunciado (sin decreto) · UVT proyecto (sin resolución). Ver [`doc/ops/pendiente-decreto-uvt-smmlv-2027.md`](ops/pendiente-decreto-uvt-smmlv-2027.md).
+**Última revisión de esta checklist:** 2026-12-28.  
+**Estado ciclo 2027:** SMMLV y auxilio con decreto. UVT 2027 vigente, $55.673, Resolución DIAN 000045 de 2026. Ver [`doc/ops/pendiente-decreto-uvt-smmlv-2027.md`](ops/pendiente-decreto-uvt-smmlv-2027.md).
 
 ---
 

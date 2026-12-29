@@ -232,7 +232,7 @@ export default function QuienDeclaraRentaPage() {
               el 24 de diciembre de 2026. Por eso el numeral nuevo es del año gravable 2027,
               que se declara en 2028. La declaración que se presenta en 2027 es del año
               gravable 2026 y sigue los topes de hoy, con 1.400 UVT en varios casos. Los
-              topes nuevos se dejan en UVT mientras la UVT 2027 no sea oficial.
+              topes nuevos se pueden leer en UVT. La UVT 2027 es $55.673.
             </p>
           </section>
 
@@ -269,7 +269,7 @@ export default function QuienDeclaraRentaPage() {
               >
                 nuevos obligados a declarar renta
               </a>
-              . La UVT 2027 todavía no es oficial. No cambia los topes de la declaración de 2027,
+              . La UVT 2027 es $55.673. No cambia los topes de la declaración de 2027,
               porque esa declaración es del año gravable 2026. Ver{' '}
               <a href="/valor-uvt-colombia" className="font-medium text-brand-700 hover:underline">
                 valor UVT
@@ -290,7 +290,7 @@ export default function QuienDeclaraRentaPage() {
               La pregunta «quién declara renta en 2027» se responde con el año gravable 2026
               y los topes de arriba. El artículo 54 de la Ley 2646 cambia el numeral 1 del
               artículo 592 para los ingresos de 2027. Esa declaración se presentará en 2028.
-              Los topes nuevos se dejan en UVT: la UVT 2027 todavía no es oficial.
+              Los topes nuevos se pueden leer en UVT. La UVT 2027 es $55.673.
             </p>
             <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200">
               <table className="min-w-full text-left text-sm">
@@ -473,8 +473,8 @@ export default function QuienDeclaraRentaPage() {
             </h3>
             <p className="mt-2 text-base text-slate-600">
               No. Ese tope es del año gravable 2027. La declaración de 2027 es del año gravable
-              2026 y sigue con 1.400 UVT en varios casos. Todavía no hay cifra oficial en pesos:
-              la UVT 2027 sigue en proyecto.
+              2026 y sigue con 1.400 UVT en varios casos. La UVT 2027 es $55.673 y aplica a los
+              topes del año gravable 2027.
             </p>
             <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
               ¿Si mis ingresos de 2027 quedan bajo 1.040 UVT ya no declaro?

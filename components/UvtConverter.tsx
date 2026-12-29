@@ -175,8 +175,7 @@ export default function UvtConverter() {
         </ul>
         {year === '2027' ? (
           <p className="mt-3 text-xs text-slate-500">
-            La UVT 2027 de este botón es el proyecto de la DIAN. Los topes nuevos de la
-            declaración se quedan en UVT hasta que exista la resolución.
+            La UVT 2027 es $55.673. La declaración que se presenta en 2027 usa la UVT 2026.
           </p>
         ) : null}
         <p className="mt-3 text-xs text-slate-500">

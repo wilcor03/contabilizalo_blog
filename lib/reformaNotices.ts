@@ -6,7 +6,7 @@
 const MARKER = 'reforma-2026-aviso';
 
 const RETENCION_2027_NOTICE =
-  '<p><strong>Pagos de 2027:</strong> la tabla laboral empieza a retener por encima de 65 UVT al mes, con 9% entre 65 y 95 UVT. La descarga está en <a href="/tabla-retencion-en-la-fuente-excel">tabla de retención en Excel</a>. Guía: <a href="/tabla-retencion-laboral">tabla de retención 2027</a>.</p>';
+  '<p><strong>Pagos de 2027:</strong> la tabla laboral empieza a retener por encima de 65 UVT al mes, con 9% entre 65 y 95 UVT. La descarga está en <a href="/tabla-retencion-en-la-fuente-excel">tabla de retención en Excel</a>. Guía: <a href="/tabla-retencion-laboral">retención en la fuente a trabajadores 2027</a>.</p>';
 
 const NOTICES: Record<string, string> = {
   'quienes-deben-pagar-los-aportes-parafiscales':
@@ -35,7 +35,7 @@ const SEO: Record<string, ReformaSeo> = {
     title: 'Tabla de retención en la fuente 2027 en Excel (descarga actualizada)',
     seoTitle: 'Descargar tabla retención en la fuente Excel 2027 actualizada',
     seoDescription:
-      'Descarga la tabla de retención en la fuente 2027 en Excel: salarios desde 65 UVT, bases del Decreto 572 y tarifas. Rangos en UVT.',
+      'Descarga la tabla de retención en la fuente 2027 en Excel. UVT $55.673, bases en pesos y salarios desde 65 UVT.',
     seoKeywords: [
       'tabla retencion en la fuente 2027',
       'descargar tabla retencion excel 2027',
@@ -56,60 +56,57 @@ const SEO: Record<string, ReformaSeo> = {
   },
 };
 
-export const RETENCION_EXCEL_2027_BODY = `<p><strong>Respuesta rápida:</strong> la tabla de retención en la fuente 2027 se descarga en Excel. Para los pagos desde el 1 de enero de 2027, la retención de salarios empieza cuando el ingreso laboral gravable pasa de 65 UVT al mes. Entre más de 65 y 95 UVT la tarifa es 9%. Las bases de compras y servicios siguen en UVT. La UVT 2027 todavía no es oficial, así que esta tabla no se pasa a pesos.</p>
-<p>Pulsa <strong>Descargar</strong> en esta página. El archivo también está en <a href="/descargas">/descargas</a>. La explicación del cambio laboral está en <a href="/tabla-retencion-laboral">tabla de retención 2027</a>.</p>
+export const RETENCION_EXCEL_2027_BODY = `<p><strong>Respuesta rápida:</strong> la tabla de retención en la fuente 2027 se descarga en Excel. La UVT 2027 es $55.673. Con esa UVT, la base de compras es $557.000 y la de servicios es $111.000. La retención de salarios empieza cuando el ingreso laboral gravable pasa de 65 UVT, unos $3.619.000.</p>
+<p>Pulsa <strong>Descargar</strong> en esta página. El archivo también está en <a href="/descargas">/descargas</a>. La explicación de la retención a trabajadores está en <a href="/tabla-retencion-laboral">retención en la fuente a trabajadores 2027</a>.</p>
 <h2>Descargar tabla de retención en la fuente 2027</h2>
-<p>La versión recomendada es la 3.0. Trae los conceptos más usados, la tabla del artículo 383 para pagos de 2027 y la tabla de la Fuerza Pública. El nombre al guardar es <code>ConTabilizalo_TABLA_RETENCION_FUENTE_FECHA.xlsx</code>.</p>
+<p>La versión recomendada es la 3.1. Trae los conceptos más usados, la tabla del artículo 383 para pagos de 2027 y la tabla de la Fuerza Pública, en UVT y en pesos. El nombre al guardar es <code>ConTabilizalo_TABLA_RETENCION_FUENTE_FECHA.xlsx</code>.</p>
 <p>Los pagos hasta el 31 de diciembre de 2026 se cierran con la UVT de 2026, $52.374, y con la tabla laboral que empieza en 95 UVT. Ese archivo queda en la versión 2.0 del mismo botón.</p>
-<h2>Qué cambia en 2027</h2>
-<p>La Ley 2646 de 2026, artículo 53, reemplaza el artículo 383 del Estatuto Tributario. La tabla nueva se lee sobre los pagos de 2027. Hasta 65 UVT la tarifa es 0%. El cambio frente a la tabla anterior está entre 65 y 95 UVT: en 2026 ese tramo no retenía; en 2027 retiene 9%.</p>
-<p>Las bases mínimas de compras y servicios no las cambió esa ley. Siguen las del Decreto 572 de 2025: compras 10 UVT y servicios 2 UVT. El peso de esas bases cambia cuando cambie la UVT.</p>
-<h2>Tabla del artículo 383 para pagos de 2027</h2>
-<p>No compares el salario bruto con estos rangos. Primero se depura el ingreso laboral gravable del mes. La fórmula deja el resultado en UVT.</p>
-<table>
-<thead><tr><th>Desde</th><th>Hasta</th><th>Tarifa</th><th>Retención</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>65 UVT</td><td>0%</td><td>0</td></tr>
-<tr><td>Más de 65</td><td>95 UVT</td><td>9%</td><td>(Ingreso en UVT − 65) × 9%</td></tr>
-<tr><td>Más de 95</td><td>150 UVT</td><td>19%</td><td>(Ingreso − 95 UVT) × 19% + 3 UVT</td></tr>
-<tr><td>Más de 150</td><td>360 UVT</td><td>28%</td><td>(Ingreso − 150 UVT) × 28% + 13 UVT</td></tr>
-<tr><td>Más de 360</td><td>640 UVT</td><td>33%</td><td>(Ingreso − 360 UVT) × 33% + 72 UVT</td></tr>
-<tr><td>Más de 640</td><td>945 UVT</td><td>35%</td><td>(Ingreso − 640 UVT) × 35% + 164 UVT</td></tr>
-<tr><td>Más de 945</td><td>2.300 UVT</td><td>37%</td><td>(Ingreso − 945 UVT) × 37% + 271 UVT</td></tr>
-<tr><td>Más de 2.300</td><td>En adelante</td><td>39%</td><td>(Ingreso − 2.300 UVT) × 39% + 772 UVT</td></tr>
-</tbody>
-</table>
-<p>El parágrafo 4 deja a las Fuerzas Militares y a la Policía Nacional con la tabla que empieza a retener por encima de 95 UVT. Esa tabla está en la hoja Fuerza_Publica.</p>
+<p>La UVT 2027 quedó en $55.673 por la Resolución DIAN 000045 del 23 de diciembre de 2026, publicada en el Diario Oficial 53.733. En 2027, la retención de salarios empieza cuando el ingreso laboral gravable pasa de 65 UVT al mes. Entre más de 65 y 95 UVT la tarifa es 9%. Las bases de compras y servicios siguen las del Decreto 572 de 2025: compras 10 UVT y servicios 2 UVT.</p>
 <h2>Bases y tarifas de otros conceptos</h2>
-<p>Estas bases se leen en UVT. Cuando la DIAN publique la UVT 2027, se multiplican por ese valor. El convertidor está en <a href="/herramientas/convertidor-uvt">convertidor de UVT</a>.</p>
+<p>Las bases de la norma están en UVT. Para pasarlas a pesos se multiplica por $55.673 y se aproxima como dice el artículo 868 del Estatuto Tributario: por encima de $10.000, al múltiplo de mil más cercano. El convertidor está en <a href="/herramientas/convertidor-uvt">convertidor de UVT</a>.</p>
 <table>
-<thead><tr><th>Concepto</th><th>Base</th><th>Tarifa</th></tr></thead>
+<thead><tr><th>Concepto</th><th>Base</th><th>Base en pesos</th><th>Tarifa</th></tr></thead>
 <tbody>
-<tr><td>Compras generales, declarante de renta</td><td>10 UVT</td><td>2,5%</td></tr>
-<tr><td>Compras generales, no declarante</td><td>10 UVT</td><td>3,5%</td></tr>
-<tr><td>Servicios generales, declarante</td><td>2 UVT</td><td>4%</td></tr>
-<tr><td>Servicios generales, no declarante</td><td>2 UVT</td><td>6%</td></tr>
-<tr><td>Honorarios o comisiones, persona jurídica</td><td>Sin base mínima</td><td>11%</td></tr>
-<tr><td>Honorarios o comisiones, persona natural, pagos del año hasta 3.300 UVT</td><td>Sin base mínima</td><td>10%</td></tr>
-<tr><td>Honorarios o comisiones, persona natural, pagos del año por encima de 3.300 UVT</td><td>Sin base mínima</td><td>11%</td></tr>
-<tr><td>Arrendamiento de inmuebles</td><td>10 UVT</td><td>3,5%</td></tr>
-<tr><td>Arrendamiento de muebles</td><td>Sin base mínima</td><td>4%</td></tr>
+<tr><td>Compras generales, declarante de renta</td><td>10 UVT</td><td>$557.000</td><td>2,5%</td></tr>
+<tr><td>Compras generales, no declarante</td><td>10 UVT</td><td>$557.000</td><td>3,5%</td></tr>
+<tr><td>Servicios generales, declarante</td><td>2 UVT</td><td>$111.000</td><td>4%</td></tr>
+<tr><td>Servicios generales, no declarante</td><td>2 UVT</td><td>$111.000</td><td>6%</td></tr>
+<tr><td>Honorarios o comisiones, persona jurídica</td><td>Sin base mínima</td><td>—</td><td>11%</td></tr>
+<tr><td>Honorarios o comisiones, persona natural, pagos del año hasta 3.300 UVT</td><td>Sin base mínima</td><td>—</td><td>10%</td></tr>
+<tr><td>Honorarios o comisiones, persona natural, pagos del año por encima de 3.300 UVT</td><td>Sin base mínima</td><td>—</td><td>11%</td></tr>
+<tr><td>Arrendamiento de inmuebles</td><td>10 UVT</td><td>$557.000</td><td>3,5%</td></tr>
+<tr><td>Arrendamiento de muebles</td><td>Sin base mínima</td><td>—</td><td>4%</td></tr>
 </tbody>
 </table>
-<p>La hoja Conceptos_2027 trae también transporte, productos agrícolas, café y hospedaje. La retención se calcula sobre el pago antes de IVA, cuando el IVA está discriminado.</p>
+<p>La hoja Conceptos_2027 trae también transporte, productos agrícolas, café y hospedaje. Transporte de carga y hospedaje usan base de 2 UVT, $111.000. Transporte de pasajeros usa 10 UVT, $557.000. Productos agrícolas y café usan 70 UVT, $3.897.000. El salto de honorarios de persona natural, de 10% a 11%, queda en 3.300 UVT al año, $183.721.000. La retención se calcula sobre el pago antes de IVA, cuando el IVA está discriminado.</p>
+<h2>Tabla del artículo 383 para pagos de 2027</h2>
+<table>
+<thead><tr><th>Desde</th><th>Hasta</th><th>Desde en pesos</th><th>Hasta en pesos</th><th>Tarifa</th><th>Retención</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>65 UVT</td><td>$0</td><td>$3.619.000</td><td>0%</td><td>0</td></tr>
+<tr><td>Más de 65</td><td>95 UVT</td><td>$3.619.000</td><td>$5.289.000</td><td>9%</td><td>(Ingreso en UVT − 65) × 9%</td></tr>
+<tr><td>Más de 95</td><td>150 UVT</td><td>$5.289.000</td><td>$8.351.000</td><td>19%</td><td>(Ingreso − 95 UVT) × 19% + 3 UVT</td></tr>
+<tr><td>Más de 150</td><td>360 UVT</td><td>$8.351.000</td><td>$20.042.000</td><td>28%</td><td>(Ingreso − 150 UVT) × 28% + 13 UVT</td></tr>
+<tr><td>Más de 360</td><td>640 UVT</td><td>$20.042.000</td><td>$35.631.000</td><td>33%</td><td>(Ingreso − 360 UVT) × 33% + 72 UVT</td></tr>
+<tr><td>Más de 640</td><td>945 UVT</td><td>$35.631.000</td><td>$52.611.000</td><td>35%</td><td>(Ingreso − 640 UVT) × 35% + 164 UVT</td></tr>
+<tr><td>Más de 945</td><td>2.300 UVT</td><td>$52.611.000</td><td>$128.048.000</td><td>37%</td><td>(Ingreso − 945 UVT) × 37% + 271 UVT</td></tr>
+<tr><td>Más de 2.300</td><td>En adelante</td><td>$128.048.000</td><td>En adelante</td><td>39%</td><td>(Ingreso − 2.300 UVT) × 39% + 772 UVT</td></tr>
+</tbody>
+</table>
+<p>No compares el salario bruto con estos rangos. Primero se depura el ingreso laboral gravable del mes y se divide entre $55.673. La fórmula deja el resultado en UVT. Los pesos de la tabla aproximan cada corte en UVT con el artículo 868. El parágrafo 4 deja a las Fuerzas Militares y a la Policía Nacional con la tabla que empieza a retener por encima de 95 UVT. Esa tabla está en la hoja Fuerza_Publica.</p>
 <h2>Cómo usar el Excel</h2>
 <ol>
-<li>Abre la hoja Instrucciones.</li>
+<li>Abre la hoja Instrucciones. La UVT 2027 está en $55.673.</li>
 <li>Para un salario de 2027, usa Art383_Salarios_2027.</li>
 <li>Si el pago es de la Fuerza Pública, usa Fuerza_Publica.</li>
 <li>Para compras, servicios, honorarios o arriendos, usa Conceptos_2027.</li>
-<li>Pasa la base a UVT solo cuando tengas la UVT oficial del año del pago.</li>
+<li>Compara el pago con la base en pesos de esa hoja. Si el pago no llega a la base, no hay retención por ese concepto.</li>
 </ol>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Dónde descargo la tabla de retención en la fuente 2027 en Excel?</h3>
-<p>En este artículo, con el botón Descargar, o en <a href="/descargas">/descargas</a>. La versión recomendada es la 3.0.</p>
-<h3>¿Por qué la tabla 2027 no está en pesos?</h3>
-<p>Porque la UVT 2027 todavía no tiene resolución oficial. Los rangos y las bases ya se pueden leer en UVT. El peso se calcula cuando la DIAN publique ese valor.</p>
+<p>En este artículo, con el botón Descargar, o en <a href="/descargas">/descargas</a>. La versión recomendada es la 3.1.</p>
+<h3>¿Cuánto vale la UVT 2027 para esta tabla?</h3>
+<p>$55.673, según la Resolución DIAN 000045 de 2026. Las bases en pesos ya incluyen la aproximación del artículo 868.</p>
 <h3>¿Qué hago con un pago de diciembre de 2026?</h3>
 <p>Ese pago usa la UVT de 2026 y la tabla laboral que empieza en 95 UVT. El archivo de ese cierre es la versión 2.0.</p>
 <h3>¿El Excel reemplaza el software del agente retenedor?</h3>
@@ -118,6 +115,8 @@ export const RETENCION_EXCEL_2027_BODY = `<p><strong>Respuesta rápida:</strong>
 <ul>
 <li>Ley 2646 de 2026, artículo 53, que modifica el artículo 383 del Estatuto Tributario.</li>
 <li>Decreto 572 de 2025, bases de compras y servicios.</li>
+<li>Resolución DIAN 000045 de 2026, UVT 2027 de $55.673. Diario Oficial 53.733 del 24 de diciembre de 2026.</li>
+<li>Estatuto Tributario, artículo 868, aproximación de las cifras en UVT al pasarlas a pesos.</li>
 <li>Resolución DIAN 000238 de 2025, UVT 2026 de $52.374, para el cierre de pagos de 2026.</li>
 </ul>
 <p><strong>Aviso:</strong> contenido informativo. Confirma la norma antes de practicar retenciones.</p>`;

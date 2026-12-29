@@ -51,7 +51,7 @@ const FAQ = [
   },
   {
     q: '¿La sobretasa ya está en pesos?',
-    a: 'El umbral está en UVT. Esta guía no lo pasa a pesos con la UVT 2027 proyectada.',
+    a: 'El umbral está en UVT. Con la UVT 2027 de $55.673 se puede pasar a pesos.',
   },
 ];
 
@@ -222,8 +222,8 @@ export default function SobretasaRentaEmpresasPage() {
       faq={FAQ}
       note={
         <p>
-          Guía de consulta. Fuente: Ley 2646 de 2026, artículos 69 y 70. La UVT 2027 todavía
-          no es oficial. No es asesoría.
+          Guía de consulta. Fuente: Ley 2646 de 2026, artículos 69 y 70. La UVT 2027 es $55.673.
+          No es asesoría.
         </p>
       }
     />

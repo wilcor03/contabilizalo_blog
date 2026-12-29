@@ -221,8 +221,8 @@ export default function NormalizacionTributaria2027Page() {
       faq={FAQ}
       note={
         <p>
-          Guía de consulta. Fuente: Ley 2646 de 2026, artículos 91 y 92. La UVT 2027 todavía
-          no es oficial. No es asesoría.
+          Guía de consulta. Fuente: Ley 2646 de 2026, artículos 91 y 92. La UVT 2027 es $55.673.
+          No es asesoría.
         </p>
       }
     />

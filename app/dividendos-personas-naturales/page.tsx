@@ -220,7 +220,7 @@ export default function DividendosPersonasNaturalesPage() {
       note={
         <p>
           Guía de consulta. Fuente: Ley 2646 de 2026, artículos 49 y 166. La regla de 2026
-          sigue en el artículo 242 anterior. La UVT 2027 todavía no es oficial. No es
+          sigue en el artículo 242 anterior. La UVT 2027 es $55.673. No es
           asesoría.
         </p>
       }

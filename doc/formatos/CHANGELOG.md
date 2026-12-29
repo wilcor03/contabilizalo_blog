@@ -2,6 +2,15 @@
 
 Registro cronológico. Entradas más recientes arriba.
 
+## 2026-12-28
+
+### Tabla de retención — pesos con UVT 2027
+
+- UVT 2027: $55.673, Resolución DIAN 000045 de 2026, Diario Oficial 53.733.
+- Versión recomendada: v3.1 `ConTabilizalo_TABLA_RETENCION_FUENTE_V3_1.xlsx`, con bases en pesos aproximadas al artículo 868.
+- La v3.0 en UVT queda en el modal. La v2.0 sigue para pagos de 2026.
+- Artículo `/tabla-retencion-en-la-fuente-excel` y guía `/tabla-retencion-laboral` muestran las bases y los cortes en pesos.
+
 ## 2026-12-26
 
 ### Tabla de retención — descarga 2027

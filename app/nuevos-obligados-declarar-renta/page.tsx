@@ -53,7 +53,7 @@ const FAQ = [
   },
   {
     q: '¿El tope de 1.040 UVT ya aplica en 2027?',
-    a: 'No para la declaración que se presenta en 2027. Ese tope es del año gravable 2027. Esos valores se dejan en UVT mientras la UVT 2027 no sea oficial.',
+    a: 'No para la declaración que se presenta en 2027. Ese tope es del año gravable 2027. La UVT 2027 es $55.673.',
   },
   {
     q: '¿Qué se necesita para declarar renta por primera vez?',
@@ -226,8 +226,7 @@ export default function NuevosObligadosDeclararRentaPage() {
               Tarjeta, compras y consignaciones siguen en el artículo 594-3.
             </p>
             <p className="mt-3 text-base text-slate-600">
-              Esos topes se quedan en UVT. La UVT 2027 todavía no es oficial, así que esta
-              guía no los pasa a pesos. La comparación con la regla de 2026 está en{' '}
+              Esos topes se pueden leer en UVT. La UVT 2027 es $55.673. La comparación con la regla de 2026 está en{' '}
               <a
                 href="/quien-declara-renta-colombia#ano-gravable-2027"
                 className="font-medium text-brand-700 hover:underline"
@@ -295,8 +294,8 @@ export default function NuevosObligadosDeclararRentaPage() {
       note={
         <p>
           Guía de consulta. Fuentes: Estatuto Tributario, artículos 591, 592 y 594-3; Ley
-          2646 de 2026, artículo 54; Constitución, artículo 338. La UVT 2027 todavía no es
-          oficial. No es asesoría.
+          2646 de 2026, artículo 54; Constitución, artículo 338. La UVT 2027 es $55.673. No es
+          asesoría.
         </p>
       }
     />

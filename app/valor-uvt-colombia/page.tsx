@@ -101,7 +101,9 @@ export default function ValorUvtColombiaPage() {
           name: '¿Cuánto será la UVT en 2027?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: `Al ${REVIEWED_AT} sigue siendo proyecto: la DIAN (25 de noviembre de 2026) propone ${formatPesos(UVT_2027_PROYECTADA)} (+6,30% IPC clase media). La consulta pública cerró el 4 de diciembre de 2026; aún no hay resolución definitiva en Diario Oficial.`,
+            text: isUvt2027Vigente()
+              ? `La UVT 2027 es ${formatPesos(UVT_2027_PROYECTADA)}, según la ${UVT_2027_RESOLUTION}. Aplica al año 2027. La declaración que se presenta en 2027 corresponde al año gravable 2026 y usa la UVT 2026.`
+              : `Al ${REVIEWED_AT} sigue siendo proyecto: la DIAN (25 de noviembre de 2026) propone ${formatPesos(UVT_2027_PROYECTADA)} (+6,30% IPC clase media). La consulta pública cerró el 4 de diciembre de 2026; aún no hay resolución definitiva en Diario Oficial.`,
           },
         },
         {
@@ -429,9 +431,8 @@ export default function ValorUvtColombiaPage() {
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               La DIAN publica el valor por resolución, normalmente antes del 1 de enero del año
-              aplicable. En 2026 rige la Res. <strong>000238 de 2025</strong>. Para 2027, al{' '}
-              {REVIEWED_AT}, solo hay <strong>proyecto</strong> con {formatPesos(UVT_2027_PROYECTADA)}
-              ; cuando salga la resolución definitiva actualizaremos esta página y el convertidor.
+              aplicable. En 2026 rige la Res. <strong>000238 de 2025</strong>. La UVT 2027 es{' '}
+              {formatPesos(UVT_2027_PROYECTADA)}, según la Resolución DIAN 000045 de 2026.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Introducción más larga (concepto y video):{' '}
@@ -463,10 +464,10 @@ export default function ValorUvtColombiaPage() {
               ¿Ya hay UVT 2027 oficial?
             </h3>
             <p className="mt-2 text-base text-slate-600">
-              No (revisión {REVIEWED_AT}). El proyecto propone{' '}
-              <strong>{formatPesos(UVT_2027_PROYECTADA)}</strong>; la consulta cerró el 4-dic-2026 y
-              la DIAN aún debe expedir la resolución (plazo legal: antes del 1-ene-2027). No
-              parametrices declaraciones ni sanciones 2027 con esa cifra hasta el Diario Oficial.
+              Sí. La UVT 2027 es <strong>{formatPesos(UVT_2027_PROYECTADA)}</strong>, según la
+              Resolución DIAN 000045 de 2026, publicada en el Diario Oficial 53.733. La declaración
+              del año gravable 2026, que se presenta en 2027, sigue con la UVT 2026 de{' '}
+              {formatPesos(UVT_2026)}.
             </p>
             <h3 className="mt-5 font-display text-base font-semibold text-slate-900">
               ¿Cuánto es la sanción mínima en pesos (2026)?

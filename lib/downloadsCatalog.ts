@@ -78,23 +78,33 @@ export const DOWNLOADS_CATALOG: readonly DownloadCatalogEntry[] = [
     postSlug: 'tabla-retencion-en-la-fuente-excel',
     legacyPostSlugs: ['rete-fuente-a-trabajadores-procedimiento-1'],
     articleTitle: 'Tabla de retención en la fuente 2027 en Excel (descarga actualizada)',
-    fileUrl: '/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V3.xlsx',
+    fileUrl: '/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V3_1.xlsx',
     label: 'Tabla de retención en la fuente Excel',
     linkTitle: 'Descargar tabla retención en la fuente Excel 2027 actualizada',
     search:
-      'tabla retencion en la fuente 2027 retefuente uvt descargar excel actualizada salarios 383 decreto 572',
+      'tabla retencion en la fuente 2027 retefuente uvt descargar excel actualizada salarios 383 decreto 572 pesos',
     versions: [
+      {
+        id: 'tabla-retencion-fuente-v31',
+        version: '3.1',
+        label: 'Tabla retención 2027 en UVT y pesos',
+        description:
+          'Pagos de 2027: UVT $55.673, bases del Decreto 572 en pesos, artículo 383 desde 65 UVT y tabla de la Fuerza Pública.',
+        fileUrl: '/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V3_1.xlsx',
+        fileType: 'excel',
+        recommended: true,
+        badge: 'Recomendada',
+        linkTitle: 'Descargar tabla retención en la fuente Excel 2027 actualizada',
+      },
       {
         id: 'tabla-retencion-fuente-v3',
         version: '3.0',
         label: 'Tabla retención 2027 en UVT',
         description:
-          'Pagos de 2027: conceptos del Decreto 572, artículo 383 desde 65 UVT y tabla de la Fuerza Pública. Sin pesos mientras la UVT 2027 no sea oficial.',
+          'Pagos de 2027 en UVT: conceptos del Decreto 572, artículo 383 desde 65 UVT y tabla de la Fuerza Pública.',
         fileUrl: '/downloads/ConTabilizalo_TABLA_RETENCION_FUENTE_V3.xlsx',
         fileType: 'excel',
-        recommended: true,
-        badge: 'Recomendada',
-        linkTitle: 'Descargar tabla retención en la fuente Excel 2027 actualizada',
+        linkTitle: 'Descargar tabla retención 2027 en UVT, versión anterior',
       },
       {
         id: 'tabla-retencion-fuente-v2',

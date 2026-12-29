@@ -7,43 +7,43 @@ import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import { formatPesos } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-const PAGE_TITLE = 'Contabilización de la retención en la fuente con IVA';
+const PAGE_TITLE = 'Cuánto se retiene y cómo se contabiliza';
 const PAGE_DESCRIPTION =
-  'Contabiliza una compra o una venta con IVA y retención en la fuente. El ejemplo muestra débitos, créditos y el neto a pagar. Incluye reteIVA.';
+  'Calcula cuánto se retiene en una compra o un servicio y arma el asiento. La tarifa depende de quién paga y de quién cobra.';
 
-const BASE = 1_000_000;
-const IVA = 190_000;
-const RETE = 25_000;
+const BASE = 1_200_000;
+const IVA = 228_000;
+const RETE = 30_000;
 const NETO = BASE + IVA - RETE;
 
 const FAQ = [
   {
+    q: '¿Cómo sé cuánto me retienen?',
+    a: 'Indica el concepto y la calidad de quien paga y de quien cobra. La herramienta aplica la tarifa y dice si la retención procede.',
+  },
+  {
+    q: '¿Una sociedad le retiene a otra sociedad?',
+    a: `Sí, si quien paga es agente de retención y la base llega al mínimo. En una compra de ${formatPesos(BASE)} entre declarantes, la retención es el 2,5%: ${formatPesos(RETE)}. Dos responsables de IVA no se practican reteIVA entre sí.`,
+  },
+  {
+    q: '¿A un no declarante se le retiene distinto?',
+    a: 'En compras generales, la persona natural no declarante soporta 3,5%. En servicios generales, soporta 6%, mientras no supere 3.300 UVT en el año con el mismo agente.',
+  },
+  {
     q: '¿Cómo se contabiliza la retención en la fuente en una compra?',
-    a: `El comprador que practica la retención debita la base y el IVA descontable. Acredita la retención en la cuenta 2365 y el neto al proveedor. En el ejemplo de ${formatPesos(BASE)} más IVA del 19% y retefuente del 2,5%, la retención es ${formatPesos(RETE)} y el neto a pagar es ${formatPesos(NETO)}.`,
+    a: `El comprador debita el inventario o el gasto y, si es responsable de IVA, el IVA descontable en la cuenta 2408. Acredita la retención en el auxiliar de la 2365 y el neto al proveedor. En el ejemplo, la retención es ${formatPesos(RETE)} y el neto es ${formatPesos(NETO)}.`,
   },
   {
     q: '¿Cómo se contabiliza la retención en la fuente en una venta?',
-    a: `El vendedor acredita el ingreso y el IVA generado. Debita el neto que le van a pagar y la retención que le practicaron, en la cuenta 135515. Esa retención queda a su favor para cruzarla en la declaración de renta.`,
+    a: 'El vendedor acredita el ingreso y el IVA generado en la 2408. Debita el neto y la retención sufrida en la cuenta 135515.',
   },
   {
     q: '¿La retención en la fuente se calcula sobre el IVA?',
-    a: 'La retención de renta se calcula sobre la base, sin el IVA, cuando el impuesto está discriminado en la factura. La reteIVA es otra retención: se calcula sobre el IVA, y la tarifa general es el 15% de ese impuesto.',
+    a: 'La retención de renta se calcula sobre la base, sin el IVA, cuando el impuesto está discriminado. La reteIVA se calcula sobre el IVA, al 15%, y solo si quien compra es agente de retención de IVA.',
   },
   {
-    q: '¿Cómo se contabiliza el IVA en una compra?',
-    a: 'Si el comprador es responsable de IVA, el impuesto de la compra gravada va al débito de la cuenta 135530, IVA descontable. El valor antes de IVA va al gasto, al costo o al inventario.',
-  },
-  {
-    q: '¿Cómo se contabiliza el pago de la retención a la DIAN?',
-    a: 'Cuando el agente retenedor paga, debita la cuenta 2365, retención en la fuente por pagar, y acredita bancos. Ese asiento es posterior al de la compra. La herramienta arma el asiento de la compra o de la venta.',
-  },
-  {
-    q: '¿El ICA se contabiliza igual en todo el país?',
-    a: 'El ICA es un impuesto territorial. En la herramienta, el bloque de ICA y reteICA es opcional y está pensado para Bogotá. La tarifa depende de la actividad y se consulta en la Secretaría Distrital de Hacienda.',
-  },
-  {
-    q: '¿Puedo usar estos porcentajes en mi declaración?',
-    a: 'Los porcentajes de la herramienta son editables y sirven para aprender el asiento. La tarifa, la base mínima y la calidad de agente retenedor se confirman en la norma y en el RUT de cada parte.',
+    q: '¿El ICA se calcula con una tarifa nacional?',
+    a: 'El ICA es municipal. La reteICA es opcional: escribes la tarifa del municipio. El contribuyente del SIMPLE no la sufre ni la practica.',
   },
 ];
 
@@ -200,13 +200,13 @@ export default function RetencionFuenteAsientosPage() {
         </nav>
 
         <header className="mx-auto mb-8 max-w-3xl">
-          <p className="eyebrow">Herramienta gratis · para aprender el asiento</p>
-          <h1 className="page-title mt-4">Contabilización de la retención en la fuente con IVA</h1>
+          <p className="eyebrow">Herramienta gratis · retención y asiento</p>
+          <h1 className="page-title mt-4">Cuánto se retiene y cómo se contabiliza</h1>
           <p className="page-lead">
-            En una compra de {formatPesos(BASE)} más IVA del 19%, con retención del 2,5%, el
-            comprador registra {formatPesos(RETE)} de retención y paga {formatPesos(NETO)} al
-            proveedor. La herramienta arma ese asiento, el de la venta, y deja ver reteIVA y
-            reteICA cuando aplican.
+            En una compra de {formatPesos(BASE)} más IVA del 19%, entre dos sociedades
+            declarantes, la retención es {formatPesos(RETE)} y el proveedor recibe{' '}
+            {formatPesos(NETO)}. La herramienta mira quién paga y quién cobra antes de armar
+            el asiento.
           </p>
         </header>
 
@@ -217,7 +217,7 @@ export default function RetencionFuenteAsientosPage() {
             <CatalogDownloadCta
               items={excelDownloads}
               heading="Tabla de retención en la fuente (Excel)"
-              lead="La tarifa del asiento sale del concepto. La tabla trae las bases y los porcentajes para contrastar el 2,5% del ejemplo."
+              lead="La tabla trae las bases y las tarifas. La herramienta usa esas reglas según quién paga y quién cobra."
               className="mt-8"
             />
           ) : null}
@@ -248,33 +248,33 @@ export default function RetencionFuenteAsientosPage() {
             </h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
               Compra de {formatPesos(BASE)}, IVA del 19% ({formatPesos(IVA)}) y retención del
-              2,5% sobre la base ({formatPesos(RETE)}). El 2,5% es la tarifa de compras
-              generales cuando el vendedor declara renta. La base mínima de esas compras es 10
-              UVT. Este ejemplo la supera, así que la retención sí entra al asiento.
+              2,5% sobre la base ({formatPesos(RETE)}). Las dos partes son sociedades
+              declarantes y responsables de IVA. Ninguna es gran contribuyente, así que no hay
+              reteIVA. La base supera 10 UVT.
             </p>
             <JournalTable
               rows={[
                 {
-                  cuenta: '5195',
-                  nombre: 'Gasto, costo o inventario',
+                  cuenta: '1435',
+                  nombre: 'Mercancías no fabricadas por la empresa',
                   debito: BASE,
                   credito: 0,
                 },
                 {
-                  cuenta: '135530',
+                  cuenta: '2408',
                   nombre: 'IVA descontable',
                   debito: IVA,
                   credito: 0,
                 },
                 {
-                  cuenta: '2365',
-                  nombre: 'Retención en la fuente por pagar',
+                  cuenta: '236540',
+                  nombre: 'Retención en la fuente, compras',
                   debito: 0,
                   credito: RETE,
                 },
                 {
                   cuenta: '2205',
-                  nombre: 'Proveedores, neto a pagar',
+                  nombre: 'Proveedores nacionales',
                   debito: 0,
                   credito: NETO,
                 },
@@ -282,7 +282,7 @@ export default function RetencionFuenteAsientosPage() {
             />
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               Los débitos y los créditos suman {formatPesos(BASE + IVA)}. El proveedor recibe{' '}
-              {formatPesos(NETO)}. Los {formatPesos(RETE)} quedan en la 2365 hasta que el
+              {formatPesos(NETO)}. Los {formatPesos(RETE)} quedan en la 236540 hasta que el
               agente los pague a la DIAN.
             </p>
           </section>
@@ -305,13 +305,13 @@ export default function RetencionFuenteAsientosPage() {
                 },
                 {
                   cuenta: '135515',
-                  nombre: 'Retención en la fuente a favor',
+                  nombre: 'Retención en la fuente',
                   debito: RETE,
                   credito: 0,
                 },
                 {
                   cuenta: '4135',
-                  nombre: 'Ingreso por la venta',
+                  nombre: 'Comercio al por mayor y al por menor',
                   debito: 0,
                   credito: BASE,
                 },
@@ -324,8 +324,10 @@ export default function RetencionFuenteAsientosPage() {
               ]}
             />
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              En la herramienta, la vista vendedor arma este asiento. Si activas reteIVA o
-              reteICA, esas retenciones también quedan al débito, como saldo a favor.
+              La herramienta muestra este asiento junto al del comprador. Si procede reteIVA
+              o reteICA, esas retenciones quedan al débito, como saldo a favor. Si el vendedor
+              es autorretenedor, el cliente paga la factura completa y el vendedor registra la
+              autorretención en la 135515 y en la 2365.
             </p>
           </section>
 
@@ -338,12 +340,11 @@ export default function RetencionFuenteAsientosPage() {
           <section className="mt-10 max-w-3xl">
             <h2 className="section-title--ruled">Cómo usar la herramienta</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-base text-slate-600">
-              <li>Elige si el asiento es del comprador o del vendedor.</li>
-              <li>Escribe la base, antes de IVA, y la tarifa de IVA.</li>
-              <li>Activa la retefuente y escribe el porcentaje del concepto.</li>
-              <li>Activa reteIVA solo si quien compra es agente de retención de IVA.</li>
-              <li>Si la operación es en Bogotá, puedes activar ICA y reteICA.</li>
-              <li>Revisa que débitos y créditos cuadren, y descarga el CSV si lo vas a pasar a Excel.</li>
+              <li>Elige el concepto del pago.</li>
+              <li>Indica quién paga y quién cobra.</li>
+              <li>Marca si cada parte es responsable de IVA y escribe el valor antes de IVA.</li>
+              <li>Si el municipio lo pide, activa la reteICA y escribe la tarifa.</li>
+              <li>Lee el motivo, el valor retenido y los dos asientos. El CSV queda listo para Excel.</li>
             </ol>
           </section>
 
@@ -354,7 +355,7 @@ export default function RetencionFuenteAsientosPage() {
               factura discrimina el IVA, ese impuesto se resta de la base, porque el vendedor
               lo recauda y lo declara aparte. La base mínima de compras generales es 10 UVT,
               según el Decreto 572 de 2025, que modificó el artículo 1.2.4.9.1 del Decreto 1625
-              de 2016. Esa base volvió a regir desde el 1 de julio de 2026.
+              de 2016. Con la UVT de 2027, $55.673, son $557.000.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               La retención de IVA está en el artículo 437-1 del Estatuto Tributario. El
@@ -365,31 +366,35 @@ export default function RetencionFuenteAsientosPage() {
                 por ciento (15%)»
               </em>
               . Esa tarifa se aplica sobre el IVA facturado. En el ejemplo, el 15% de{' '}
-              {formatPesos(IVA)} serían {formatPesos(28_500)}.
+              {formatPesos(IVA)} serían {formatPesos(34_200)}.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              El agente de retención de IVA está en el artículo 437-2. Entre agentes de
-              retención de IVA, y por debajo de la cuantía mínima, la retención de IVA no se
-              practica. Por eso la herramienta deja la reteIVA apagada hasta que la actives.
+              El agente de retención de IVA está en el artículo 437-2. La herramienta practica
+              reteIVA cuando quien compra es gran contribuyente o entidad estatal, o cuando un
+              responsable de IVA le compra a un contribuyente del SIMPLE. Entre grandes
+              contribuyentes no se practica. Por debajo de la cuantía mínima, tampoco.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Las cuentas 2365, 135515, 2408 y 135530 son las del PUC de comerciantes que usa
-              el ejemplo. El auxiliar exacto puede cambiar en el plan de cuentas de cada
-              empresa. El nombre de la cuenta es lo que debe coincidir con el hecho económico.
+              El artículo 911, modificado por el artículo 76 de la Ley 2646 de 2026, deja al
+              SIMPLE por fuera de la retención de renta y de ICA, como comprador y como
+              vendedor. Quien le vende a un contribuyente del SIMPLE ya no tiene la
+              autorretención que ordenaba el texto anterior.
+            </p>
+            <p className="mt-3 text-base leading-relaxed text-slate-600">
+              Las cuentas del ejemplo siguen el Decreto 2650 de 1993: 2408 para el IVA, 236540
+              para la retención de compras, 135515 para la retención sufrida, 135517 para el
+              IVA retenido y 135518 para el ICA retenido. El auxiliar de cada empresa puede
+              cambiar. El nombre de la cuenta tiene que coincidir con el hecho.
             </p>
           </section>
 
           <section className="mt-10 max-w-3xl">
-            <h2 className="section-title--ruled">ICA y reteICA en Bogotá</h2>
+            <h2 className="section-title--ruled">ICA y reteICA</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              El ICA lo cobra el municipio o el distrito. En Bogotá, la reteICA la practica
-              quien paga, según la tarifa de la actividad del vendedor. En el asiento del
-              comprador aparece la reteICA por pagar. El gasto de ICA del vendedor es un
-              asiento de él, no del comprador.
-            </p>
-            <p className="mt-3 text-base leading-relaxed text-slate-600">
-              El ICA neto de la herramienta es el ICA de la operación menos la reteICA. Sirve
-              para ver qué parte del impuesto queda por pagar después del anticipo.
+              El ICA lo cobra el municipio. La reteICA la practica quien paga, si en ese
+              municipio es agente y la operación supera la base. La tarifa depende de la
+              actividad. En el asiento del comprador, la reteICA va a la cuenta 2368. El
+              vendedor la registra en la 135518.
             </p>
           </section>
 
@@ -440,7 +445,7 @@ export default function RetencionFuenteAsientosPage() {
           <p className="mt-8 text-sm text-slate-500">
             Relacionado:{' '}
             <a href="/retencion-en-la-fuente" className="font-medium text-brand-700 hover:underline">
-              Retención en la fuente
+              Retención en la fuente: quién retiene y tarifas
             </a>
             {' · '}
             <a
@@ -475,9 +480,10 @@ export default function RetencionFuenteAsientosPage() {
 
           <p className="mt-6 text-xs leading-relaxed text-slate-500">
             Herramienta educativa. No es asesoría contable ni tributaria. Fuentes: Estatuto
-            Tributario, artículos 437-1 y 437-2; Decreto 1625 de 2016, artículo 1.2.4.9.1;
+            Tributario, artículos 383, 437-1, 437-2 y 911; Ley 2646 de 2026, artículos 53 y 76;
+            Decreto 1625 de 2016, artículos 1.2.4.9.1 y 1.2.6.4;
             Decreto 572 de 2025, base mínima de compras de 10 UVT. Las cuentas del ejemplo
-            siguen el PUC de comerciantes.
+            siguen el PUC de comerciantes, Decreto 2650 de 1993.
           </p>
 
           {slotBottom ? (

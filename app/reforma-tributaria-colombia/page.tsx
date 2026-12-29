@@ -47,7 +47,7 @@ const FAQ = [
   },
   {
     q: '¿Desde cuándo la retención laboral empieza en 65 UVT?',
-    a: 'La tabla nueva del artículo 383 empieza a retener por encima de 65 UVT al mes. Aplica a los pagos de 2027. Los pagos de diciembre de 2026 siguen con la tabla que empieza en 95 UVT. La tabla en pesos espera la UVT 2027 oficial.',
+    a: 'La tabla nueva del artículo 383 empieza a retener por encima de 65 UVT al mes. Aplica a los pagos de 2027. Los pagos de diciembre de 2026 siguen con la tabla que empieza en 95 UVT. Con la UVT 2027 de $55.673, 65 UVT quedan en $3.619.000.',
   },
   {
     q: '¿Shein y Temu ya cobran el IVA de la reforma?',
@@ -67,7 +67,7 @@ export default function ReformaTributariaColombiaPage() {
       lead={
         <p>
           Esta página separa lo que ya es ley de la fecha en que cada medida empieza. Las cifras
-          de renta nueva se dejan en UVT mientras la UVT 2027 siga en proyecto.
+          de renta nueva se pueden leer en UVT. La UVT 2027 es $55.673.
         </p>
       }
       answer={
@@ -202,7 +202,7 @@ export default function ReformaTributariaColombiaPage() {
               </table>
             </div>
             <p className="mt-3 text-sm text-slate-500">
-              No convertimos 1.040, 720 ni 65 UVT a pesos. La UVT 2027 sigue en proyecto.
+              La UVT 2027 es $55.673. Con esa UVT, 65 UVT quedan en $3.619.000, 720 UVT en $40.085.000 y 1.040 UVT en $57.900.000, con la aproximación del artículo 868.
             </p>
           </section>
 
@@ -250,7 +250,7 @@ export default function ReformaTributariaColombiaPage() {
               </li>
               <li>
                 <a href="/tabla-retencion-laboral" className="font-medium text-brand-700 hover:underline">
-                  Tabla de retención en la fuente 2027
+                  Retención en la fuente a trabajadores 2027
                 </a>
                 , en UVT.
               </li>
@@ -392,7 +392,7 @@ export default function ReformaTributariaColombiaPage() {
           <section className="mt-10">
             <h2 className="section-title--ruled">Lo que esta página no afirma</h2>
             <p className="mt-3 text-base text-slate-600">
-              No convierte topes de 2027 a pesos con la UVT proyectada. No reemplaza el Diario
+              Los topes de 2027 se pueden pasar a pesos con la UVT de $55.673. No reemplaza el Diario
               Oficial ni la reglamentación que todavía falta, en especial la de contratistas y
               la de plataformas. No es asesoría.
             </p>

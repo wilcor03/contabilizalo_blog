@@ -104,7 +104,7 @@ export const CONTENT_REFRESH: Record<string, ContentRefresh> = {
 <li>Soportes de medicina prepagada, intereses de vivienda, dependientes y demás deducciones, si aplican.</li>
 <li>Declaración del año anterior, si la presentaste.</li>
 </ol>
-<p>El valor de la UVT vigente está en <a href="/valor-uvt-colombia">valor UVT Colombia</a>. La UVT 2027 sigue en proyecto.</p>
+<p>El valor de la UVT vigente está en <a href="/valor-uvt-colombia">valor UVT Colombia</a>. La UVT 2027 es $55.673.</p>
 <h2>Preguntas frecuentes</h2>
 <h3>¿Declarar es lo mismo que pagar?</h3>
 <p>No. Puedes estar obligado a declarar y que el impuesto a cargo sea cero, según ingresos, costos, rentas exentas y retenciones.</p>
@@ -377,6 +377,112 @@ export const CONTENT_REFRESH: Record<string, ContentRefresh> = {
 <p>La plantilla usa macros y formularios. Está pensada para Excel en Windows. Hay que habilitar las macros al abrirla.</p>
 <h3>¿Dónde veo FREE y PRO?</h3>
 <p>La descarga gratuita está en esta página. La comparación y los videos de uso están en la landing de ADMIX.</p>`,
+  },
+  'retencion-en-la-fuente': {
+    title: 'Retención en la fuente: quién retiene, tarifas y cómo se contabiliza',
+    seoTitle: 'Retención en la fuente: quién retiene, tarifas y asientos',
+    seoDescription:
+      'La retención en la fuente la practica el agente al pagar. La tarifa depende del concepto y de si quien cobra declara renta. Incluye asientos.',
+    seoKeywords: [
+      'retención en la fuente',
+      'quién practica la retención en la fuente',
+      'tarifa retención en la fuente',
+      'contabilización retención en la fuente',
+      'retención a no declarante',
+      'autorretenedor retención',
+    ],
+    bodyHtml: `<p><strong>Respuesta rápida:</strong> la retención en la fuente es un anticipo del impuesto. Quien paga, si es agente de retención, descuenta un porcentaje al pagar o al abonar en cuenta y lo consigna a la DIAN. La tarifa sale del concepto y de la calidad de quien cobra. El nombre viejo «régimen común» habla del IVA. No decide la tarifa de renta.</p>
+<p>La definición corta está en <a href="/que-es-retencion-en-la-fuente">qué es la retención en la fuente</a>. Las bases y los porcentajes de la tabla están en <a href="/tabla-retencion-en-la-fuente-excel">tabla de retención en Excel</a>. El cálculo con las dos partes y el asiento está en la <a href="/herramientas/retencion-fuente-asientos">herramienta de retención y asientos</a>.</p>
+<h2>Quién practica la retención</h2>
+<p>El artículo 368 del Estatuto Tributario nombra agentes de retención a las entidades de derecho público, los fondos, los consorcios, las uniones temporales y las demás personas jurídicas, sucesiones ilíquidas y sociedades de hecho que intervienen en pagos sujetos a retención.</p>
+<p>Una persona natural también retiene si es comerciante y en el año anterior tuvo patrimonio bruto o ingresos brutos superiores a 30.000 UVT. Así lo dice el artículo 368-2. Esa obligación cubre honorarios, comisiones, servicios, arrendamientos, rendimientos financieros y compras. Para los pagos de 2027 se mira el año 2026: con la UVT de ese año, $52.374, 30.000 UVT son $1.571.220.000.</p>
+<p>El contribuyente del régimen SIMPLE no practica retención de renta ni de ICA. Las excepciones son los pagos laborales y los pagos a no residentes. El artículo 911, modificado por el artículo 76 de la Ley 2646 de 2026, dice que los contribuyentes del SIMPLE <em>«no estarán sujetos a retención en la fuente, incluida la retención a título del impuesto de industria y comercio consolidado, y tampoco estarán obligados a practicar retenciones y autorretenciones en la fuente, incluidas las del impuesto de industria y comercio, avisos y tableros y sobretasa bomberil, con excepción de las correspondientes a pagos laborales»</em>.</p>
+<p>Desde el 1 de enero de 2027, quien le vende a un contribuyente del SIMPLE ya no tiene la autorretención que ordenaba el texto anterior de ese artículo. La reteIVA sigue: el SIMPLE que es responsable de IVA la practica cuando le compra a otro contribuyente del SIMPLE, según el numeral 9 del artículo 437-2.</p>
+<p>Si quien paga no es agente de retención, el pago sale completo. La retención de renta de ese pago es cero.</p>
+<h2>A quién se le retiene y con qué tarifa</h2>
+<p>Se le retiene a quien recibe el pago, cuando ese pago está sujeto a retención. La tarifa de compras y de servicios cambia si quien cobra declara renta.</p>
+<p>En compras generales, el declarante soporta 2,5% y la persona natural no declarante soporta 3,5%. La base mínima es 10 UVT. En servicios generales, el declarante soporta 4% y el no declarante 6%. La base mínima es 2 UVT. Esas bases son las del Decreto 572 de 2025. El beneficiario informa si declaró renta el año anterior o si está obligado a declararla.</p>
+<p>Los honorarios no tienen base mínima. La persona jurídica soporta 11%. La persona natural soporta 10%, y 11% cuando los pagos del año superan 3.300 UVT, si opta por tomar costos y gastos. Si no los toma, la retención se lee en la tabla del artículo 383: <a href="/tabla-retencion-laboral">retención a trabajadores</a>. La misma regla cubre las comisiones y los servicios personales de una persona natural, según el parágrafo 1 de ese artículo.</p>
+<p>El arrendamiento de inmuebles retiene 3,5% desde 10 UVT. El arrendamiento de muebles retiene 4% y no tiene base mínima.</p>
+<p>La base es el valor antes de IVA, cuando el impuesto está discriminado en la factura. El corte se mide con la UVT de 2027, que es $55.673: 10 UVT quedan en $557.000 y 2 UVT en $111.000, con la aproximación del artículo 868.</p>
+<h2>Cuándo no se retiene renta</h2>
+<p>No se retiene renta cuando el pago es inferior a la base mínima del concepto. Tampoco se retiene a un no contribuyente o a un exento de renta, según el artículo 1.2.4.1 del Decreto 1625 de 2016.</p>
+<p>Al contribuyente del SIMPLE no se le retiene renta ni ICA. Si entregó el RUT con esa calidad antes del pago y aun así le retienen, puede exigir la devolución al agente, con intereses de mora pasados treinta días de la solicitud. La retención de IVA puede seguir, si el comprador es responsable de IVA y la operación está gravada.</p>
+<p>Al autorretenedor de renta designado por la DIAN, con la responsabilidad 15 en el RUT, el comprador no le practica la retención de renta. El autorretenedor se la practica a sí mismo, a la tarifa del concepto. Si quien paga es una persona natural que no es agente de retención, esa autorretención no procede: artículo 1.2.6.4 del Decreto 1625 de 2016. La autorretención especial de renta, la que varias sociedades practican por su actividad, convive con la retención ordinaria: el comprador sí retiene cuando la norma lo ordena. Ser gran contribuyente no convierte, por sí solo, a la empresa en autorretenedor.</p>
+<h2>Retención de IVA</h2>
+<p>La reteIVA es otra retención. La tarifa general es el 15% del IVA facturado, artículo 437-1. Los agentes están en el artículo 437-2: entre ellos, las entidades estatales, los grandes contribuyentes y el responsable de IVA que le compra a un contribuyente del SIMPLE.</p>
+<p>Dos responsables de IVA que no son grandes contribuyentes no se practican reteIVA entre sí. Si el vendedor no cobra IVA, no hay reteIVA. La cuantía mínima es la misma de renta: 2 UVT en servicios y 10 UVT en compras.</p>
+<h2>Ejemplo: compra entre dos sociedades</h2>
+<p>Una sociedad agente de retención le compra mercancía a otra sociedad declarante. Las dos son responsables de IVA. Ninguna es gran contribuyente. La compra es de $1.200.000 más IVA del 19%, $228.000. La base supera 10 UVT. La retención de renta es el 2,5% de $1.200.000: $30.000. No hay reteIVA. El proveedor recibe $1.398.000.</p>
+<table>
+<thead><tr><th>Cuenta</th><th>Concepto</th><th>Débito</th><th>Crédito</th></tr></thead>
+<tbody>
+<tr><td>1435</td><td>Mercancías no fabricadas por la empresa</td><td>$1.200.000</td><td></td></tr>
+<tr><td>2408</td><td>IVA descontable</td><td>$228.000</td><td></td></tr>
+<tr><td>236540</td><td>Retención en la fuente, compras</td><td></td><td>$30.000</td></tr>
+<tr><td>2205</td><td>Proveedores nacionales</td><td></td><td>$1.398.000</td></tr>
+</tbody>
+</table>
+<p>El vendedor registra el ingreso completo. La retención baja lo que el cliente le debe y queda como saldo a favor.</p>
+<table>
+<thead><tr><th>Cuenta</th><th>Concepto</th><th>Débito</th><th>Crédito</th></tr></thead>
+<tbody>
+<tr><td>1305</td><td>Clientes</td><td>$1.398.000</td><td></td></tr>
+<tr><td>135515</td><td>Retención en la fuente</td><td>$30.000</td><td></td></tr>
+<tr><td>4135</td><td>Comercio al por mayor y al por menor</td><td></td><td>$1.200.000</td></tr>
+<tr><td>2408</td><td>IVA generado</td><td></td><td>$228.000</td></tr>
+</tbody>
+</table>
+<p>La cuenta 135515 se llama retención en la fuente. El anticipo de renta es la 135505. El costo de la mercancía vendida se registra en un asiento aparte.</p>
+<h2>Ejemplo: el vendedor es autorretenedor</h2>
+<p>La misma compra, $1.200.000 más IVA de $228.000, se le hace a una sociedad autorretenedora de renta. El comprador paga $1.428.000 y no acredita retención de renta.</p>
+<table>
+<thead><tr><th>Cuenta</th><th>Concepto</th><th>Débito</th><th>Crédito</th></tr></thead>
+<tbody>
+<tr><td>1435</td><td>Mercancías no fabricadas por la empresa</td><td>$1.200.000</td><td></td></tr>
+<tr><td>2408</td><td>IVA descontable</td><td>$228.000</td><td></td></tr>
+<tr><td>2205</td><td>Proveedores nacionales</td><td></td><td>$1.428.000</td></tr>
+</tbody>
+</table>
+<p>El vendedor cobra la factura completa. La autorretención de compras, 2,5%, es $30.000. Se debita en 135515 y se acredita en 2365, porque es a la vez un saldo a favor y un valor por pagar a la DIAN.</p>
+<table>
+<thead><tr><th>Cuenta</th><th>Concepto</th><th>Débito</th><th>Crédito</th></tr></thead>
+<tbody>
+<tr><td>1305</td><td>Clientes</td><td>$1.428.000</td><td></td></tr>
+<tr><td>4135</td><td>Comercio al por mayor y al por menor</td><td></td><td>$1.200.000</td></tr>
+<tr><td>2408</td><td>IVA generado</td><td></td><td>$228.000</td></tr>
+<tr><td>135515</td><td>Retención en la fuente</td><td>$30.000</td><td></td></tr>
+<tr><td>2365</td><td>Retención en la fuente</td><td></td><td>$30.000</td></tr>
+</tbody>
+</table>
+<h2>Compra a un no declarante y pago de quien no es agente</h2>
+<p>Si la misma compra de $1.200.000 se le hace a una persona natural no declarante, y el comprador es agente, la tarifa es 3,5%. La retención es $42.000. El resto del asiento sigue el mismo orden: inventario, IVA descontable si el comprador es responsable, retención por pagar y neto al proveedor.</p>
+<p>Si quien paga es una persona natural que no llega al tope del artículo 368-2, no practica retención de renta. El proveedor recibe la base y el IVA. El asiento del comprador no lleva la cuenta 2365.</p>
+<h2>Cuentas del PUC</h2>
+<p>En el plan de cuentas de comerciantes, Decreto 2650 de 1993, la retención que la empresa practica se acredita en 2365 y en el auxiliar del concepto: 236540 compras, 236525 servicios, 236515 honorarios y 236530 arrendamientos. La reteIVA practicada va a 2367. La reteICA practicada va a 2368.</p>
+<p>Quien sufre la retención debita 135515 por renta, 135517 por IVA retenido y 135518 por ICA retenido. El IVA de la operación se registra en 2408: al débito el descontable y al crédito el generado. Cada empresa puede abrir auxiliares. El nombre de la cuenta tiene que coincidir con el hecho.</p>
+<p>El ICA es municipal. La reteICA depende del municipio, de la actividad y de si quien paga es agente de reteICA en ese territorio. Una tarifa de ejemplo sirve solo para esa ciudad.</p>
+<h2>Preguntas frecuentes</h2>
+<h3>¿El régimen común decide la tarifa de retención?</h3>
+<p>El régimen común es el nombre anterior de responsable de IVA. La tarifa de renta depende del concepto y de si quien cobra declara renta. El IVA se mira aparte.</p>
+<h3>¿Una sociedad le retiene el 2,5% a otra sociedad?</h3>
+<p>Sí, en una compra general, si quien paga es agente, quien cobra es declarante, la base llega a 10 UVT y el vendedor no es autorretenedor ni del SIMPLE. En el ejemplo de $1.200.000, la retención es $30.000.</p>
+<h3>¿A una persona no declarante se le retiene más?</h3>
+<p>En compras generales, sí: 3,5% en lugar de 2,5%. En servicios generales, 6% en lugar de 4%, mientras el no declarante no supere 3.300 UVT en el año con el mismo agente.</p>
+<h3>¿La retención se calcula sobre el IVA?</h3>
+<p>La retención de renta se calcula sobre la base, sin el IVA discriminado. La reteIVA se calcula sobre el IVA, y la tarifa general es el 15%.</p>
+<h3>¿Dónde calculo el valor y el asiento?</h3>
+<p>En la <a href="/herramientas/retencion-fuente-asientos">herramienta de retención y asientos</a>. Indicas el concepto y la calidad de quien paga y de quien cobra. Usa la UVT de 2027.</p>
+<h2>Fuentes</h2>
+<ul>
+<li>Estatuto Tributario, artículos 368, 368-2, 383, 392, 395, 401, 437-1, 437-2, 868 y 911.</li>
+<li>Decreto 1625 de 2016, artículos 1.2.4.1, 1.2.4.3.1, 1.2.4.4.1, 1.2.4.4.14, 1.2.4.9.1, 1.2.6.4 y 1.3.2.1.12.</li>
+<li>Ley 2646 de 2026, artículos 53 y 76, que modifican los artículos 383 y 911 del Estatuto Tributario.</li>
+<li>Decreto 572 de 2025, bases mínimas de servicios y compras.</li>
+<li>Decreto 2650 de 1993, plan de cuentas de comerciantes.</li>
+<li>Resolución DIAN 000045 de 2026, UVT 2027 de $55.673. Resolución DIAN 000238 de 2025, UVT 2026 de $52.374, para el tope del artículo 368-2.</li>
+</ul>
+<p>Aviso: contenido informativo. Confirma el RUT de cada parte y la norma vigente antes de practicar la retención.</p>`,
   },
 };
 

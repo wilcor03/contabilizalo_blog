@@ -75,7 +75,7 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
     href: '/valor-uvt-colombia',
     title: 'Valor UVT 2026 Colombia',
     description:
-      'UVT oficial $52.374 (Res. DIAN), proyecto 2027, sanción mínima 10 UVT y convertidor.',
+      'UVT 2026 de $52.374, UVT 2027 de $55.673, sanción mínima 10 UVT y convertidor.',
     badge: 'UVT',
   },
   {
@@ -95,7 +95,7 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
   {
     href: '/tabla-retencion-en-la-fuente-excel',
     title: 'Tabla de retención en Excel',
-    description: 'Tabla de 2027 en UVT: salarios desde 65 UVT y bases del Decreto 572.',
+    description: 'Tabla de 2027 en UVT y pesos: salarios desde 65 UVT y bases del Decreto 572.',
     badge: 'Excel',
   },
   {
@@ -124,8 +124,8 @@ export const POCKET_TOOLS: readonly PocketTool[] = [
   },
   {
     href: '/tabla-retencion-laboral',
-    title: 'Tabla de retención en la fuente 2027',
-    description: 'Salarios de 2027: la retención empieza en 65 UVT. Tabla en UVT.',
+    title: 'Retención en la fuente a trabajadores 2027',
+    description: 'Salarios de 2027: la retención empieza en 65 UVT. Tabla en UVT y pesos.',
     badge: 'Retención',
   },
   {

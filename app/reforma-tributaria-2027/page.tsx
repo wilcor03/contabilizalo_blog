@@ -80,7 +80,7 @@ export default function ReformaTributaria2027Page() {
           <p>
             La declaración que se presenta <strong>en 2027</strong> es del año gravable{' '}
             <strong>2026</strong>. Esa declaración usa las reglas actuales. Las UVT nuevas de
-            renta se dejan en UVT: la UVT 2027 todavía no es oficial.
+            renta se pueden leer en UVT. La UVT 2027 es $55.673.
           </p>
         </>
       }
@@ -437,7 +437,7 @@ export default function ReformaTributaria2027Page() {
         <p>
           Guía de consulta. Fuente: Ley 2646 del 24 de diciembre de 2026, artículos 23, 25,
           30 a 33, 41, 42, 47 a 49, 53, 54, 61 a 67, 91, 145, 148, 161 y 166. Diario
-          Oficial 53.733. La UVT 2027 todavía no es oficial. No es asesoría.
+          Oficial 53.733. La UVT 2027 es $55.673. No es asesoría.
         </p>
       }
     />

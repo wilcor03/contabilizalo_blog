@@ -28,7 +28,7 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
     href: '/herramientas/convertidor-uvt',
     title: 'Convertir UVT a pesos',
     description:
-      'Pasa UVT a pesos. La UVT 2026 es la oficial para la declaración de 2027. La UVT 2027 se muestra como proyecto.',
+      'Pasa UVT a pesos. La UVT 2026 es la de la declaración de 2027. La UVT 2027 es $55.673.',
     badge: '2027',
     ready: true,
   },
@@ -80,9 +80,9 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'retencion-asientos',
     href: '/herramientas/retencion-fuente-asientos',
-    title: 'Contabilización de la retención en la fuente',
+    title: 'Cuánto se retiene y cómo se contabiliza',
     description:
-      'Arma el asiento de una compra o venta con IVA y retención en la fuente. Incluye reteIVA y reteICA de Bogotá.',
+      'Calcula la retención según quién paga y quién cobra, y arma el asiento de la compra y de la venta.',
     badge: 'Gratis',
     ready: true,
   },

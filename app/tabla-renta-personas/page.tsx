@@ -58,7 +58,7 @@ const FAQ = [
   },
   {
     q: '¿La tabla ya está en pesos?',
-    a: 'No. Esta guía deja la tabla en UVT. La UVT 2027 todavía no es oficial.',
+    a: 'Esta guía deja la tabla en UVT. La UVT 2027 es $55.673.',
   },
   {
     q: '¿Quién debe declarar es lo mismo que esta tabla?',
@@ -256,8 +256,8 @@ export default function TablaRentaPersonasPage() {
       faq={FAQ}
       note={
         <p>
-          Guía de consulta. Fuente: Ley 2646 de 2026, artículo 48. La UVT 2027 todavía no es
-          oficial. No es asesoría.
+          Guía de consulta. Fuente: Ley 2646 de 2026, artículo 48. La UVT 2027 es $55.673. No es
+          asesoría.
         </p>
       }
     />

@@ -104,7 +104,7 @@ export default function SancionMinimaUvtPage() {
                 Aproxima según el art. 868 ET (peso / $100 / $1.000 según el monto).
               </li>
               <li>
-                Tabla completa y proyecto 2027:{' '}
+                Tabla completa y UVT 2027:{' '}
                 <a
                   href="/valor-uvt-colombia"
                   className="font-medium text-brand-700 hover:underline"

@@ -106,12 +106,12 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
   {
     href: '/tabla-retencion-en-la-fuente-excel',
     title: 'Tabla de retención en Excel',
-    description: 'Tabla de 2027 en UVT, para salarios y demás conceptos.',
+    description: 'Tabla de 2027 en UVT y pesos, para salarios y demás conceptos.',
   },
   {
     href: '/valor-uvt-colombia',
     title: 'Valor UVT Colombia',
-    description: 'UVT 2026 oficial y proyecto 2027.',
+    description: 'UVT 2026 de $52.374 y UVT 2027 de $55.673.',
   },
   {
     href: '/vencimientos-dian-enero-2027',
@@ -135,7 +135,7 @@ export const CONSULTAS_NAV_LINKS: readonly ConsultasNavLink[] = [
   },
   {
     href: '/tabla-retencion-laboral',
-    title: 'Tabla de retención en la fuente 2027',
+    title: 'Retención en la fuente a trabajadores 2027',
     description: 'Salarios de 2027: desde 65 UVT. Los pagos de 2026 siguen desde 95 UVT.',
   },
   {

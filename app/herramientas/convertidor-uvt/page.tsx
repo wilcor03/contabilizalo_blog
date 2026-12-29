@@ -9,7 +9,7 @@ import { getSiteUrl } from '@/lib/siteUrl';
 
 const PAGE_TITLE = 'Convertir UVT a pesos colombianos';
 const PAGE_DESCRIPTION =
-  'Convierte UVT a pesos. La declaración de 2027 usa la UVT 2026 de $52.374. La UVT 2027 sigue en proyecto y el convertidor la marca como no definitiva.';
+  'Convierte UVT a pesos. La declaración de 2027 usa la UVT 2026 de $52.374. La UVT 2027 es $55.673.';
 
 const EXAMPLES_2026 = [1, 10, 100, 1_400, 4_500] as const;
 const EXAMPLES_2027 = [1, 10, 100] as const;
@@ -25,7 +25,7 @@ const FAQ = [
   },
   {
     q: '¿Cuánto vale la UVT 2027?',
-    a: `La UVT 2027 sigue en proyecto. El proyecto de resolución de la DIAN del 25 de noviembre de 2026 la propone en ${formatPesos(UVT_2027_PROYECTADA)}. Esa cifra sirve para simular en el convertidor y queda marcada como no definitiva hasta la resolución.`,
+    a: `La UVT 2027 es ${formatPesos(UVT_2027_PROYECTADA)}, según la Resolución DIAN 000045 de 2026. La declaración que se presenta en 2027 usa la UVT 2026.`,
   },
   {
     q: '¿Cómo paso pesos a UVT?',
@@ -37,7 +37,7 @@ const FAQ = [
   },
   {
     q: '¿La sanción mínima son exactamente 10 UVT en pesos?',
-    a: `La norma habla de 10 UVT. Con la UVT 2026, 10 × ${formatPesos(UVT_2026)} = ${formatPesos(10 * UVT_2026)}. Con la aproximación del artículo 868, el resultado queda en ${formatPesos(roundEt868(10 * UVT_2026))}. Una sanción que se liquide en 2027 usará la UVT 2027 cuando la resolución esté publicada.`,
+    a: `La norma habla de 10 UVT. Con la UVT 2026, 10 × ${formatPesos(UVT_2026)} = ${formatPesos(10 * UVT_2026)}. Con la aproximación del artículo 868, el resultado queda en ${formatPesos(roundEt868(10 * UVT_2026))}. Una sanción que se liquide en 2027 usa la UVT 2027 de ${formatPesos(UVT_2027_PROYECTADA)}.`,
   },
 ];
 
@@ -204,8 +204,8 @@ export default function ConvertidorUvtPage() {
           <p className="page-lead">
             Para convertir UVT a pesos, multiplica las UVT por el valor del año. La declaración
             de renta que se presenta en 2027 usa la UVT 2026: 1 UVT son{' '}
-            <strong>{formatPesos(UVT_2026)}</strong>. La UVT 2027 sigue en proyecto, en{' '}
-            {formatPesos(UVT_2027_PROYECTADA)}, y la calculadora la marca como no definitiva.
+            <strong>{formatPesos(UVT_2026)}</strong>. La UVT 2027 es{' '}
+            {formatPesos(UVT_2027_PROYECTADA)}.
           </p>
         </header>
 
@@ -298,27 +298,23 @@ export default function ConvertidorUvtPage() {
           </section>
 
           <section className="mt-10">
-            <h2 className="section-title--ruled">UVT 2027 en pesos: cifra del proyecto</h2>
+            <h2 className="section-title--ruled">UVT 2027 en pesos</h2>
             <p className="mt-4 text-base leading-relaxed text-slate-600">
-              El proyecto de resolución de la DIAN del 25 de noviembre de 2026 propone la UVT
-              2027 en {formatPesos(UVT_2027_PROYECTADA)}. La tabla siguiente sirve para
-              simular. La cifra queda sujeta a la resolución que la DIAN publique antes del 1
-              de enero de 2027.
+              La Resolución DIAN 000045 de 2026 fija la UVT 2027 en{' '}
+              {formatPesos(UVT_2027_PROYECTADA)}. La tabla siguiente pasa esas UVT a pesos.
             </p>
             <EquivalenceTable
               uvtValue={UVT_2027_PROYECTADA}
               rows={EXAMPLES_2027}
-              projected
             />
             <p className="mt-3 text-base leading-relaxed text-slate-600">
               En los pagos de 2027, la retención laboral empieza en 65 UVT al mes. Los topes
-              del año gravable 2027 incluyen 1.040 UVT. Esos valores se leen en UVT mientras
-              la UVT 2027 siga en proyecto. El detalle está en{' '}
+              del año gravable 2027 incluyen 1.040 UVT. El detalle está en{' '}
               <a
                 href="/tabla-retencion-laboral"
                 className="font-medium text-brand-700 hover:underline"
               >
-                tabla de retención en la fuente 2027
+                retención en la fuente a trabajadores 2027
               </a>{' '}
               y en{' '}
               <a
@@ -340,9 +336,8 @@ export default function ConvertidorUvtPage() {
               {formatPesos(4_500 * UVT_2026)}.
             </p>
             <p className="mt-3 text-base leading-relaxed text-slate-600">
-              Una sanción o una retención del calendario 2027 se mira con la UVT 2027, cuando
-              la resolución esté publicada. Mientras tanto, el convertidor permite simular con
-              el proyecto. Para comparar ingresos y patrimonio de la declaración que se
+              Una sanción o una retención del calendario 2027 se mira con la UVT 2027 de{' '}
+              {formatPesos(UVT_2027_PROYECTADA)}. Para comparar ingresos y patrimonio de la declaración que se
               presenta en 2027 está la{' '}
               <a
                 href="/herramientas/topes-renta-uvt"
@@ -399,9 +394,8 @@ export default function ConvertidorUvtPage() {
           <p className="mt-6 text-xs leading-relaxed text-slate-500">
             Herramienta educativa. No es asesoría tributaria. Fuentes: Estatuto Tributario,
             artículos 639 y 868; Resolución DIAN 000238 de 2025, UVT 2026 de{' '}
-            {formatPesos(UVT_2026)}. Proyecto de resolución DIAN del 25 de noviembre de 2026,
-            UVT 2027 propuesta en {formatPesos(UVT_2027_PROYECTADA)}, sin resolución
-            definitiva al 26 de diciembre de 2026.
+            {formatPesos(UVT_2026)}; Resolución DIAN 000045 de 2026, UVT 2027 de{' '}
+            {formatPesos(UVT_2027_PROYECTADA)}.
           </p>
 
           {slotBottom ? (
