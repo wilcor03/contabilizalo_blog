@@ -7,9 +7,9 @@ import { resolveCatalogDownloads } from '@/lib/catalogDownload';
 import { formatPesos } from '@/lib/laborIndicators';
 import { getSiteUrl } from '@/lib/siteUrl';
 
-const PAGE_TITLE = 'Cuánto se retiene y cómo se contabiliza';
+const PAGE_TITLE = 'Contabilización de una compra con IVA y retención en la fuente';
 const PAGE_DESCRIPTION =
-  'Calcula cuánto se retiene en una compra o un servicio y arma el asiento. La tarifa depende de quién paga y de quién cobra.';
+  'Calcula la retención y arma el asiento de una compra con IVA. Sirve si buscas régimen común o responsable de IVA.';
 
 const BASE = 1_200_000;
 const IVA = 228_000;
@@ -51,13 +51,14 @@ export const metadata: Metadata = {
   title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   keywords: [
-    'contabilización retención en la fuente',
-    'asiento contable retención en la fuente',
-    'cómo contabilizar la retención en la fuente',
     'contabilización de una compra con IVA y retención en la fuente',
+    'contabilización de compras con retenciones',
+    'cómo contabilizar retención en la fuente',
+    'asiento contable de una compra con IVA y retención',
+    'régimen común compra a régimen común',
+    'responsable de IVA le compra a responsable de IVA',
+    'régimen común compra a régimen simplificado',
     'contabilización de una venta con IVA y retención en la fuente',
-    'asiento contable IVA',
-    'contabilización reteIVA',
     'asiento retefuente',
   ],
   alternates: { canonical: `${getSiteUrl()}/herramientas/retencion-fuente-asientos` },
@@ -137,9 +138,10 @@ export default function RetencionFuenteAsientosPage() {
       '@type': 'WebApplication',
       name: PAGE_TITLE,
       alternateName: [
-        'Contabilización retención en la fuente',
-        'Asiento contable retención en la fuente',
-        'Asiento de IVA y retefuente',
+        'Contabilización de compras con retenciones',
+        'Régimen común compra a régimen común',
+        'Responsable de IVA le compra a responsable de IVA',
+        'Asiento contable de una compra con IVA y retención',
       ],
       url: `${base}/herramientas/retencion-fuente-asientos`,
       applicationCategory: 'FinanceApplication',
@@ -201,12 +203,13 @@ export default function RetencionFuenteAsientosPage() {
 
         <header className="mx-auto mb-8 max-w-3xl">
           <p className="eyebrow">Herramienta gratis · retención y asiento</p>
-          <h1 className="page-title mt-4">Cuánto se retiene y cómo se contabiliza</h1>
+          <h1 className="page-title mt-4">{PAGE_TITLE}</h1>
           <p className="page-lead">
-            En una compra de {formatPesos(BASE)} más IVA del 19%, entre dos sociedades
-            declarantes, la retención es {formatPesos(RETE)} y el proveedor recibe{' '}
-            {formatPesos(NETO)}. La herramienta mira quién paga y quién cobra antes de armar
-            el asiento.
+            En una compra de {formatPesos(BASE)} más IVA del 19%, entre dos responsables de
+            IVA que declaran renta, la retención es {formatPesos(RETE)} y el proveedor recibe{' '}
+            {formatPesos(NETO)}. El régimen común hoy se llama responsable de IVA, y el
+            simplificado, no responsable. La herramienta mira quién paga y quién cobra antes
+            de armar el asiento.
           </p>
         </header>
 

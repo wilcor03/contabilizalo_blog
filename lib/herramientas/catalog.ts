@@ -80,9 +80,9 @@ export const HERRAMIENTAS_CATALOG: readonly HerramientaItem[] = [
   {
     id: 'retencion-asientos',
     href: '/herramientas/retencion-fuente-asientos',
-    title: 'Cuánto se retiene y cómo se contabiliza',
+    title: 'Contabilización de una compra con IVA y retención en la fuente',
     description:
-      'Calcula la retención según quién paga y quién cobra, y arma el asiento de la compra y de la venta.',
+      'Calcula la retención y arma el asiento. El régimen común hoy es responsable de IVA.',
     badge: 'Gratis',
     ready: true,
   },
